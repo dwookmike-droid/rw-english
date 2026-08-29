@@ -49,6 +49,9 @@ const Backend = {
   /** 로그인 화면에 뿌릴 학교 목록(어댑터가 지원하면). */
   async schools() { return this.impl.schools ? this.impl.schools() : []; },
 
+  /** 학생이 친 학교 이름 → 등록된 학교. 못 맞히면 null. */
+  async resolveSchool(text) { return this.impl.resolveSchool ? this.impl.resolveSchool(text) : null; },
+
   /** 지금 볼 시험 한 줄. */
   async currentTerm() { return this.impl.currentTerm ? this.impl.currentTerm() : null; },
 

@@ -48,6 +48,12 @@ h2{font-size:1.32rem;} h3{font-size:1.05rem;}
 .pick.on{background:var(--primary);border-color:var(--primary);color:#fff;}
 .pick.num{min-width:48px;text-align:center;}
 .field-label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 2px;}
+/* 로그인 — 어느 반으로 들어왔는지 한 줄 */
+.login-who{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;margin-bottom:10px;border-radius:11px;background:#eef3fb;border:1px solid #d3ddef;}
+.login-who b{font-size:.92rem;color:#2b4a80;}
+.login-change{border:none;background:none;font-family:inherit;font-size:.8rem;font-weight:700;
+  color:var(--primary);cursor:pointer;padding:4px 6px;}
 
 /* ---------- 로그인 ---------- */
 .login-screen{padding:max(34px,8vh) 22px 40px;text-align:center;}

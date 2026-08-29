@@ -225,72 +225,58 @@ const Router = {
 /* ---------- 로그인 ---------- */
 const Login = {
   /**
-   * 학원 전체가 쓰므로 **학교·학년까지 받는다.**
+   * 링크 하나로 학원 전체가 들어온다. 학교는 **고르는 게 아니라 친다.**
    *
-   * 이름과 반만 받던 때는 계정 키가 `이름.반` 이었다. 학교가 빠져 있으니
-   * 남대전고 고3 김민수와 동대전고 2학년 김민수가 같은 계정을 잡는다 —
-   * 뒤에 온 학생은 "PIN이 틀렸다"며 못 들어오고, 같은 PIN이면 진도가 섞인다.
+   * 학교 목록을 첫 화면에 그리면 주소만 아는 사람도 이 학원이 어느 학교를
+   * 맡는지 보게 된다. 목록 자체가 정보다.
    *
-   * 학교 목록은 서버에서 받아 그린다. 반은 학교마다 이름 체계가 달라 자유 입력이다.
+   * 그렇다고 친 글자를 그대로 믿으면 "동대전고"·"동대전고등학교"·"동대전 고"가
+   * 각각 다른 계정이 되어 한 사람 기록이 세 조각 난다.
+   * 그래서 **서버가 대조한다**(`resolve_school`). 등록된 학교만 통과하고,
+   * 계정 키에는 학생이 친 글자가 아니라 서버가 돌려준 학교 코드가 들어간다.
    */
-  schools: [],
-  pick: { schoolId: null, schoolCode: null, school: "", grade: "", class: "" },
-
+  KEY: "rw_login_hint",
   GRADES: ["초5", "초6", "중1", "중2", "중3", "고1", "고2", "고3"],
 
-  /** 칩에 들어갈 짧은 학교 이름. 동대전고등학교 → 동대전고 */
-  _short(name) {
-    return String(name || "").replace(/고등학교$/, "고").replace(/중학교$/, "중")
-                             .replace(/초등학교$/, "초");
-  },
-  KEY: "rw_login_hint",
-
-  async render() {
+  render() {
     const app = $("#app");
     app.innerHTML = "";
-    app.appendChild(el("div", { class: "boot", text: "불러오는 중…" }));
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(this.KEY)) || {}; } catch (e) {}
+    let grade = saved.grade || "";
 
-    this.schools = await Backend.schools().catch(() => []);
-    try { Object.assign(this.pick, JSON.parse(localStorage.getItem(this.KEY)) || {}); } catch (e) {}
-
-    app.innerHTML = "";
+    const school = el("input", { class: "login-input", placeholder: "학교 (예: 동대전고)",
+                                 autocomplete: "off", spellcheck: "false", value: saved.school || "" });
     const name = el("input", { class: "login-input", placeholder: "이름", autocomplete: "off" });
     const klass = el("input", { class: "login-input", placeholder: "반 (없으면 비워 두세요)",
-                                autocomplete: "off", value: this.pick.class || "" });
+                                autocomplete: "off", value: saved.class || "" });
     const pin = el("input", { class: "login-input", placeholder: "비밀번호 4자리(PIN)",
                               inputmode: "numeric", maxlength: "4", type: "password" });
     const msg = el("div", { class: "login-msg" });
 
-    const chipRow = (items, cur, onPick) => {
-      const row = el("div", { class: "chip-row center" }, items.map(it =>
-        el("button", { class: "pick" + (it.value === cur ? " on" : ""), text: it.label,
-          onclick: e => {
-            onPick(it);
-            $$(".pick", row).forEach(x => x.classList.toggle("on", x === e.target));
-          } })));
-      return row;
-    };
-
-    const schoolRow = this.schools.length
-      ? chipRow(this.schools.map(s => ({ label: this._short(s.name), value: s.id, raw: s })),
-                this.pick.schoolId,
-                it => { this.pick.schoolId = it.value; this.pick.schoolCode = it.raw.code; this.pick.school = it.raw.name; })
-      : el("p", { class: "login-hint", text: "학교 목록을 못 불러왔어요. 인터넷 연결을 확인하세요." });
-
-    const gradeRow = chipRow(this.GRADES.map(g => ({ label: g, value: g })), this.pick.grade,
-                             it => { this.pick.grade = it.value; });
+    const gradeRow = el("div", { class: "chip-row center" }, this.GRADES.map(g =>
+      el("button", { class: "pick" + (g === grade ? " on" : ""), text: g,
+        onclick: e => { grade = g; $$(".pick", gradeRow).forEach(x => x.classList.toggle("on", x === e.target)); } })));
 
     const submit = async () => {
-      const nm = name.value.trim();
+      const sc = school.value.trim(), nm = name.value.trim();
+      if (!sc) return msg.textContent = "학교를 입력하세요.";
       if (!nm) return msg.textContent = "이름을 입력하세요.";
-      if (this.schools.length && !this.pick.schoolId) return msg.textContent = "학교를 고르세요.";
-      if (!this.pick.grade) return msg.textContent = "학년을 고르세요.";
+      if (!grade) return msg.textContent = "학년을 고르세요.";
       if (!/^\d{4}$/.test(pin.value)) return msg.textContent = "PIN은 숫자 4자리예요.";
 
       msg.textContent = "확인 중…"; btn.disabled = true;
-      this.pick.class = klass.value.trim();
-      const profile = { name: nm, class: this.pick.class, grade: this.pick.grade,
-                        schoolId: this.pick.schoolId, schoolCode: this.pick.schoolCode };
+
+      // 등록된 학교인지 서버에 물어본다. 오타는 여기서 걸린다.
+      const found = Backend.enabled ? await Backend.resolveSchool(sc).catch(() => null) : { code: sc, name: sc, school_id: null };
+      if (!found) {
+        btn.disabled = false;
+        msg.textContent = "등록되지 않은 학교예요. 선생님께 확인해 주세요.";
+        return;
+      }
+
+      const profile = { name: nm, class: klass.value.trim(), grade,
+                        schoolId: found.school_id, schoolCode: found.code };
       const r = await API.login(profile, pin.value);
       btn.disabled = false;
       if (!r.ok) {
@@ -299,12 +285,15 @@ const Login = {
                         : "로그인하지 못했어요. 다시 시도하세요.";
         return;
       }
-      // 다음에 들어올 때 학교·학년·반을 다시 고르지 않게 남긴다.
-      try { localStorage.setItem(this.KEY, JSON.stringify(this.pick)); } catch (e) {}
+      // 다음에 들어올 때 다시 치지 않게 남긴다(기기에만).
+      try {
+        localStorage.setItem(this.KEY, JSON.stringify({
+          school: found.name, grade, class: klass.value.trim() }));
+      } catch (e) {}
 
-      Store.state.student = { name: nm, class: this.pick.class, sid: r.sid, pin: pin.value,
-                              school: this.pick.school, schoolId: this.pick.schoolId,
-                              schoolCode: this.pick.schoolCode, grade: this.pick.grade };
+      Store.state.student = { name: nm, class: klass.value.trim(), sid: r.sid, pin: pin.value,
+                              school: found.name, schoolId: found.school_id,
+                              schoolCode: found.code, grade };
       if (r.term) Exam.set(r.term);
       if (r.progress) Store.mergeProgress(r.progress);
       Store.save();
@@ -319,13 +308,13 @@ const Login = {
       el("h1", { class: "login-title", text: "리드앤라이트" }),
       el("p", { class: "login-sub", text: "영어 내신 학습" }),
       el("div", { class: "login-card" }, [
-        el("label", { class: "field-label", text: "학교" }), schoolRow,
+        school,
         el("label", { class: "field-label", text: "학년" }), gradeRow,
         name, klass, pin, btn, msg,
         el("p", { class: "login-hint", text: "처음이면 새 PIN이 등록돼요. 같은 학교·학년·반·이름·PIN으로 어느 기기서나 이어집니다." })
       ])
     ]));
-    name.focus();
+    school.focus();
   }
 };
 

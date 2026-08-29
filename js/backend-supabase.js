@@ -172,7 +172,30 @@ const SupabaseBackend = {
     return { ok: true, sid, progress, term, isNew: !progress };
   },
 
-  /** 로그인 화면에 뿌릴 학교 목록. 익명으로도 읽힌다(이름뿐이다). */
+  /**
+   * 학생이 친 학교 이름 → 등록된 학교 한 줄.
+   *
+   * 목록을 안 내려받는다. 첫 화면에 학교 이름이 죽 뜨면 학원 밖 사람도
+   * 어느 학교를 가르치는지 알게 된다. 대신 **맞혔을 때만** 한 줄이 풀린다.
+   * 띄어쓰기나 '등학교' 꼬리는 서버가 떼고 맞춘다 — 그래야 계정이 안 갈린다.
+   */
+  async resolveSchool(text) {
+    const t = String(text || "").trim();
+    if (!t) return null;
+    try {
+      const r = await fetch(`${this.url}/rest/v1/rpc/resolve_school`, {
+        method: "POST",
+        headers: { apikey: this.key, "Content-Type": "application/json" },
+        body: JSON.stringify({ t })
+      });
+      if (!r.ok) return null;
+      const rows = await r.json();
+      const x = Array.isArray(rows) ? rows[0] : rows;
+      return x && x.school_id ? x : null;
+    } catch (e) { return null; }
+  },
+
+  /** 로그인 뒤에만 읽히는 학교 목록(대시보드용). */
   async schools() {
     try {
       const r = await fetch(`${this.url}/rest/v1/schools?select=id,name,code&order=sort,id`,
