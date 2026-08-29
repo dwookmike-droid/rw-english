@@ -1,7 +1,7 @@
 {
-  "name": "동대전고2 기말 파이널",
-  "short_name": "기말파이널",
-  "description": "2026 1학기 기말 최종점검 — 단어장·단어 테스트·레벨별 독해",
+  "name": "리드앤라이트 영어",
+  "short_name": "리드앤라이트",
+  "description": "리드앤라이트 영어 내신 학습 — 학교·시험별 단어와 본문",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

@@ -33,8 +33,8 @@ window.CONFIG = {
   // 시험 첫날 (D-day 카운트다운)
   EXAM_DATE: "2026-10-12",
 
-  APP_TITLE: "동대전고2 2학기 중간고사",
-  APP_SUBTITLE: "데일리 과제 · 영어II 1과·2과",
+  APP_TITLE: "리드앤라이트 영어",
+  APP_SUBTITLE: "영어 내신 학습",
 
   CLASSES: ["S반", "A반"],
 
