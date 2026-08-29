@@ -1,0 +1,98 @@
+/* ===========================================================
+ *  backend.js — 저장소를 갈아 끼우는 자리
+ *
+ *  화면 코드는 어디에 저장되는지 몰라야 한다.
+ *  `Store` 와 `API` 는 이 인터페이스만 부르고, 실제 전송은 어댑터가 한다.
+ *
+ *      CONFIG.BACKEND = "sheets"    Google Apps Script + 스프레드시트 (지금)
+ *                     = "supabase"  Postgres + RLS (아카이빙용)
+ *
+ *  왜 이렇게 나누나 — 시트 한 칸에 진도를 통째로 넣는 구조로는
+ *  시험을 넘어 기록을 쌓을 수 없다(한 칸 5만 자). 그렇다고 하루아침에
+ *  갈아탈 수도 없어서, **두 벌을 동시에 두고 한 줄로 왕복**할 수 있게 한다.
+ *
+ *  ── 인터페이스 ─────────────────────────────────────────────
+ *    enabled                       설정이 채워져 있는가
+ *    login(name, klass, pin)       → {ok, sid, progress, isNew}
+ *    loadProgress(sid)             → progress | null
+ *    saveProgress(sid, progress)   → {ok}
+ *    saveProgressNow(sid, prog)    앱을 떠날 때(비동기 보장 없음)
+ *    submit(payload)               한 판의 결과 + 오답
+ *    report(payload)               문항 오류 신고
+ *    adminSnapshot(cred)           → {ok, students, results, progress, now}
+ *
+ *  어느 어댑터든 **같은 모양**을 돌려준다. 특히 `progress` 는 지금 화면들이
+ *  쓰는 그 모양 그대로다(parts·vocabBox·wrong·results·streak).
+ *  그래야 home.js·parts.js·admin.js 를 건드리지 않는다.
+ * =========================================================== */
+
+const Backend = {
+  get name() { return String((window.CONFIG && CONFIG.BACKEND) || "sheets").toLowerCase(); },
+
+  get impl() {
+    if (this.name === "supabase" && typeof SupabaseBackend !== "undefined") return SupabaseBackend;
+    return SheetsBackend;
+  },
+
+  get enabled() { try { return !!this.impl.enabled; } catch (e) { return false; } },
+
+  /**
+   * 로그인. `profile` 은 {name, class, grade, schoolId, schoolCode}.
+   * 백엔드가 없으면 기기 안에서만 도는 '로컬 모드'로 통과시킨다.
+   */
+  async login(profile, pin) {
+    const p = typeof profile === "string" ? { name: profile } : (profile || {});
+    if (!this.enabled) return { ok: true, sid: "local:" + p.name, progress: null, local: true };
+    return this.impl.login(p, pin);
+  },
+
+  /** 로그인 화면에 뿌릴 학교 목록(어댑터가 지원하면). */
+  async schools() { return this.impl.schools ? this.impl.schools() : []; },
+
+  /** 지금 볼 시험 한 줄. */
+  async currentTerm() { return this.impl.currentTerm ? this.impl.currentTerm() : null; },
+
+  async loadProgress(sid) {
+    if (!this.enabled) return null;
+    return this.impl.loadProgress ? this.impl.loadProgress(sid) : null;
+  },
+
+  async saveProgress(sid, progress) {
+    if (!this.enabled) return { ok: false, offline: true };
+    return this.impl.saveProgress(sid, progress);
+  },
+
+  saveProgressNow(sid, progress) {
+    if (!this.enabled) return;
+    try { this.impl.saveProgressNow(sid, progress); } catch (e) {}
+  },
+
+  async submit(payload) {
+    if (!this.enabled) return { ok: false, offline: true };
+    return this.impl.submit(payload);
+  },
+
+  async report(payload) {
+    if (!this.enabled) return { ok: false, offline: true };
+    return this.impl.report(payload);
+  },
+
+  async adminSnapshot(cred, opts) {
+    if (!this.enabled) return { ok: false, offline: true };
+    return this.impl.adminSnapshot(cred, opts);
+  },
+
+  /** 세션 끊기. 어댑터가 지원하면 부른다. */
+  signOut() { try { this.impl.signOut && this.impl.signOut(); } catch (e) {} },
+
+  /**
+   * 세션이 끊겼을 때 화면에 알리는 자리.
+   * 저장이 401/403 으로 막히는데 아무 말이 없으면 학생은 다 저장된 줄 안다.
+   */
+  onAuthLost: null,
+
+  /** 대시보드 로그인 화면이 무엇을 물어야 하는가. 어댑터마다 다르다. */
+  get adminAuth() {
+    return this.name === "supabase" ? "email" : "key";
+  }
+};

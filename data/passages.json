@@ -1,0 +1,1701 @@
+{
+ "lessons": [
+  {
+   "id": "eng2-l1",
+   "label": "영어II 1과"
+  }
+ ],
+ "passages": [
+  {
+   "id": "eng2-l1-p17",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 17쪽",
+   "section": "The Story of Hip-Hop Music / 힙합 음악 이야기",
+   "page": 17,
+   "order": 1,
+   "en": [
+    "Imagine an urban area that is fast becoming a slum after an economic recession. Businesses close their doors and building owners have left. The area is full of abandoned buildings. There is no heating even in winter. Only those who can’t afford to move out remain. Unemployment is high, many gangs emerge, and gang violence between young people becomes an everyday thing. Despair is on every street corner. One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community. They suggest a peace treaty. “This is for peace, men. The violence took away our brothers. We’re not gangsters anymore. We’ve got to make this town a better place to live.” Thanks to these new voices, gang leaders from all over the area sign the treaty. Never again will they use violence to solve their disputes.",
+    "This is the Bronx in the New York of the early 1970s, where hip-hop music was born as a major part of a new culture of peace created by African Americans and immigrants. The story of hip-hop, now one of the world’s most dominant music genres, is a fascinating one. Let’s explore it."
+   ],
+   "ko": [
+    "경기 침체 후 빠르게 슬럼가로 변해가는 어느 도시 지역을 상상해 보라. 기업들은 문을 닫고 건물 주인들은 떠나버렸다. 이 지역은 버려진 건물들로 가득 차 있다. 겨울에도 난방이 되지 않는다. 이사 갈 여력이 없는 사람들만 남는다. 실업률은 높고, 갱단이 많이 생겨나고, 젊은이들 사이의 갱단 폭력은 일상이 된다. 거리 구석구석마다 절망이 있다. 그러나 어느 날, 무료 급식과 의료 프로그램으로 존경받는 Ghetto Brothers라는 한 갱단이 싸움을 멈추고 대신 젊은이들이 단결하여 더 나은 공동체를 만들자고 설득하기로 결정한다. 그들은 평화 협정을 제안한다. \"이건 평화를 위한 겁니다, 여러분. 폭력이 우리 형제들을 앗아갔죠. 더 이상 우린 갱단의 일원이 아닙니다. 우린 이 마을을 더 살기 좋은 곳으로 만들어야 해요.\" 이 새로운 목소리에 힘입어 지역 전역의 갱단 대표들이 협정에 서명한다. 그들은 결코 다시는 분쟁 해결에 폭력을 사용하지 않을 것이다.",
+    "이것이 1970년대 초 뉴욕의 브롱스인데, 이곳에서 힙합 음악은 아프리카계 미국인들과 이민자들이 창조한 새로운 평화 문화의 한 주축으로서 탄생하였다. 현재 세계에서 가장 지배적인 음악 장르의 하나인 힙합의 이야기는 매혹적이다. 그 이야기를 탐구해 보자."
+   ],
+   "sentences": [
+    "Imagine an urban area that is fast becoming a slum after an economic recession.",
+    "Businesses close their doors and building owners have left.",
+    "The area is full of abandoned buildings.",
+    "There is no heating even in winter.",
+    "Only those who can’t afford to move out remain.",
+    "Unemployment is high, many gangs emerge, and gang violence between young people becomes an everyday thing.",
+    "Despair is on every street corner.",
+    "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community.",
+    "They suggest a peace treaty.",
+    "“This is for peace, men.",
+    "The violence took away our brothers.",
+    "We’re not gangsters anymore.",
+    "We’ve got to make this town a better place to live.”",
+    "Thanks to these new voices, gang leaders from all over the area sign the treaty.",
+    "Never again will they use violence to solve their disputes.",
+    "This is the Bronx in the New York of the early 1970s, where hip-hop music was born as a major part of a new culture of peace created by African Americans and immigrants.",
+    "The story of hip-hop, now one of the world’s most dominant music genres, is a fascinating one.",
+    "Let’s explore it."
+   ],
+   "words": [
+    {
+     "en": "urban",
+     "ko": "도시의",
+     "src": "school",
+     "sent": "Imagine an urban area that is fast becoming a slum after an economic recession."
+    },
+    {
+     "en": "slum",
+     "ko": "빈민가, 슬럼",
+     "src": "school",
+     "sent": "Imagine an urban area that is fast becoming a slum after an economic recession."
+    },
+    {
+     "en": "economic recession",
+     "ko": "경기 침체, 불황",
+     "src": "school",
+     "sent": "Imagine an urban area that is fast becoming a slum after an economic recession."
+    },
+    {
+     "en": "abandoned",
+     "ko": "버려진",
+     "src": "school",
+     "sent": "The area is full of abandoned buildings."
+    },
+    {
+     "en": "can/cannot afford",
+     "ko": "~할 여유가 있다/없다",
+     "src": "school",
+     "sent": "Only those who can’t afford to move out remain."
+    },
+    {
+     "en": "move out",
+     "ko": "이사 나가다",
+     "src": "school",
+     "sent": "Only those who can’t afford to move out remain."
+    },
+    {
+     "en": "unemployment",
+     "ko": "실업, 실업률",
+     "src": "school",
+     "sent": "Unemployment is high, many gangs emerge, and gang violence between young people becomes an everyday thing."
+    },
+    {
+     "en": "gang",
+     "ko": "갱단, 폭력단",
+     "src": "school",
+     "sent": "Unemployment is high, many gangs emerge, and gang violence between young people becomes an everyday thing."
+    },
+    {
+     "en": "gangster",
+     "ko": "갱단원, 폭력배",
+     "src": "school",
+     "sent": "We’re not gangsters anymore."
+    },
+    {
+     "en": "emerge",
+     "ko": "나타나다, 생겨나다",
+     "src": "school",
+     "sent": "Unemployment is high, many gangs emerge, and gang violence between young people becomes an everyday thing."
+    },
+    {
+     "en": "violence",
+     "ko": "폭력",
+     "src": "school",
+     "sent": "Unemployment is high, many gangs emerge, and gang violence between young people becomes an everyday thing."
+    },
+    {
+     "en": "despair",
+     "ko": "절망",
+     "src": "school",
+     "sent": "Despair is on every street corner."
+    },
+    {
+     "en": "respect",
+     "ko": "존경하다; 존경",
+     "src": "school",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "medical care",
+     "ko": "의료서비스",
+     "src": "school",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "persuade A to V",
+     "ko": "A에게 V하도록 설득하다",
+     "src": "school",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "unite",
+     "ko": "단결하다, 하나로 묶다",
+     "src": "school",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "suggest",
+     "ko": "제안하다, 암시하다, 연상시키다",
+     "src": "school",
+     "sent": "They suggest a peace treaty."
+    },
+    {
+     "en": "peace treaty",
+     "ko": "평화 협정",
+     "src": "school",
+     "sent": "They suggest a peace treaty."
+    },
+    {
+     "en": "take away",
+     "ko": "제거하다, 죽이다",
+     "src": "school",
+     "sent": "The violence took away our brothers."
+    },
+    {
+     "en": "have got to V",
+     "ko": "~ 해야 한다",
+     "src": "school",
+     "sent": "We’ve got to make this town a better place to live.”"
+    },
+    {
+     "en": "dispute",
+     "ko": "분쟁, 다툼",
+     "src": "school",
+     "sent": "Never again will they use violence to solve their disputes."
+    },
+    {
+     "en": "immigrant",
+     "ko": "이민자",
+     "src": "school",
+     "sent": "This is the Bronx in the New York of the early 1970s, where hip-hop music was born as a major part of a new culture of peace created by African Americans and immigrants."
+    },
+    {
+     "en": "dominant",
+     "ko": "우세한, 지배적인",
+     "src": "school",
+     "sent": "The story of hip-hop, now one of the world’s most dominant music genres, is a fascinating one."
+    },
+    {
+     "en": "fascinating",
+     "ko": "매혹적인, 흥미로운",
+     "src": "school",
+     "sent": "The story of hip-hop, now one of the world’s most dominant music genres, is a fascinating one."
+    },
+    {
+     "en": "explore",
+     "ko": "탐험하다, 탐구하다",
+     "src": "school",
+     "sent": "Let’s explore it."
+    },
+    {
+     "en": "area",
+     "ko": "n. 지역",
+     "src": "wordtest",
+     "sent": "Imagine an urban area that is fast becoming a slum after an economic recession."
+    },
+    {
+     "en": "owner",
+     "ko": "n. 소유주, 주인",
+     "src": "wordtest",
+     "sent": "Businesses close their doors and building owners have left."
+    },
+    {
+     "en": "leave",
+     "ko": "vi. 떠나다",
+     "src": "wordtest",
+     "sent": "Businesses close their doors and building owners have left."
+    },
+    {
+     "en": "full of ~",
+     "ko": "~으로 가득 찬",
+     "src": "wordtest",
+     "sent": "The area is full of abandoned buildings."
+    },
+    {
+     "en": "heating",
+     "ko": "n. 난방",
+     "src": "wordtest",
+     "sent": "There is no heating even in winter."
+    },
+    {
+     "en": "afford+to부정사",
+     "ko": "~할 여유가 되다, 형편이 되다",
+     "src": "wordtest",
+     "sent": "Only those who can’t afford to move out remain."
+    },
+    {
+     "en": "remain",
+     "ko": "vi. 남아 있다",
+     "src": "wordtest",
+     "sent": "Only those who can’t afford to move out remain."
+    },
+    {
+     "en": "free",
+     "ko": "a. 무료의",
+     "src": "wordtest",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "meal",
+     "ko": "n. 식사",
+     "src": "wordtest",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "instead",
+     "ko": "adv. 대신에",
+     "src": "wordtest",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "persuade",
+     "ko": "vt. ~을 설득하다",
+     "src": "wordtest",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "community",
+     "ko": "n. (같은 성향의) 공동체, 커뮤니티",
+     "src": "wordtest",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    },
+    {
+     "en": "not ~ anymore",
+     "ko": "더 이상 ~하지 않는",
+     "src": "wordtest",
+     "sent": "We’re not gangsters anymore."
+    },
+    {
+     "en": "thanks to ~",
+     "ko": "~ 덕분에",
+     "src": "wordtest",
+     "sent": "Thanks to these new voices, gang leaders from all over the area sign the treaty."
+    },
+    {
+     "en": "all over ~",
+     "ko": "~의 전체에 걸쳐",
+     "src": "wordtest",
+     "sent": "Thanks to these new voices, gang leaders from all over the area sign the treaty."
+    },
+    {
+     "en": "sign",
+     "ko": "vt. ~에 서명하다",
+     "src": "wordtest",
+     "sent": "Thanks to these new voices, gang leaders from all over the area sign the treaty."
+    },
+    {
+     "en": "solve",
+     "ko": "vt. ~을 해결하다",
+     "src": "wordtest",
+     "sent": "Never again will they use violence to solve their disputes."
+    },
+    {
+     "en": "hip-hop",
+     "ko": "a. 힙합의 n. 힙합",
+     "src": "wordtest",
+     "sent": "This is the Bronx in the New York of the early 1970s, where hip-hop music was born as a major part of a new culture of peace created by African Americans and immigrants."
+    },
+    {
+     "en": "major",
+     "ko": "a. 주요한, 중요한",
+     "src": "wordtest",
+     "sent": "This is the Bronx in the New York of the early 1970s, where hip-hop music was born as a major part of a new culture of peace created by African Americans and immigrants."
+    },
+    {
+     "en": "because of ~",
+     "ko": "~ 때문에",
+     "src": "wordtest",
+     "sent": "One day, however, a gang called the Ghetto Brothers, which is respected because of its free meal and medical care programs, decides to stop fighting and instead persuade young people to unite and create a better community."
+    }
+   ]
+  },
+  {
+   "id": "eng2-l1-p18",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 18쪽",
+   "section": "DJing, Breakdancing, and MCing / 디제잉, 브레이크댄스, 엠씨잉",
+   "page": 18,
+   "order": 2,
+   "en": [
+    "After the peace treaty, the gangs that had fought one another started partying together. Abandoned buildings and parking lots were used for events called block parties. What eventually emerged from these parties? A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti. It replaced gang violence with music, dance, art, and style.",
+    "The most popular block parties were those hosted by DJ Kool Herc, who is regarded as the founding father of hip-hop. Herc’s party for his sister’s birthday in August 1973 is now known as the birthplace of hip-hop music because of his new DJ technique. At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break. No longer did people have to stop dancing at the end of the record while the DJ changed the LP disc. Kool Herc’s style of DJing quickly became influential in the rise of hip-hop music and breakdancing."
+   ],
+   "ko": [
+    "평화 협정 후, 서로 싸웠던 갱들이 함께 파티를 벌이기 시작했다. 버려진 건물과 주차장들이 블록 파티라는 행사에 사용되었다. 이 파티들에서 결국 무엇이 출현했는가? 디제잉, 브레이크댄스, 엠씨잉, 그래피티를 기반으로 한, 힙합 문화라고 불리는 활기찬 청년 운동이다. 이 운동은 갱단 폭력을 음악, 춤, 예술, 스타일로 대체했다.",
+    "가장 인기있는 블록 파티는 디제이 Kool Herc가 주최한 파티였고, 그는 힙합의 창시자로 간주된다. 1973년 8월 Herc의 여동생 생일 파티는 그가 사용한 새로운 디제이 테크닉 때문에 지금은 힙합 음악의 발생지로 알려져 있다. Herc는 이 파티에서 두 개의 턴테이블을 동시에 사용하여 동일한 레코드판 두 개를 재생한 다음, 브레이크라는 드럼 연주 구간을 연장시키기 위해 두 레코드판을 번갈아 다루었다. 사람들은 더 이상 레코드판이 다 돌아간 후 디제이가 LP 디스크를 교체하는 동안 춤을 멈출 필요가 없어졌다. Kool Herc의 디제잉 스타일은 힙합 음악과 브레이크댄스의 부상에 빠르게 영향을 미쳤다."
+   ],
+   "sentences": [
+    "After the peace treaty, the gangs that had fought one another started partying together.",
+    "Abandoned buildings and parking lots were used for events called block parties.",
+    "What eventually emerged from these parties?",
+    "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti.",
+    "It replaced gang violence with music, dance, art, and style.",
+    "The most popular block parties were those hosted by DJ Kool Herc, who is regarded as the founding father of hip-hop.",
+    "Herc’s party for his sister’s birthday in August 1973 is now known as the birthplace of hip-hop music because of his new DJ technique.",
+    "At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break.",
+    "No longer did people have to stop dancing at the end of the record while the DJ changed the LP disc.",
+    "Kool Herc’s style of DJing quickly became influential in the rise of hip-hop music and breakdancing."
+   ],
+   "words": [
+    {
+     "en": "fight - fought - fought",
+     "ko": "싸우다",
+     "src": "school",
+     "sent": null
+    },
+    {
+     "en": "party",
+     "ko": "파티; 파티를 하다",
+     "src": "school",
+     "sent": "After the peace treaty, the gangs that had fought one another started partying together."
+    },
+    {
+     "en": "parking lot",
+     "ko": "주차장",
+     "src": "school",
+     "sent": "Abandoned buildings and parking lots were used for events called block parties."
+    },
+    {
+     "en": "block party",
+     "ko": "블록 파티",
+     "src": "school",
+     "sent": "Abandoned buildings and parking lots were used for events called block parties."
+    },
+    {
+     "en": "vibrant",
+     "ko": "활기찬, 생기 넘치는",
+     "src": "school",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "based on",
+     "ko": "~에 기반을 둔",
+     "src": "school",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "DJing",
+     "ko": "디제잉, 음악을 틀고 믹싱하는 활동",
+     "src": "school",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "MCing",
+     "ko": "MC 활동, 랩을 하며 분위기를 이끄는 것",
+     "src": "school",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "graffiti",
+     "ko": "그래피티, (공공장소의 벽에 하는) 낙서",
+     "src": "school",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "replace A with B",
+     "ko": "A를 B로 대체하다",
+     "src": "school",
+     "sent": "It replaced gang violence with music, dance, art, and style."
+    },
+    {
+     "en": "host",
+     "ko": "주최하다; 주최자",
+     "src": "school",
+     "sent": "The most popular block parties were those hosted by DJ Kool Herc, who is regarded as the founding father of hip-hop."
+    },
+    {
+     "en": "regard A as B",
+     "ko": "A를 B로 여기다",
+     "src": "school",
+     "sent": "The most popular block parties were those hosted by DJ Kool Herc, who is regarded as the founding father of hip-hop."
+    },
+    {
+     "en": "found",
+     "ko": "설립하다, 창립하다",
+     "src": "school",
+     "sent": "The most popular block parties were those hosted by DJ Kool Herc, who is regarded as the founding father of hip-hop."
+    },
+    {
+     "en": "founding father",
+     "ko": "창시자, 창립자",
+     "src": "school",
+     "sent": "The most popular block parties were those hosted by DJ Kool Herc, who is regarded as the founding father of hip-hop."
+    },
+    {
+     "en": "birthplace",
+     "ko": "발생지, 탄생지",
+     "src": "school",
+     "sent": "Herc’s party for his sister’s birthday in August 1973 is now known as the birthplace of hip-hop music because of his new DJ technique."
+    },
+    {
+     "en": "turntable",
+     "ko": "(음반을 돌리는) 턴테이블",
+     "src": "school",
+     "sent": "At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break."
+    },
+    {
+     "en": "at the same time",
+     "ko": "동시에",
+     "src": "school",
+     "sent": "At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break."
+    },
+    {
+     "en": "switch",
+     "ko": "(번갈아) 바꾸다",
+     "src": "school",
+     "sent": "At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break."
+    },
+    {
+     "en": "extend",
+     "ko": "연장하다, 늘이다",
+     "src": "school",
+     "sent": "At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break."
+    },
+    {
+     "en": "no longer",
+     "ko": "(부정어) 더 이상 ~않다",
+     "src": "school",
+     "sent": "No longer did people have to stop dancing at the end of the record while the DJ changed the LP disc."
+    },
+    {
+     "en": "influential",
+     "ko": "영향력 있는",
+     "src": "school",
+     "sent": "Kool Herc’s style of DJing quickly became influential in the rise of hip-hop music and breakdancing."
+    },
+    {
+     "en": "rise",
+     "ko": "등장, 발전; 증가",
+     "src": "school",
+     "sent": "Kool Herc’s style of DJing quickly became influential in the rise of hip-hop music and breakdancing."
+    },
+    {
+     "en": "breakdancing",
+     "ko": "n. 브레이크댄싱 (1970년대 뉴욕에서 아프리카계 미국인과 라틴계 젊은이들을 중심으로 발달한 자유롭고 곡예적인 거리 춤)",
+     "src": "wordtest",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "event",
+     "ko": "n. 행사, 이벤트",
+     "src": "wordtest",
+     "sent": "Abandoned buildings and parking lots were used for events called block parties."
+    },
+    {
+     "en": "eventually",
+     "ko": "adv. 결국, 마침내",
+     "src": "wordtest",
+     "sent": "What eventually emerged from these parties?"
+    },
+    {
+     "en": "youth",
+     "ko": "n. 청년, 젊은이",
+     "src": "wordtest",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "movement",
+     "ko": "n. (사회적∙정치적) 운동; n. 동작",
+     "src": "wordtest",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "be known as ~",
+     "ko": "~이라고 알려지다",
+     "src": "wordtest",
+     "sent": "Herc’s party for his sister’s birthday in August 1973 is now known as the birthplace of hip-hop music because of his new DJ technique."
+    },
+    {
+     "en": "switch between ~",
+     "ko": "~의 사이를 넘나들다",
+     "src": "wordtest",
+     "sent": "At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break."
+    },
+    {
+     "en": "section",
+     "ko": "n. 구간",
+     "src": "wordtest",
+     "sent": "At this party, using two turntables at the same time, Herc played two copies of the same record and then switched between them to extend the drum section known as the break."
+    },
+    {
+     "en": "break",
+     "ko": "n. [음악] 브레이크(보컬    없이 드럼 비트만 나오는  가장 신나는 구간)",
+     "src": "wordtest",
+     "sent": "A vibrant youth movement called hip-hop culture, based on DJing, breakdancing, MCing, and graffiti."
+    },
+    {
+     "en": "LP",
+     "ko": "n. 엘피 (Long Playing 또는 Long Play의 약자)",
+     "src": "wordtest",
+     "sent": "No longer did people have to stop dancing at the end of the record while the DJ changed the LP disc."
+    },
+    {
+     "en": "disc",
+     "ko": "n. 디스크, 원형의 판",
+     "src": "wordtest",
+     "sent": "No longer did people have to stop dancing at the end of the record while the DJ changed the LP disc."
+    }
+   ]
+  },
+  {
+   "id": "eng2-l1-p19",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 19쪽",
+   "section": "DJing, Breakdancing, and MCing / 디제잉, 브레이크댄스, 엠씨잉",
+   "page": 19,
+   "order": 3,
+   "en": [
+    "The break section became the most anticipated part of a song. People would form dancer circles and use the break to show off their individual dancing skills. Kool Herc named the people dancing to his music B-Boys and B-Girls, short for Break-Boys and Break-Girls. These people began to dance in groups in the streets and build a street dance battle culture.",
+    "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd. They would shout phrases like “To the beat” and “You don’t stop!” This was the beginning of rapping or MCing. When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties. This separate role became MCing."
+   ],
+   "ko": [
+    "브레이크 구간은 노래에서 가장 기대 되는 부분이 되었다. 사람들은 춤꾼들의 원을 만들어 브레이크 구간 동안 각자의 춤 실력을 뽐내곤 했다. Kool Herc는 자신의 음악에 맞추어 춤추는 사람들을 브레이크 보이와 브레이크 걸의 줄임말로 비보이와 비걸이라고 불렀다. 이들은 거리에서 무리 지어 춤을 추면서 거리의 댄스 경연 문화를 구축하기 시작했다.",
+    "Kool Herc와 같은 디제이들은 관중의 흥을 돋우기 위해 노래의 악기 연주 구간 동안 박자와 라임을 넣은 말을 하곤 했다. 그들은 \"리듬에 맞춰\"와 \"멈추지 마!\"와 같은 문구들을 소리치곤 했다. 이것이 랩, 즉 엠씨잉의 시작이었다. 디제이들은 자신이 디제잉과 리듬감 있는 외침을 동시에 할 수가 없을 때, 친구에게 파티에서 청중에게 말하는 역할 즉 사회자 곧 엠씨의 역할을 부탁했다. 이 별도의 역할이 엠씨잉이 된 것이다."
+   ],
+   "sentences": [
+    "The break section became the most anticipated part of a song.",
+    "People would form dancer circles and use the break to show off their individual dancing skills.",
+    "Kool Herc named the people dancing to his music B-Boys and B-Girls, short for Break-Boys and Break-Girls.",
+    "These people began to dance in groups in the streets and build a street dance battle culture.",
+    "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd.",
+    "They would shout phrases like “To the beat” and “You don’t stop!”",
+    "This was the beginning of rapping or MCing.",
+    "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties.",
+    "This separate role became MCing."
+   ],
+   "words": [
+    {
+     "en": "anticipated",
+     "ko": "기대되는, 고대하던",
+     "src": "school",
+     "sent": "The break section became the most anticipated part of a song."
+    },
+    {
+     "en": "show off",
+     "ko": "과시하다, 자랑하다",
+     "src": "school",
+     "sent": "People would form dancer circles and use the break to show off their individual dancing skills."
+    },
+    {
+     "en": "short for~",
+     "ko": "~의 줄임말인",
+     "src": "school",
+     "sent": "Kool Herc named the people dancing to his music B-Boys and B-Girls, short for Break-Boys and Break-Girls."
+    },
+    {
+     "en": "rhythm",
+     "ko": "리듬, 율동",
+     "src": "school",
+     "sent": "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd."
+    },
+    {
+     "en": "rhyme",
+     "ko": "라임, 운",
+     "src": "school",
+     "sent": "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd."
+    },
+    {
+     "en": "instrumental",
+     "ko": "악기의, 악기 연주의",
+     "src": "school",
+     "sent": "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd."
+    },
+    {
+     "en": "excite",
+     "ko": "흥분시키다, 열광시키다",
+     "src": "school",
+     "sent": "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd."
+    },
+    {
+     "en": "crowd",
+     "ko": "군중, 관중",
+     "src": "school",
+     "sent": "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd."
+    },
+    {
+     "en": "phrase",
+     "ko": "구, 어구",
+     "src": "school",
+     "sent": "They would shout phrases like “To the beat” and “You don’t stop!”"
+    },
+    {
+     "en": "take the role of",
+     "ko": "~의 역할을 맡다",
+     "src": "school",
+     "sent": "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties."
+    },
+    {
+     "en": "address",
+     "ko": "(청중에게) 말하다, 연설하다 / (문제를) 처리하다, 다루다",
+     "src": "school",
+     "sent": "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties."
+    },
+    {
+     "en": "audience",
+     "ko": "청중, 관객",
+     "src": "school",
+     "sent": "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties."
+    },
+    {
+     "en": "that is",
+     "ko": "즉",
+     "src": "school",
+     "sent": "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties."
+    },
+    {
+     "en": "Master of Ceremonies (= MC)",
+     "ko": "(행사의) 진행자, 사회자",
+     "src": "school",
+     "sent": "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties."
+    },
+    {
+     "en": "separate",
+     "ko": "별개의, 분리된; 분리하다",
+     "src": "school",
+     "sent": "This separate role became MCing."
+    },
+    {
+     "en": "form",
+     "ko": "vt. ~을 형성하다",
+     "src": "wordtest",
+     "sent": "People would form dancer circles and use the break to show off their individual dancing skills."
+    },
+    {
+     "en": "individual",
+     "ko": "a. 개인의",
+     "src": "wordtest",
+     "sent": "People would form dancer circles and use the break to show off their individual dancing skills."
+    },
+    {
+     "en": "name",
+     "ko": "vt. ~의 이름을 짓다, ~을 …이라고 이름 짓다[부르다]",
+     "src": "wordtest",
+     "sent": "Kool Herc named the people dancing to his music B-Boys and B-Girls, short for Break-Boys and Break-Girls."
+    },
+    {
+     "en": "in groups",
+     "ko": "집단으로, 무리를 지어",
+     "src": "wordtest",
+     "sent": "These people began to dance in groups in the streets and build a street dance battle culture."
+    },
+    {
+     "en": "in rhythm",
+     "ko": "리듬[박자]에 맞춰",
+     "src": "wordtest",
+     "sent": "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd."
+    },
+    {
+     "en": "in rhyme",
+     "ko": "(각)운[운율]에 맞춰",
+     "src": "wordtest",
+     "sent": "DJs like Kool Herc would speak in rhythm and rhyme over instrumental parts of songs to excite the crowd."
+    },
+    {
+     "en": "shout",
+     "ko": "vt. ~을 외치다",
+     "src": "wordtest",
+     "sent": "They would shout phrases like “To the beat” and “You don’t stop!”"
+    },
+    {
+     "en": "beat",
+     "ko": "n. 박자, 장단",
+     "src": "wordtest",
+     "sent": "They would shout phrases like “To the beat” and “You don’t stop!”"
+    },
+    {
+     "en": "shouting",
+     "ko": "n. 외침",
+     "src": "wordtest",
+     "sent": "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties."
+    },
+    {
+     "en": "role",
+     "ko": "n. 역할",
+     "src": "wordtest",
+     "sent": "When DJs couldn’t do both DJing and rhythmic shouting at the same time, they asked a friend to take the role of addressing the audience, that is, of the Master of Ceremonies or MC, at their parties."
+    }
+   ]
+  },
+  {
+   "id": "eng2-l1-p20",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 20쪽",
+   "section": "The Origin of the Word Hip-Hop / 힙합이라는 말의 기원",
+   "page": 20,
+   "order": 4,
+   "en": [
+    "Then where did the word hip-hop originate from? Nobody knows the exact origin, but it is said that the word hip-hop was first used at a block party. A young man at the party was about to join the army. His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.” The crowd loved it. After that, MCs tried out new lines at parties like “Hip, hop, hippy to the hippy hop-bop,” “I said a hip-hop, a hibbit, hibby-dibby, hip-hip-hop and you don’t stop.” Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success.",
+    "The new music and dancing spread very fast. There was a sharp unexplained decline in violence during the 1980s in New York. One police officer asked a boy on the street if he knew why. The boy said, “It’s because they’re dancing.”"
+   ],
+   "ko": [
+    "그러면 힙합이라는 말은 어디에서 유래한 걸까? 정확한 유래는 아무도 모르지만, 힙합이라는 단어는 어느 블록 파티에서 처음 사용되었다고 한다. 파티에 참석한 한 청년이 곧 군대에 입대할 예정이었다. 그의 좋은 친구이자 그 파티의 엠씨가 군 교관처럼 박자에 맞춰 무대를 가로질러 움직이면서 \"힙합 힙합 힙합\"을 외침으로써 그 청년에게 자유의 시절이 끝났음을 장난스레 상기시켰다. 청중들은 그것을 좋아했다. 그 후 엠씨들은 파티에서 \"힙, 합, 히피 투 더 히피 합밥\", \"내가 말했지, 힙합이라고, 힙빗, 힙비덥비, 힙합합이라고, 그럼 너도 멈추지 마.\"와 같은 새로운 대사를 시도했다. 그러한 대사들은 랩의 표준적인 부분이 되었으며, 최초의 힙합 앨범 <Rapper's Delight(래퍼의 기쁨)>(1979)에서 가사의 일부로 들어갔고, 이 앨범은 즉각적인 성공을 거두었다.",
+    "새로운 음악과 춤은 매우 빠르게 퍼져 나갔다. 1980년대 뉴욕에서는 설명할 수 없는 급격한 폭력 사건 감소가 있었다. 한 경찰관은 거리에 있는 한 소년에게 이유를 아냐고 물었다. 그 소년은 \"그건 그들이 춤추고 있기 때문이죠.\"라고 말했다."
+   ],
+   "sentences": [
+    "Then where did the word hip-hop originate from?",
+    "Nobody knows the exact origin, but it is said that the word hip-hop was first used at a block party.",
+    "A young man at the party was about to join the army.",
+    "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”",
+    "The crowd loved it.",
+    "After that, MCs tried out new lines at parties like “Hip, hop, hippy to the hippy hop-bop,”",
+    "“I said a hip-hop, a hibbit, hibby-dibby, hip-hip-hop and you don’t stop.”",
+    "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success.",
+    "The new music and dancing spread very fast.",
+    "There was a sharp unexplained decline in violence during the 1980s in New York.",
+    "One police officer asked a boy on the street if he knew why.",
+    "The boy said, “It’s because they’re dancing.”"
+   ],
+   "words": [
+    {
+     "en": "origin",
+     "ko": "기원, 유래",
+     "src": "school",
+     "sent": "Then where did the word hip-hop originate from?"
+    },
+    {
+     "en": "originate from ~",
+     "ko": "~에서 유래하다, 비롯되다",
+     "src": "school",
+     "sent": "Then where did the word hip-hop originate from?"
+    },
+    {
+     "en": "exact",
+     "ko": "정확한",
+     "src": "school",
+     "sent": "Nobody knows the exact origin, but it is said that the word hip-hop was first used at a block party."
+    },
+    {
+     "en": "be about to V",
+     "ko": "(아주 가까운 미래) 막 V하려 하다",
+     "src": "school",
+     "sent": "A young man at the party was about to join the army."
+    },
+    {
+     "en": "join the army",
+     "ko": "군대에 들어가다, 입대하다",
+     "src": "school",
+     "sent": "A young man at the party was about to join the army."
+    },
+    {
+     "en": "remind",
+     "ko": "상기시키다",
+     "src": "school",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "jokey (joky)",
+     "ko": "농담조의, 재미있는",
+     "src": "school",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "military instructor",
+     "ko": "(군대의) 교관",
+     "src": "school",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "to the beat",
+     "ko": "비트에 맞춰",
+     "src": "school",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "chant",
+     "ko": "(반복하여) 구호를 외치다; 구호",
+     "src": "school",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "try out",
+     "ko": "시험해보다",
+     "src": "school",
+     "sent": "After that, MCs tried out new lines at parties like “Hip, hop, hippy to the hippy hop-bop,”"
+    },
+    {
+     "en": "line",
+     "ko": "대사, 가사",
+     "src": "school",
+     "sent": "After that, MCs tried out new lines at parties like “Hip, hop, hippy to the hippy hop-bop,”"
+    },
+    {
+     "en": "standard",
+     "ko": "표준적인; 기준",
+     "src": "school",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    },
+    {
+     "en": "lyric",
+     "ko": "가사",
+     "src": "school",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    },
+    {
+     "en": "immediate",
+     "ko": "즉각적인",
+     "src": "school",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    },
+    {
+     "en": "spread - spread - spread",
+     "ko": "퍼지다, 확산되다",
+     "src": "school",
+     "sent": "The new music and dancing spread very fast."
+    },
+    {
+     "en": "unexplained",
+     "ko": "설명되지 않은, 밝혀지지 않은",
+     "src": "school",
+     "sent": "There was a sharp unexplained decline in violence during the 1980s in New York."
+    },
+    {
+     "en": "decline",
+     "ko": "감소, 하락; 감소하다",
+     "src": "school",
+     "sent": "There was a sharp unexplained decline in violence during the 1980s in New York."
+    },
+    {
+     "en": "be over",
+     "ko": "끝나다",
+     "src": "wordtest",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "move across ~",
+     "ko": "~을 가로질러 가다",
+     "src": "wordtest",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "stage",
+     "ko": "n. 무대",
+     "src": "wordtest",
+     "sent": "His good friend, the MC of the party, reminded him in a jokey way that his days of freedom were over by moving across the stage like a military instructor to the beat, chanting, “Hip-hop-hip-hop-hip-hop.”"
+    },
+    {
+     "en": "such",
+     "ko": "a. 그러한",
+     "src": "wordtest",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    },
+    {
+     "en": "include ~ in …",
+     "ko": "~을 …에 포함시키다",
+     "src": "wordtest",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    },
+    {
+     "en": "recorded",
+     "ko": "a. 녹음된",
+     "src": "wordtest",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    },
+    {
+     "en": "delight",
+     "ko": "n. 큰 기쁨, 환희, 즐거움",
+     "src": "wordtest",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    },
+    {
+     "en": "success",
+     "ko": "n. 성공",
+     "src": "wordtest",
+     "sent": "Such lines became a standard part of rap and were included in the lyrics of the first recorded hip-hop album, Rapper’s Delight (1979), which was an immediate success."
+    }
+   ]
+  },
+  {
+   "id": "eng2-l1-p21",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 21쪽",
+   "section": "The Messages of Hip-Hop / 힙합의 메시지",
+   "page": 21,
+   "order": 5,
+   "en": [
+    "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper. However, a significant shift occurred during the rise of hip-hop music in the 1980s. Most importantly, the appearance of The Message by the group Grandmaster Flash and Furious Five in 1982 was groundbreaking. This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen. With this song, hip-hop, whose original aim was creating peace through partying, started a new tradition of social criticism against injustice. The Message became one of the most influential rap singles of all time, and was followed by many hip-hop songs that confronted racial discrimination in the 1980s and 1990s. At the same time, their music with its rhythmic beat and rapping made people move or dance. People heard the social message while moving to the beat."
+   ],
+   "ko": [
+    "초기 힙합의 파티 구호로 출발한 랩 가사는 일반적으로 다 함께 즐거운 시간을 갖자는 내용과 디제이나 래퍼의 능력을 뽐내는 내용에 초점을 두었다. 그러나 1980년대 힙합 음악의 부상 시기에 중요한 변화가 일어났다. 가장 중요한 것은, 1982년 그룹 Grandmaster Flash and Furious Five의 노래 <The Message(메시지)>의 등장이 획기적이었다는 점이다. 이 노래의 강력한 가사는 게토에서 태어나 이등 시민으로 살다가 죽어야 했던 소년의 슬픈 이야기를 포함하여 게토에서의 삶의 가혹한 현실을 자세히 묘사했다. 파티를 통해 평화를 창조하는 것이 본래 목표였던 힙합은 이 노래를 통해 불의에 저항하는 새로운 사회 비판의 전통을 시작했다. <The Message>는 역사상 가장 영향력 있는 랩 싱글 중 하나가 되었고, 1980년대와 1990년대에 인종 차별에 맞서는 많은 힙합 노래가 뒤를 이었다. 그와 동시에, 리듬감 있는 박자와 랩이 어우러진 그들의 음악은 사람들을 움직이게 하고 춤추게 만들었다. 사람들은 비트에 맞춰 몸을 움직이면서 사회적 메시지를 들었다."
+   ],
+   "sentences": [
+    "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper.",
+    "However, a significant shift occurred during the rise of hip-hop music in the 1980s.",
+    "Most importantly, the appearance of The Message by the group Grandmaster Flash and Furious Five in 1982 was groundbreaking.",
+    "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen.",
+    "With this song, hip-hop, whose original aim was creating peace through partying, started a new tradition of social criticism against injustice.",
+    "The Message became one of the most influential rap singles of all time, and was followed by many hip-hop songs that confronted racial discrimination in the 1980s and 1990s.",
+    "At the same time, their music with its rhythmic beat and rapping made people move or dance.",
+    "People heard the social message while moving to the beat."
+   ],
+   "words": [
+    {
+     "en": "rap lyric",
+     "ko": "랩 가사",
+     "src": "school",
+     "sent": "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper."
+    },
+    {
+     "en": "typically",
+     "ko": "일반적으로, 보통",
+     "src": "school",
+     "sent": "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper."
+    },
+    {
+     "en": "focus on",
+     "ko": "~에 초점을 맞추다",
+     "src": "school",
+     "sent": "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper."
+    },
+    {
+     "en": "boast",
+     "ko": "자랑하다, 뽐내다",
+     "src": "school",
+     "sent": "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper."
+    },
+    {
+     "en": "significant",
+     "ko": "중요한, 상당한",
+     "src": "school",
+     "sent": "However, a significant shift occurred during the rise of hip-hop music in the 1980s."
+    },
+    {
+     "en": "shift",
+     "ko": "변화, 전환",
+     "src": "school",
+     "sent": "However, a significant shift occurred during the rise of hip-hop music in the 1980s."
+    },
+    {
+     "en": "appearance",
+     "ko": "등장, 출현",
+     "src": "school",
+     "sent": "Most importantly, the appearance of The Message by the group Grandmaster Flash and Furious Five in 1982 was groundbreaking."
+    },
+    {
+     "en": "groundbreaking",
+     "ko": "획기적인, 혁신적인",
+     "src": "school",
+     "sent": "Most importantly, the appearance of The Message by the group Grandmaster Flash and Furious Five in 1982 was groundbreaking."
+    },
+    {
+     "en": "detail",
+     "ko": "상세히 설명하다",
+     "src": "school",
+     "sent": "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen."
+    },
+    {
+     "en": "harsh",
+     "ko": "가혹한, 혹독한",
+     "src": "school",
+     "sent": "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen."
+    },
+    {
+     "en": "ghetto",
+     "ko": "빈민가",
+     "src": "school",
+     "sent": "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen."
+    },
+    {
+     "en": "second-class",
+     "ko": "이류의, 열등한",
+     "src": "school",
+     "sent": "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen."
+    },
+    {
+     "en": "aim",
+     "ko": "목표, 목적; 목표로 하다",
+     "src": "school",
+     "sent": "With this song, hip-hop, whose original aim was creating peace through partying, started a new tradition of social criticism against injustice."
+    },
+    {
+     "en": "tradition",
+     "ko": "전통",
+     "src": "school",
+     "sent": "With this song, hip-hop, whose original aim was creating peace through partying, started a new tradition of social criticism against injustice."
+    },
+    {
+     "en": "criticism",
+     "ko": "비판",
+     "src": "school",
+     "sent": "With this song, hip-hop, whose original aim was creating peace through partying, started a new tradition of social criticism against injustice."
+    },
+    {
+     "en": "injustice",
+     "ko": "부당함, 불의",
+     "src": "school",
+     "sent": "With this song, hip-hop, whose original aim was creating peace through partying, started a new tradition of social criticism against injustice."
+    },
+    {
+     "en": "of all time",
+     "ko": "역대, 지금까지, 역사상",
+     "src": "school",
+     "sent": "The Message became one of the most influential rap singles of all time, and was followed by many hip-hop songs that confronted racial discrimination in the 1980s and 1990s."
+    },
+    {
+     "en": "A is followed by B",
+     "ko": "B가 A를 뒤따르다 / A에 이어 B가 나오다",
+     "src": "school",
+     "sent": null
+    },
+    {
+     "en": "confront",
+     "ko": "맞서다, 직면하다",
+     "src": "school",
+     "sent": "The Message became one of the most influential rap singles of all time, and was followed by many hip-hop songs that confronted racial discrimination in the 1980s and 1990s."
+    },
+    {
+     "en": "racial",
+     "ko": "인종의",
+     "src": "school",
+     "sent": "The Message became one of the most influential rap singles of all time, and was followed by many hip-hop songs that confronted racial discrimination in the 1980s and 1990s."
+    },
+    {
+     "en": "discrimination",
+     "ko": "차별",
+     "src": "school",
+     "sent": "The Message became one of the most influential rap singles of all time, and was followed by many hip-hop songs that confronted racial discrimination in the 1980s and 1990s."
+    },
+    {
+     "en": "rhythmic",
+     "ko": "리듬감 있는",
+     "src": "school",
+     "sent": "At the same time, their music with its rhythmic beat and rapping made people move or dance."
+    },
+    {
+     "en": "start as ~",
+     "ko": "~으로서 출발하다",
+     "src": "wordtest",
+     "sent": "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper."
+    },
+    {
+     "en": "boast about ~",
+     "ko": "~을 뽐내다",
+     "src": "wordtest",
+     "sent": "Rap lyrics, which started as the party chants of early hip-hop, typically focused on having a good time together and boasting about the ability of the DJ or the rapper."
+    },
+    {
+     "en": "occur",
+     "ko": "vi. 일어나다, 발생하다",
+     "src": "wordtest",
+     "sent": "However, a significant shift occurred during the rise of hip-hop music in the 1980s."
+    },
+    {
+     "en": "reality",
+     "ko": "n. 현실",
+     "src": "wordtest",
+     "sent": "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen."
+    },
+    {
+     "en": "citizen",
+     "ko": "n. 시민",
+     "src": "wordtest",
+     "sent": "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen."
+    },
+    {
+     "en": "criticism against ~",
+     "ko": "~에 맞선 비판",
+     "src": "wordtest",
+     "sent": "With this song, hip-hop, whose original aim was creating peace through partying, started a new tradition of social criticism against injustice."
+    },
+    {
+     "en": "single",
+     "ko": "n. 싱글(곡), 싱글 음반",
+     "src": "wordtest",
+     "sent": "The Message became one of the most influential rap singles of all time, and was followed by many hip-hop songs that confronted racial discrimination in the 1980s and 1990s."
+    },
+    {
+     "en": "powerful",
+     "ko": "a. 강력한",
+     "src": "wordtest",
+     "sent": "This song’s powerful lyrics detailed the harsh realities of life in the ghetto, including the sad story of a boy who was born there and had to live and die as a second-class citizen."
+    }
+   ]
+  },
+  {
+   "id": "eng2-l1-p22",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 22쪽",
+   "section": "The Messages of Hip-Hop / 힙합의 메시지",
+   "page": 22,
+   "order": 6,
+   "en": [
+    "Also, a new attitude gradually emerged in hip-hop lyrics, which can be summarized as “respect.” Hip-hop music began to be a way to express respect for one another, and particularly for hip-hop pioneers. For rappers, the pioneers are heroes who overcame hardship and injustice and went on to create new music and culture. Therefore, many hip-hoppers agree that they cannot have too much respect for these heroes. The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources. Rappers also proudly expressed their feeling that they, too, and perhaps the audience, had suffered and survived in a similar way to the pioneers. This is why the message of respect is about both self-worth and respect for others. The importance of the idea of respect in hip-hop cannot be emphasized strongly enough."
+   ],
+   "ko": [
+    "또한 힙합 가사에 점차 새로운 태도가 나타났는데 그것은 '존경'으로 요약될 수 있다. 힙합 음악은 서로에 대한 존경, 특히 힙합의 선구자들에 대한 존경을 표현하는 한 방법이 되기 시작했다. 래퍼들에게 그 선구자들은 고난과 불의를 딛고 계속 나아가 새로운 음악과 문화를 창조해낸 영웅들이다. 그러므로 많은 힙합인들은 자신들이 이 영웅들에게 아무리 큰 존경심을 가져도 지나치지 않다는 데 동의한다. 힙합 장르의 역사를 요약할 때 자주 사용되는 '무에서 유를'이라는 어구 또한, 매우 제한된 자원에도 불구하고 게토에서 새로운 문화를 일구어낸 초기 힙합인들에 대한 존경의 표현이기도 하다. 래퍼들은 또한 그들 자신도, 어쩌면 청중들도, 그 선구자들과 비슷하게 고통을 겪고 살아남았다는 느낌을 자랑스럽게 표현했다. 그렇기 때문에 존경의 메시지는 자존감 그리고 타인에 대한 존경 둘 다에 관한 것이다. 힙합에서 존경이라는 개념의 중요성은 아무리 강하게 강조해도 지나치지 않다."
+   ],
+   "sentences": [
+    "Also, a new attitude gradually emerged in hip-hop lyrics, which can be summarized as “respect.”",
+    "Hip-hop music began to be a way to express respect for one another, and particularly for hip-hop pioneers.",
+    "For rappers, the pioneers are heroes who overcame hardship and injustice and went on to create new music and culture.",
+    "Therefore, many hip-hoppers agree that they cannot have too much respect for these heroes.",
+    "The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources.",
+    "Rappers also proudly expressed their feeling that they, too, and perhaps the audience, had suffered and survived in a similar way to the pioneers.",
+    "This is why the message of respect is about both self-worth and respect for others.",
+    "The importance of the idea of respect in hip-hop cannot be emphasized strongly enough."
+   ],
+   "words": [
+    {
+     "en": "attitude",
+     "ko": "태도",
+     "src": "school",
+     "sent": "Also, a new attitude gradually emerged in hip-hop lyrics, which can be summarized as “respect.”"
+    },
+    {
+     "en": "gradually",
+     "ko": "점차, 서서히",
+     "src": "school",
+     "sent": "Also, a new attitude gradually emerged in hip-hop lyrics, which can be summarized as “respect.”"
+    },
+    {
+     "en": "summarize",
+     "ko": "요약하다",
+     "src": "school",
+     "sent": "Also, a new attitude gradually emerged in hip-hop lyrics, which can be summarized as “respect.”"
+    },
+    {
+     "en": "pioneer",
+     "ko": "선구자, 개척자",
+     "src": "school",
+     "sent": "Hip-hop music began to be a way to express respect for one another, and particularly for hip-hop pioneers."
+    },
+    {
+     "en": "overcome - overcame - overcome",
+     "ko": "극복하다",
+     "src": "school",
+     "sent": "For rappers, the pioneers are heroes who overcame hardship and injustice and went on to create new music and culture."
+    },
+    {
+     "en": "hardship",
+     "ko": "고난, 어려움",
+     "src": "school",
+     "sent": "For rappers, the pioneers are heroes who overcame hardship and injustice and went on to create new music and culture."
+    },
+    {
+     "en": "injustice",
+     "ko": "부당함, 불의",
+     "src": "school",
+     "sent": "For rappers, the pioneers are heroes who overcame hardship and injustice and went on to create new music and culture."
+    },
+    {
+     "en": "go on to V",
+     "ko": "계속해서 V하다",
+     "src": "school",
+     "sent": "For rappers, the pioneers are heroes who overcame hardship and injustice and went on to create new music and culture."
+    },
+    {
+     "en": "cannot ~ too much / cannot ~ enough",
+     "ko": "아무리 ~해도 지나치지 않다; (강조) 매우 ~하다",
+     "src": "school",
+     "sent": "Therefore, many hip-hoppers agree that they cannot have too much respect for these heroes."
+    },
+    {
+     "en": "something from nothing",
+     "ko": "무에서 유를 만들어 내는 것",
+     "src": "school",
+     "sent": "The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources."
+    },
+    {
+     "en": "genre",
+     "ko": "장르, 유형",
+     "src": "school",
+     "sent": "The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources."
+    },
+    {
+     "en": "admiration",
+     "ko": "존경, 감탄",
+     "src": "school",
+     "sent": "The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources."
+    },
+    {
+     "en": "despite",
+     "ko": "~에도 불구하고",
+     "src": "school",
+     "sent": "The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources."
+    },
+    {
+     "en": "resource",
+     "ko": "자원",
+     "src": "school",
+     "sent": "The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources."
+    },
+    {
+     "en": "suffer",
+     "ko": "고통받다, 겪다",
+     "src": "school",
+     "sent": "Rappers also proudly expressed their feeling that they, too, and perhaps the audience, had suffered and survived in a similar way to the pioneers."
+    },
+    {
+     "en": "self-worth",
+     "ko": "자존감, 자기 가치",
+     "src": "school",
+     "sent": "This is why the message of respect is about both self-worth and respect for others."
+    },
+    {
+     "en": "emphasize",
+     "ko": "강조하다",
+     "src": "school",
+     "sent": "The importance of the idea of respect in hip-hop cannot be emphasized strongly enough."
+    },
+    {
+     "en": "express",
+     "ko": "vt. ~을 표현하다",
+     "src": "wordtest",
+     "sent": "Hip-hop music began to be a way to express respect for one another, and particularly for hip-hop pioneers."
+    },
+    {
+     "en": "particularly",
+     "ko": "adv. 특히",
+     "src": "wordtest",
+     "sent": "Hip-hop music began to be a way to express respect for one another, and particularly for hip-hop pioneers."
+    },
+    {
+     "en": "hip-hopper",
+     "ko": "n. 힙합인",
+     "src": "wordtest",
+     "sent": "Therefore, many hip-hoppers agree that they cannot have too much respect for these heroes."
+    },
+    {
+     "en": "agree that+완전한 절",
+     "ko": "~라는 것에 동의하다",
+     "src": "wordtest",
+     "sent": "Therefore, many hip-hoppers agree that they cannot have too much respect for these heroes."
+    },
+    {
+     "en": "cannot ~ too+형용사",
+     "ko": "아무리 ~해도 지나치지 않다",
+     "src": "wordtest",
+     "sent": "Therefore, many hip-hoppers agree that they cannot have too much respect for these heroes."
+    },
+    {
+     "en": "limited",
+     "ko": "a. 제한된",
+     "src": "wordtest",
+     "sent": "The phrase “something from nothing,” often used to summarize the genre’s history, is also an expression of admiration for early hip-hoppers, who developed a new culture in the ghetto despite very limited resources."
+    },
+    {
+     "en": "importance",
+     "ko": "n. 중요성",
+     "src": "wordtest",
+     "sent": "The importance of the idea of respect in hip-hop cannot be emphasized strongly enough."
+    },
+    {
+     "en": "cannot ~ enough",
+     "ko": "아무리 ~해도 충분하지 않다",
+     "src": "wordtest",
+     "sent": "The importance of the idea of respect in hip-hop cannot be emphasized strongly enough."
+    },
+    {
+     "en": "strongly",
+     "ko": "adv. 강하게",
+     "src": "wordtest",
+     "sent": "The importance of the idea of respect in hip-hop cannot be emphasized strongly enough."
+    },
+    {
+     "en": "express oneself",
+     "ko": "자신을 표현하다",
+     "src": "wordtest",
+     "sent": "Hip-hop music began to be a way to express respect for one another, and particularly for hip-hop pioneers."
+    }
+   ]
+  },
+  {
+   "id": "eng2-l1-p23",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 23쪽",
+   "section": "Hip-Hop in the 21st Century / 21세기 힙합",
+   "page": 23,
+   "order": 7,
+   "en": [
+    "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace. This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history. When hip-hop artist Kendrick Lamar was awarded a Pulitzer Prize for Music in 2018, it was another important event. It meant that hip-hop, which started as underground music, had become a major art form like classical music.",
+    "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others. With its unique and growing appeal, hip-hop continues to be a global phenomenon."
+   ],
+   "ko": [
+    "2001년 5월 16일 유엔에 제출된 '힙합 평화 선언문'은 힙합을 국제적인 평화 문화로 공식 인정했다. 이 문서는 브롱스에 평화를 가져오려 한 힙합 원래의 사명을 우리에게 상기시키고 힙합 역사에 대한 전 세계적인 존중을 암시한다. 힙합 아티스트 Kendrick Lamar가 2018년 퓰리처 음악상을 수상했을 때, 그것은 또 하나의 중요한 사건이었다. 그것은 언더그라운드 음악으로 시작된 힙합이 클래식 음악 같은 주요 예술 형식으로 자리 잡았다는 것을 의미했다.",
+    "힙합 음악이 1970년대에 평화를 위한 문화 운동의 일환으로 탄생했다면, 오늘날 점점 더 많은 사람들이 힙합을 자신을 표현하고 불의에 맞서 싸우고 사회적 메시지를 통해 변화를 가져오고, 그러면서도 여전히 음악에 몰두하면서 타인과 연결되는 하나의 강력한 수단으로 여긴다. 그 독특함과 점점 커지는 매력으로 인해 힙합은 계속해서 세계적인 현상이 되고 있다."
+   ],
+   "sentences": [
+    "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace.",
+    "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history.",
+    "When hip-hop artist Kendrick Lamar was awarded a Pulitzer Prize for Music in 2018, it was another important event.",
+    "It meant that hip-hop, which started as underground music, had become a major art form like classical music.",
+    "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others.",
+    "With its unique and growing appeal, hip-hop continues to be a global phenomenon."
+   ],
+   "words": [
+    {
+     "en": "declaration",
+     "ko": "선언, 선언문",
+     "src": "school",
+     "sent": "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace."
+    },
+    {
+     "en": "present",
+     "ko": "제시하다, 제출하다; 현재의",
+     "src": "school",
+     "sent": "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace."
+    },
+    {
+     "en": "recognize A as B",
+     "ko": "A를 B로 인정하다",
+     "src": "school",
+     "sent": "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace."
+    },
+    {
+     "en": "document",
+     "ko": "문서",
+     "src": "school",
+     "sent": "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history."
+    },
+    {
+     "en": "remind A of B",
+     "ko": "A에게 B를 상기시키다",
+     "src": "school",
+     "sent": "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history."
+    },
+    {
+     "en": "original",
+     "ko": "원래의, 최초의",
+     "src": "school",
+     "sent": "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history."
+    },
+    {
+     "en": "imply",
+     "ko": "암시하다",
+     "src": "school",
+     "sent": "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history."
+    },
+    {
+     "en": "award",
+     "ko": "수여하다; 상",
+     "src": "school",
+     "sent": "When hip-hop artist Kendrick Lamar was awarded a Pulitzer Prize for Music in 2018, it was another important event."
+    },
+    {
+     "en": "Pulitzer Prize",
+     "ko": "퓰리처상",
+     "src": "school",
+     "sent": "When hip-hop artist Kendrick Lamar was awarded a Pulitzer Prize for Music in 2018, it was another important event."
+    },
+    {
+     "en": "underground",
+     "ko": "비주류의, 언더그라운드의",
+     "src": "school",
+     "sent": "It meant that hip-hop, which started as underground music, had become a major art form like classical music."
+    },
+    {
+     "en": "regard A as B",
+     "ko": "A를 B로 여기다, 간주하다",
+     "src": "school",
+     "sent": "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others."
+    },
+    {
+     "en": "means",
+     "ko": "수단, 방법",
+     "src": "school",
+     "sent": "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others."
+    },
+    {
+     "en": "fight against",
+     "ko": "~에 맞서 싸우다",
+     "src": "school",
+     "sent": "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others."
+    },
+    {
+     "en": "bring about",
+     "ko": "~을 초래하다, 유발하다",
+     "src": "school",
+     "sent": "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others."
+    },
+    {
+     "en": "be engage with",
+     "ko": "~에 몰입하다, 참여하다",
+     "src": "school",
+     "sent": "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others."
+    },
+    {
+     "en": "be connected to",
+     "ko": "~에 연결되다",
+     "src": "school",
+     "sent": null
+    },
+    {
+     "en": "unique",
+     "ko": "독특한",
+     "src": "school",
+     "sent": "With its unique and growing appeal, hip-hop continues to be a global phenomenon."
+    },
+    {
+     "en": "appeal",
+     "ko": "매력, 호소력",
+     "src": "school",
+     "sent": "With its unique and growing appeal, hip-hop continues to be a global phenomenon."
+    },
+    {
+     "en": "phenomenon",
+     "ko": "현상",
+     "src": "school",
+     "sent": "With its unique and growing appeal, hip-hop continues to be a global phenomenon."
+    },
+    {
+     "en": "present ~ to …",
+     "ko": "~을 …에 제출하다",
+     "src": "wordtest",
+     "sent": "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace."
+    },
+    {
+     "en": "the UN",
+     "ko": "n. 유엔, 국제연합 (the United Nations)",
+     "src": "wordtest",
+     "sent": "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace."
+    },
+    {
+     "en": "officially",
+     "ko": "adv. 공식적으로",
+     "src": "wordtest",
+     "sent": "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace."
+    },
+    {
+     "en": "international",
+     "ko": "a. 국제적인",
+     "src": "wordtest",
+     "sent": "“The HipHop Declaration of Peace,” presented to the UN on May 16th, 2001, officially recognized hip-hop as an international culture of peace."
+    },
+    {
+     "en": "mission",
+     "ko": "n. 사명, 임무",
+     "src": "wordtest",
+     "sent": "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history."
+    },
+    {
+     "en": "bring ~ to …",
+     "ko": "~을 …에 가져오다",
+     "src": "wordtest",
+     "sent": "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history."
+    },
+    {
+     "en": "award+I·O+D·O",
+     "ko": "~에게 …을 수여하다",
+     "src": "wordtest",
+     "sent": "When hip-hop artist Kendrick Lamar was awarded a Pulitzer Prize for Music in 2018, it was another important event."
+    },
+    {
+     "en": "be engaged with ~",
+     "ko": "~에 몰입하다",
+     "src": "wordtest",
+     "sent": "If hip-hop music was born as part of a cultural movement for peace in the 1970s, today more and more people regard it as a powerful means to express oneself, fight against injustice, bring about change through social messages, and still be engaged with music and connected to others."
+    },
+    {
+     "en": "growing",
+     "ko": "a. 증가하는, 커지는",
+     "src": "wordtest",
+     "sent": "With its unique and growing appeal, hip-hop continues to be a global phenomenon."
+    },
+    {
+     "en": "global",
+     "ko": "a. 전 세계적인",
+     "src": "wordtest",
+     "sent": "This document reminds us of hip-hop’s original mission to bring peace to the Bronx, implying global respect for hip-hop history."
+    }
+   ]
+  },
+  {
+   "id": "eng2-l1-conversation",
+   "lesson": "eng2-l1",
+   "label": "영어II 1과 · 대화문",
+   "section": "CONVERSATION",
+   "page": 0,
+   "order": 99,
+   "inScope": false,
+   "en": [],
+   "ko": [],
+   "sentences": [],
+   "words": [
+    {
+     "en": "pop culture",
+     "ko": "n. 대중문화",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "come ~ across",
+     "ko": "~을 우연히 발견하다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "attention",
+     "ko": "n. 주목",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "blend",
+     "ko": "vt. ~을 혼합하다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "relevant",
+     "ko": "a. 관련된",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "performance",
+     "ko": "n. 공연",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "wave",
+     "ko": "n. (특정 현상의) 급증",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "bridge the gap",
+     "ko": "차이를 좁히다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "impressed",
+     "ko": "a. 깊은 인상을 받은",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "showcase",
+     "ko": "vt. ~을 선보이다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "modern",
+     "ko": "a. 현대의",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "setting",
+     "ko": "n. 환경",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "come up with ~",
+     "ko": "~을 생각해내다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "mass culture",
+     "ko": "대중문화",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "refer to ~",
+     "ko": "~을 지칭하다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "practice",
+     "ko": "n. 관행",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "trend",
+     "ko": "n. 추세",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "content",
+     "ko": "n. (웹 사이트의) 콘텐츠, 정보",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "streaming",
+     "ko": "n. 스트리밍 (인터넷상에서 영상이나 음성 등을 저장 없이 실시간으로 재생하는 방식)",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "social media",
+     "ko": "n. 소셜 미디어",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "significantly",
+     "ko": "adv. 상당히",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "influence",
+     "ko": "vt. ~에 영향을 주다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "platform",
+     "ko": "n. 플랫폼 (컴퓨터 시스템의 기반이 되는 하드웨어나 소프트웨어)",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "leave an impact",
+     "ko": "영향을 남기다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "evolve",
+     "ko": "vi. 발전하다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "fundraising",
+     "ko": "n. 기금 모금",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "cool",
+     "ko": "a. 멋진",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "mirror",
+     "ko": "n. (사실∙현상 등을) 반영하는 거울",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "reflect",
+     "ko": "vt. ~을 반영하다",
+     "src": "wordtest",
+     "sent": null
+    },
+    {
+     "en": "shape",
+     "ko": "vt. ~을 형성하다",
+     "src": "wordtest",
+     "sent": null
+    }
+   ]
+  }
+ ]
+}

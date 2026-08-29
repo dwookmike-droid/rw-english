@@ -1,0 +1,453 @@
+/* ===========================================================
+ *  backend-supabase.js — Postgres(Supabase) 어댑터 · 아카이빙용
+ *
+ *  시트와 다른 점 하나가 전부다. **기록을 행으로 쌓는다.**
+ *
+ *      시트    학생 한 명 = 한 칸에 든 JSON 덩어리 (5만 자에서 막힌다)
+ *      여기    파트 상태 · 시도 · 문항 · 단어기억이 각각 행
+ *
+ *  그래서 시험을 넘어 쌓인다. 단어 기억(`word_memory`)에는 시험 구분이 없다 —
+ *  1학기에 네 번 틀린 단어를 2학기 첫날에도 만나게 하려면 그래야 한다.
+ *  파트·점수는 `term_id` 로 시험마다 묶인다.
+ *
+ *  SDK 를 안 쓰고 REST(PostgREST·GoTrue)를 직접 부른다.
+ *  번들러가 없고 서비스워커로 캐시하는 정적 앱이라, 외부 모듈 하나 안 받는 편이 낫다.
+ *
+ *  ── 학생 인증 ──────────────────────────────────────────────
+ *  이름·반·PIN 4자리라는 지금 방식을 유지한다. 학생에게 이메일을 물을 수 없다.
+ *      email    이름-반 을 슬러그로 바꿔 `<slug>@ddj.local`
+ *      password PIN + CONFIG.PIN_SUFFIX  (Supabase 최소 6자 정책 때문)
+ *  처음 들어오는 학생은 자동으로 가입된다(시트 방식과 같다).
+ * =========================================================== */
+
+const SupabaseBackend = {
+  /**
+   * 세션을 학생용·선생님용으로 나눠 둔다.
+   *
+   * 한 키를 같이 쓰면 선생님이 자기 기기에서 대시보드를 열자마자
+   * 그 기기에 로그인해 둔 학생 세션이 선생님 것으로 덮인다.
+   * 학원 공용 태블릿에서는 그 반대도 일어난다.
+   */
+  scope: "student",                       // Admin 이 진입할 때 "teacher" 로 바꾼다
+  get SESSION_KEY() { return this.scope === "teacher" ? "rw_sb_session_teacher" : "rw_sb_session"; },
+
+  get url() { return ((window.CONFIG && CONFIG.SUPABASE_URL) || "").trim().replace(/\/+$/, ""); },
+  get key() { return ((window.CONFIG && CONFIG.SUPABASE_ANON_KEY) || "").trim(); },
+  // 시험 식별자는 학생에게 배정된 것에서 온다(exam.js). 배정 전에는 config 폴백.
+  get term() { return String((typeof Exam !== "undefined" && Exam.id) || (window.CONFIG && CONFIG.TERM_ID) || "term").trim(); },
+  get enabled() { return !!(this.url && this.key); },
+
+  /* ---------- 세션 ---------- */
+
+  _session() {
+    try { return JSON.parse(localStorage.getItem(this.SESSION_KEY)) || null; } catch (e) { return null; }
+  },
+  _setSession(s) {
+    try {
+      if (s) localStorage.setItem(this.SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(this.SESSION_KEY);
+    } catch (e) {}
+  },
+
+  _headers(extra) {
+    const s = this._session();
+    return Object.assign({
+      "apikey": this.key,
+      "Authorization": "Bearer " + ((s && s.access_token) || this.key),
+      "Content-Type": "application/json"
+    }, extra || {});
+  },
+
+  /** 토큰이 만료됐으면 조용히 갱신한다. 학생에게 다시 로그인시키지 않는다. */
+  async _fresh() {
+    const s = this._session();
+    if (!s) return null;
+    if (s.expires_at && s.expires_at - Date.now() > 60000) return s;
+    if (!s.refresh_token) return s;
+    try {
+      const r = await fetch(`${this.url}/auth/v1/token?grant_type=refresh_token`, {
+        method: "POST", headers: { apikey: this.key, "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      const j = await r.json();
+      if (j && j.access_token) { const n = this._store(j); return n; }
+    } catch (e) {}
+    return s;
+  },
+
+  _store(j) {
+    const s = {
+      access_token: j.access_token, refresh_token: j.refresh_token,
+      expires_at: Date.now() + ((j.expires_in || 3600) * 1000),
+      uid: (j.user && j.user.id) || (this._session() || {}).uid
+    };
+    this._setSession(s);
+    return s;
+  },
+
+  /** 세션을 끊는다. 로그아웃·잠그기가 부른다. */
+  signOut() {
+    const s = this._session();
+    this._setSession(null);
+    if (!s || !s.access_token) return;
+    try {
+      fetch(`${this.url}/auth/v1/logout`, { method: "POST", keepalive: true,
+        headers: { apikey: this.key, Authorization: "Bearer " + s.access_token } });
+    } catch (e) {}
+  },
+
+  /* ---------- 로그인 ---------- */
+
+  _slug(s) {
+    return String(s || "").trim().toLowerCase()
+      .replace(/\s+/g, "")
+      .replace(/[^a-z0-9가-힣]/g, "")
+      .replace(/[가-힣]/g, c => "u" + c.charCodeAt(0).toString(16));   // 한글은 코드로
+  },
+  /**
+   * 계정 키. **학교·학년·반·이름 넷을 모두 넣는다.**
+   *
+   * 이름과 반만 쓰면 다른 학교 같은 반 동명이인이 같은 계정을 잡는다.
+   * 먼저 가입한 쪽이 계정을 차지하고 뒤에 온 학생은 "PIN이 틀렸다"며 못 들어온다.
+   * 억지로 같은 PIN을 쓰면 두 사람 진도가 한 줄에 섞인다.
+   */
+  _email(p) {
+    const part = v => this._slug(v) || "x";
+    return `${part(p.schoolCode || p.school)}.${part(p.grade)}.${part(p.class)}.${part(p.name)}@rw.local`;
+  },
+  _password(pin) { return String(pin) + ((window.CONFIG && CONFIG.PIN_SUFFIX) || "-ddj"); },
+
+  // 네트워크가 끊겨도 **던지지 않는다.** 로그인 화면이 멈추면 학생은 앱을 닫는다.
+  async _auth(path, body) {
+    try {
+      const r = await fetch(`${this.url}/auth/v1/${path}`, {
+        method: "POST", headers: { apikey: this.key, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      return { status: r.status, body: await r.json().catch(() => ({})) };
+    } catch (e) {
+      return { status: 0, body: {}, network: true };
+    }
+  },
+  _token(email, password) { return this._auth("token?grant_type=password", { email, password }); },
+  _signup(email, password) { return this._auth("signup", { email, password }); },
+
+  /**
+   * 로그인 = 가입. 학생이 학교·학년·반·이름·PIN 을 적으면 그 조합이 계정이 된다.
+   *
+   * 처음 온 학생은 그 자리에서 등록된다(선생님이 미리 안 만들어도 된다).
+   * 대신 `students` 행에 학교·학년·반을 같이 적어 둬야 대시보드가 갈라 볼 수 있고,
+   * 노션 명단(roster)과도 이름·학교로 이어 붙는다.
+   */
+  async login(profile, pin) {
+    const p = typeof profile === "string" ? { name: profile } : (profile || {});
+    const email = this._email(p), password = this._password(pin);
+
+    let t = await this._token(email, password);
+    if (t.network) return { ok: false, reason: "network" };
+
+    if (t.status !== 200) {
+      const su = await this._signup(email, password);
+      if (su.network) return { ok: false, reason: "network" };
+      if (su.status >= 400) {
+        const msg = String((su.body && (su.body.msg || su.body.error_description)) || "");
+        return { ok: false, reason: /already/i.test(msg) ? "pin" : "invalid" };
+      }
+      t = await this._token(email, password);
+      if (t.status !== 200) return { ok: false, reason: "invalid" };
+    }
+
+    const sess = this._store(t.body);
+    const sid = sess.uid;
+
+    await this._upsert("students", [{
+      id: sid, name: p.name, "class": p.class || null,
+      school_id: p.schoolId || null, grade: p.grade || null,
+      auth_email: email, last_login: new Date().toISOString()
+    }]);
+
+    // 이 학생이 볼 시험을 정한다. 배정이 없으면 학교·학년으로 자동 배정을 시도한다.
+    const term = await this.currentTerm();
+    const progress = await this.loadProgress(sid);
+    return { ok: true, sid, progress, term, isNew: !progress };
+  },
+
+  /** 로그인 화면에 뿌릴 학교 목록. 익명으로도 읽힌다(이름뿐이다). */
+  async schools() {
+    try {
+      const r = await fetch(`${this.url}/rest/v1/schools?select=id,name,code&order=sort,id`,
+                            { headers: { apikey: this.key } });
+      return r.ok ? await r.json() : [];
+    } catch (e) { return []; }
+  },
+
+  /**
+   * 지금 볼 시험. 배정된 것이 없으면 서버 함수가 학교·학년으로 하나 붙여 준다.
+   * 그래도 없으면 null — 화면은 "아직 배정된 시험이 없다"고 말해야 한다.
+   */
+  async currentTerm() {
+    await this._fresh();
+    let rows = await this._get("enrollments?select=term_id,active,terms(*)&active=is.true");
+    if (!rows || !rows.length) {
+      try {
+        await fetch(`${this.url}/rest/v1/rpc/auto_enroll`, { method: "POST", headers: this._headers(), body: "{}" });
+      } catch (e) {}
+      rows = await this._get("enrollments?select=term_id,active,terms(*)&active=is.true");
+    }
+    const t = (rows || []).map(r => r.terms).filter(Boolean)[0];
+    return t || null;
+  },
+
+  /* ---------- 읽기 ---------- */
+
+  async _get(path) {
+    await this._fresh();
+    try {
+      const r = await fetch(`${this.url}/rest/v1/${path}`, { headers: this._headers() });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) { return null; }
+  },
+
+  async _upsert(table, rows, onConflict) {
+    if (!rows || !rows.length) return { ok: true };
+    await this._fresh();
+    const q = onConflict ? `?on_conflict=${onConflict}` : "";
+    try {
+      const r = await fetch(`${this.url}/rest/v1/${table}${q}`, {
+        method: "POST",
+        headers: this._headers({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify(rows)
+      });
+      return { ok: r.ok, status: r.status };
+    } catch (e) { return { ok: false, error: String(e) }; }
+  },
+
+  /**
+   * 흩어진 행을 **지금 화면이 쓰는 progress 모양**으로 조립한다.
+   * 이렇게 해야 home.js·parts.js·admin.js 를 안 건드린다.
+   */
+  async loadProgress(sid) {
+    const term = encodeURIComponent(this.term);
+    const [parts, words, dev, atts] = await Promise.all([
+      this._get(`part_state?student_id=eq.${sid}&term_id=eq.${term}&select=*`),
+      this._get(`word_memory?student_id=eq.${sid}&select=*`),
+      this._get(`device_state?student_id=eq.${sid}&select=key,value`),
+      this._get(`attempts?student_id=eq.${sid}&term_id=eq.${term}&select=part_id,kind,score,total,pct,duration_s,created_at&order=created_at.desc&limit=300`)
+    ]);
+    if (!parts && !words && !dev && !atts) return null;
+
+    const p = { parts: {}, vocabBox: {}, results: [], wrong: [], vocabSeen: {}, starred: {} };
+    (parts || []).forEach(r => {
+      p.parts[r.part_id] = {
+        done: true, first: r.first_pct, firstAt: r.first_at ? +new Date(r.first_at) : undefined,
+        best: r.best_pct, last: r.last_pct, tries: r.tries,
+        at: r.updated_at ? +new Date(r.updated_at) : 0
+      };
+    });
+    (words || []).forEach(r => {
+      p.vocabBox[r.word] = { box: r.box, right: r.right_n, wrong: r.wrong_n, last: r.last_seen, streak: 0 };
+    });
+    (atts || []).reverse().forEach(r => {
+      p.results.push({ section: (r.created_at || "").slice(0, 10), kind: r.kind,
+                       score: r.score, total: r.total, pct: r.pct,
+                       duration: r.duration_s || 0, when: +new Date(r.created_at) });
+    });
+    (dev || []).forEach(r => { p[r.key] = r.value; });   // streak · wrong · spot 등
+    return p;
+  },
+
+  /* ---------- 쓰기 ---------- */
+
+  /**
+   * 진도 저장. 파트·단어는 행으로 upsert 하고,
+   * 그 밖의 가벼운 상태(연속일·오답노트)는 `device_state` 에 넣는다.
+   */
+  async saveProgress(sid, progress) {
+    const term = this.term, now = new Date().toISOString();
+    const parts = Object.keys(progress.parts || {}).map(id => {
+      const s = progress.parts[id] || {};
+      return {
+        student_id: sid, term_id: term, part_id: id,
+        first_pct: s.first != null ? s.first : s.best,
+        first_at: s.firstAt ? new Date(s.firstAt).toISOString() : now,
+        best_pct: s.best || 0, last_pct: s.last != null ? s.last : s.best,
+        tries: s.tries || 1,
+        cleared_at: (s.best || 0) >= (Exam.passPct || 80) ? (s.at ? new Date(s.at).toISOString() : now) : null,
+        updated_at: s.at ? new Date(s.at).toISOString() : now
+      };
+    });
+    const words = Object.keys(progress.vocabBox || {}).map(w => {
+      const s = progress.vocabBox[w] || {};
+      // first_term 은 넣지 않는다. 저장할 때마다 '지금 시험'으로 덮여
+      // "이 단어를 처음 만난 시험"이라는 뜻이 사라진다. 처음 값은 DB 기본값이 지킨다.
+      return { student_id: sid, word: w, box: s.box || 1,
+               right_n: s.right || 0, wrong_n: s.wrong || 0,
+               last_seen: s.last || null };
+    });
+    const dev = [
+      { student_id: sid, key: "streak", value: progress.streak || null },
+      { student_id: sid, key: "wrong", value: (progress.wrong || []).slice(-200) }
+    ];
+
+    const [a, b, c] = await Promise.all([
+      this._upsert("part_state", parts, "student_id,term_id,part_id"),
+      this._upsert("word_memory", words, "student_id,word"),
+      this._upsert("device_state", dev, "student_id,key")
+    ]);
+    const ok = !!(a.ok && b.ok && c.ok);
+    // 실패를 조용히 넘기면 학생은 저장된 줄 알고 앱을 닫는다.
+    // 특히 401/403(세션 만료·정책 거부)은 다시 로그인해야 풀린다.
+    if (!ok) {
+      const st = [a, b, c].map(x => x.status).filter(Boolean);
+      console.error("[save] 진도 저장 실패", st);
+      if (st.some(x => x === 401 || x === 403)) Backend.onAuthLost && Backend.onAuthLost();
+    }
+    return { ok, status: [a, b, c].map(x => x.status) };
+  },
+
+  /** 떠나는 중에도 도착하도록 `keepalive`. 파트 상태만 급히 보낸다. */
+  saveProgressNow(sid, progress) {
+    const term = this.term, now = new Date().toISOString();
+    const rows = Object.keys(progress.parts || {}).map(id => {
+      const s = progress.parts[id] || {};
+      return { student_id: sid, term_id: term, part_id: id,
+               first_pct: s.first != null ? s.first : s.best, best_pct: s.best || 0,
+               last_pct: s.last != null ? s.last : s.best, tries: s.tries || 1,
+               updated_at: s.at ? new Date(s.at).toISOString() : now };
+    });
+    if (!rows.length) return;
+    try {
+      fetch(`${this.url}/rest/v1/part_state?on_conflict=student_id,term_id,part_id`, {
+        method: "POST", keepalive: true,
+        headers: this._headers({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify(rows)
+      });
+    } catch (e) {}
+  },
+
+  /**
+   * 한 판의 결과. **문항 하나하나까지 남긴다** — 아카이브의 값은 여기서 나온다.
+   * "이 단어를 몇 번, 언제, 뭐라고 틀렸나"를 나중에 되물을 수 있어야 한다.
+   */
+  async submit(p) {
+    await this._fresh();
+    const r = p.result || {};
+    const row = {
+      student_id: p.sid, term_id: this.term,
+      part_id: r.partId || null, kind: r.kind || null, scope: r.scope || null,
+      score: r.score, total: r.total, pct: r.pct, duration_s: r.duration || 0
+    };
+    try {
+      const res = await fetch(`${this.url}/rest/v1/attempts`, {
+        method: "POST", headers: this._headers({ Prefer: "return=representation" }),
+        body: JSON.stringify([row])
+      });
+      if (!res.ok) return { ok: false, status: res.status };
+      const [saved] = await res.json();
+      const items = (r.wrong || []).map((w, i) => ({
+        attempt_id: saved.id, idx: i, word: w.q || w.en || null,
+        prompt: w.prompt || w.q || null, answer: w.answer || w.ko || null,
+        given: w.given || null, ok: false
+      }));
+      if (items.length) await this._upsert("attempt_items", items);
+      return { ok: true };
+    } catch (e) { return { ok: false, error: String(e) }; }
+  },
+
+  async report(p) {
+    const row = { student_id: p.sid || null, term_id: this.term, item_id: p.itemId,
+                  where_: p.where || "", reason: p.reason || "", stem: p.stem || "", status: "신규" };
+    const r = await this._upsert("reports", [row]);
+    return { ok: !!r.ok };
+  },
+
+  /* ---------- 선생님 대시보드 ---------- */
+
+  /**
+   * 선생님은 별도 계정으로 들어온다. 관리자 키를 앱에 심지 않는다 —
+   * 정적 페이지에 심은 키는 학생이 소스만 열면 보인다.
+   * 전체 조회 권한은 DB 쪽 정책(`teachers` 표)이 준다.
+   */
+  async adminSnapshot(cred, opts) {
+    const email = (cred && cred.email) || "", password = (cred && cred.password) || "";
+    if (email && password) {
+      const t = await this._token(email, password);
+      if (t.network) return { ok: false, reason: "network" };
+      if (t.status !== 200) return { ok: false, reason: "auth" };
+      this._store(t.body);
+    } else if (!this._session()) {
+      return { ok: false, reason: "auth" };
+    }
+
+    // 세션이 있다고 통과시키면 **학생이 자기 세션으로 대시보드를 연다.**
+    // RLS 가 남의 기록은 막아 주지만, 화면 자체를 열어 줄 이유가 없다.
+    const me = await this._get("teachers?select=id&limit=1");
+    if (!me || !me.length) return { ok: false, reason: "auth" };
+
+    // 시험 목록을 먼저 받는다. 대시보드는 **한 번에 한 시험**을 본다 —
+    // 학교도 범위도 다른 시험을 한 표에 섞으면 아무 숫자도 뜻이 없다.
+    const [terms, schools] = await Promise.all([
+      this._get("terms?select=*&order=sort.desc,exam_date.desc"),
+      this._get("schools?select=id,name,code&order=sort,id")
+    ]);
+    const list = terms || [];
+    const termId = (opts && opts.termId) || (list[0] && list[0].id) || this.term;
+    const t = encodeURIComponent(termId);
+
+    const [students, parts, words, atts, dev, roster] = await Promise.all([
+      this._get("students?select=id,name,class,grade,school_id,last_login&order=name"),
+      this._get(`part_state?term_id=eq.${t}&select=*`),
+      this._get("word_memory?select=student_id,word,box,wrong_n"),
+      this._get(`attempts?term_id=eq.${t}&select=id,student_id,part_id,kind,score,total,pct,duration_s,created_at&order=created_at.desc&limit=1000`),
+      this._get("device_state?key=eq.streak&select=student_id,value"),
+      this._get("roster?select=name,grade,class,school_id,student_id&order=name")
+    ]);
+    if (!students) return { ok: false, reason: "auth" };
+
+    const progress = {};
+    const put = sid => (progress[sid] = progress[sid] ||
+      { parts: {}, box: [0, 0, 0, 0, 0], seen: 0, weak: [], streak: null });
+
+    (parts || []).forEach(r => {
+      put(r.student_id).parts[r.part_id] = {
+        done: true, first: r.first_pct, best: r.best_pct, last: r.last_pct,
+        tries: r.tries, at: r.updated_at ? +new Date(r.updated_at) : 0
+      };
+    });
+    (words || []).forEach(r => {
+      const g = put(r.student_id);
+      const b = Math.min(Math.max(r.box || 1, 1), 5);
+      g.box[b - 1]++; g.seen++;
+      if ((r.wrong_n || 0) >= 2 && b <= 2) g.weak.push({ en: r.word, wrong: r.wrong_n });
+    });
+    Object.keys(progress).forEach(sid => {
+      progress[sid].weak.sort((a, b) => b.wrong - a.wrong);
+      progress[sid].weak = progress[sid].weak.slice(0, 12);
+    });
+    (dev || []).forEach(r => { put(r.student_id).streak = r.value; });
+
+    const byId = {};
+    (students || []).forEach(s2 => (byId[s2.id] = s2));
+    const schoolName = {};
+    (schools || []).forEach(s2 => (schoolName[s2.id] = s2.name));
+
+    const results = (atts || []).map(a => ({
+      ts: a.created_at, sid: a.student_id,
+      name: (byId[a.student_id] || {}).name, "class": (byId[a.student_id] || {})["class"],
+      section: (a.created_at || "").slice(0, 10), kind: a.kind,
+      score: a.score, total: a.total, pct: a.pct, duration: a.duration_s || 0
+    }));
+
+    return {
+      ok: true, now: new Date().toISOString(), progress, results,
+      terms: list, schools: schools || [], termId,
+      roster: roster || [],
+      students: (students || []).map(s2 => ({
+        sid: s2.id, name: s2.name, "class": s2["class"], grade: s2.grade,
+        schoolId: s2.school_id, school: schoolName[s2.school_id] || "",
+        last_login: s2.last_login
+      }))
+    };
+  }
+};

@@ -1,0 +1,18 @@
+{
+  "packId": "ddj-2026-2-mid",
+  "termId": "ddj-2026-2-mid",
+  "school": "ddj",
+  "schoolLabel": "동대전고등학교",
+  "grade": "고2",
+  "subject": "영어II",
+  "book": "YBM(박)",
+  "label": "2026 2학기 중간고사 · 영어II 1과·2과",
+  "files": {
+    "passages": "passages.json",
+    "vocab": "vocab.json",
+    "synant": "synant.json",
+    "syllabus": "syllabus.json",
+    "wordpoints": "wordpoints.json"
+  },
+  "_주": "학교·시험마다 이 폴더가 하나씩 생긴다. 앱은 학생에게 배정된 시험의 pack_id 로 이 폴더를 읽는다."
+}

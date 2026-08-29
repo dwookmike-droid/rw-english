@@ -1,0 +1,1294 @@
+{
+ "urban": {
+  "syn": [
+   "metropolitan",
+   "city"
+  ],
+  "ant": [
+   "rural"
+  ]
+ },
+ "economic recession": {
+  "syn": [
+   "economic downturn",
+   "slump",
+   "depression"
+  ],
+  "ant": [
+   "boom",
+   "prosperity"
+  ]
+ },
+ "abandoned": {
+  "syn": [
+   "deserted",
+   "vacant",
+   "unoccupied"
+  ],
+  "ant": [
+   "occupied",
+   "inhabited"
+  ]
+ },
+ "unemployment": {
+  "syn": [
+   "joblessness"
+  ],
+  "ant": [
+   "employment"
+  ]
+ },
+ "dominant": {
+  "syn": [
+   "prevailing",
+   "predominant",
+   "leading"
+  ],
+  "ant": [
+   "subordinate"
+  ]
+ },
+ "vibrant": {
+  "syn": [
+   "lively",
+   "energetic",
+   "dynamic"
+  ],
+  "ant": [
+   "dull",
+   "lifeless"
+  ]
+ },
+ "replace A with B": {
+  "syn": [
+   "substitute B for A",
+   "swap A for B"
+  ],
+  "ant": [
+   "keep A",
+   "retain A"
+  ]
+ },
+ "founding father": {
+  "syn": [
+   "founder",
+   "originator",
+   "creator"
+  ],
+  "ant": []
+ },
+ "extend": {
+  "syn": [
+   "lengthen",
+   "prolong",
+   "stretch"
+  ],
+  "ant": [
+   "shorten"
+  ]
+ },
+ "show off": {
+  "syn": [
+   "flaunt",
+   "brag",
+   "parade",
+   "display"
+  ],
+  "ant": [
+   "hide",
+   "conceal"
+  ]
+ },
+ "excite": {
+  "syn": [
+   "thrill",
+   "enthuse",
+   "stir up",
+   "electrify"
+  ],
+  "ant": [
+   "bore",
+   "calm"
+  ]
+ },
+ "boast": {
+  "syn": [
+   "brag",
+   "show off",
+   "crow about"
+  ],
+  "ant": [
+   "be modest",
+   "be humble"
+  ]
+ },
+ "shift": {
+  "syn": [
+   "transition",
+   "change",
+   "switch"
+  ],
+  "ant": [
+   "stability",
+   "continuity"
+  ]
+ },
+ "appearance": {
+  "syn": [
+   "emergence",
+   "arrival",
+   "debut"
+  ],
+  "ant": [
+   "disappearance"
+  ]
+ },
+ "groundbreaking": {
+  "syn": [
+   "innovative",
+   "revolutionary",
+   "pioneering"
+  ],
+  "ant": [
+   "conventional"
+  ]
+ },
+ "harsh": {
+  "syn": [
+   "severe",
+   "tough",
+   "brutal",
+   "cruel"
+  ],
+  "ant": [
+   "mild",
+   "gentle"
+  ]
+ },
+ "second-class": {
+  "syn": [
+   "inferior",
+   "second-rate"
+  ],
+  "ant": [
+   "first-class"
+  ]
+ },
+ "criticism": {
+  "syn": [
+   "disapproval",
+   "blame",
+   "faultfinding"
+  ],
+  "ant": [
+   "praise",
+   "approval"
+  ]
+ },
+ "injustice": {
+  "syn": [
+   "unfairness",
+   "inequity"
+  ],
+  "ant": [
+   "justice",
+   "fairness"
+  ]
+ },
+ "A is followed by B": {
+  "syn": [
+   "B follows A",
+   "A precedes B"
+  ],
+  "ant": [
+   "A follows B A"
+  ]
+ },
+ "confront": {
+  "syn": [
+   "face",
+   "challenge",
+   "stand up to",
+   "take on"
+  ],
+  "ant": [
+   "avoid",
+   "evade",
+   "run away from"
+  ]
+ },
+ "discrimination": {
+  "syn": [
+   "unfair treatment",
+   "unequal treatment"
+  ],
+  "ant": [
+   "equality"
+  ]
+ },
+ "pioneer": {
+  "syn": [
+   "trailblazer",
+   "forerunner",
+   "groundbreaker"
+  ],
+  "ant": [
+   "follower",
+   "latecomer"
+  ]
+ },
+ "hardship": {
+  "syn": [
+   "adversity",
+   "difficulty",
+   "ordeal"
+  ],
+  "ant": [
+   "ease",
+   "comfort"
+  ]
+ },
+ "cannot ~ too much / cannot ~ enough": {
+  "syn": [
+   "It can't get any better",
+   "it is impossible to ~ enough"
+  ],
+  "ant": []
+ },
+ "despite": {
+  "syn": [
+   "in spite of",
+   "notwithstanding",
+   "regardless of"
+  ],
+  "ant": [
+   "because of",
+   "owing to ~"
+  ]
+ },
+ "self-worth": {
+  "syn": [
+   "self-esteem",
+   "self-respect",
+   "self-regard"
+  ],
+  "ant": [
+   "self-doubt"
+  ]
+ },
+ "recognize A as B": {
+  "syn": [
+   "acknowledge A as B",
+   "accept A as B"
+  ],
+  "ant": []
+ },
+ "original": {
+  "syn": [
+   "initial",
+   "first",
+   "earliest"
+  ],
+  "ant": [
+   "later",
+   "subsequent"
+  ]
+ },
+ "imply": {
+  "syn": [
+   "suggest",
+   "indicate",
+   "hint at"
+  ],
+  "ant": [
+   "state directly",
+   "spell out"
+  ]
+ },
+ "underground": {
+  "syn": [
+   "alternative",
+   "indie"
+  ],
+  "ant": [
+   "mainstream"
+  ]
+ },
+ "be engage with": {
+  "syn": [
+   "be involved in",
+   "participate in",
+   "be absorbed in"
+  ],
+  "ant": [
+   "be detached from ~"
+  ]
+ },
+ "unique": {
+  "syn": [
+   "distinctive",
+   "one-of-a-kind",
+   "unusual",
+   "uncommon"
+  ],
+  "ant": [
+   "common",
+   "ordinary"
+  ]
+ },
+ "appeal": {
+  "syn": [
+   "attraction",
+   "charm",
+   "allure",
+   "draw"
+  ],
+  "ant": [
+   "repulsion"
+  ]
+ },
+ "slum": {
+  "syn": [
+   "ghetto",
+   "shantytown"
+  ],
+  "ant": [
+   "affluent area"
+  ]
+ },
+ "can/cannot afford": {
+  "syn": [
+   "have the means to V",
+   "be able to pay for"
+  ],
+  "ant": []
+ },
+ "move out": {
+  "syn": [
+   "leave",
+   "relocate",
+   "move away"
+  ],
+  "ant": [
+   "move in"
+  ]
+ },
+ "gang": {
+  "syn": [
+   "mob",
+   "band",
+   "criminal ring"
+  ],
+  "ant": []
+ },
+ "gangster": {
+  "syn": [
+   "mobster",
+   "thug",
+   "criminal"
+  ],
+  "ant": []
+ },
+ "emerge": {
+  "syn": [
+   "appear",
+   "arise",
+   "surface"
+  ],
+  "ant": [
+   "disappear",
+   "vanish"
+  ]
+ },
+ "violence": {
+  "syn": [
+   "brutality",
+   "aggression",
+   "force"
+  ],
+  "ant": [
+   "peace",
+   "nonviolence"
+  ]
+ },
+ "despair": {
+  "syn": [
+   "hopelessness",
+   "desperation"
+  ],
+  "ant": [
+   "hope",
+   "optimism"
+  ]
+ },
+ "respect": {
+  "syn": [
+   "admire",
+   "esteem",
+   "look up to ~",
+   "admiration"
+  ],
+  "ant": [
+   "despise",
+   "look down on ~",
+   "contempt"
+  ]
+ },
+ "medical care": {
+  "syn": [
+   "health care",
+   "medical treatment"
+  ],
+  "ant": []
+ },
+ "persuade A to V": {
+  "syn": [
+   "convince A to V",
+   "talk A into V-ing",
+   "induce A to V"
+  ],
+  "ant": [
+   "dissuade A from V-ing"
+  ]
+ },
+ "unite": {
+  "syn": [
+   "unify",
+   "join together",
+   "band together"
+  ],
+  "ant": [
+   "divide",
+   "split"
+  ]
+ },
+ "suggest": {
+  "syn": [
+   "propose",
+   "put forward",
+   "recommend",
+   "imply",
+   "hint at ~",
+   "indicate"
+  ],
+  "ant": []
+ },
+ "peace treaty": {
+  "syn": [
+   "peace accord",
+   "peace pact"
+  ],
+  "ant": [
+   "declaration of war"
+  ]
+ },
+ "take away": {
+  "syn": [
+   "remove",
+   "take out",
+   "eliminate"
+  ],
+  "ant": [
+   "give back",
+   "restore"
+  ]
+ },
+ "have got to V": {
+  "syn": [
+   "have to V",
+   "must V",
+   "need to V"
+  ],
+  "ant": [
+   "don't have to V ~"
+  ]
+ },
+ "dispute": {
+  "syn": [
+   "conflict",
+   "quarrel",
+   "argument"
+  ],
+  "ant": [
+   "agreement",
+   "accord"
+  ]
+ },
+ "immigrant": {
+  "syn": [
+   "newcomer",
+   "settler",
+   "migrant"
+  ],
+  "ant": [
+   "emigrant",
+   "native"
+  ]
+ },
+ "fascinating": {
+  "syn": [
+   "captivating",
+   "intriguing",
+   "enchanting"
+  ],
+  "ant": [
+   "boring",
+   "dull"
+  ]
+ },
+ "explore": {
+  "syn": [
+   "investigate",
+   "examine",
+   "look into"
+  ],
+  "ant": []
+ },
+ "fight - fought - fought": {
+  "syn": [
+   "battle",
+   "combat",
+   "struggle"
+  ],
+  "ant": [
+   "make peace",
+   "reconcile"
+  ]
+ },
+ "party": {
+  "syn": [
+   "celebration",
+   "gathering",
+   "get-together",
+   "celebrate",
+   "have fun"
+  ],
+  "ant": []
+ },
+ "parking lot": {
+  "syn": [
+   "car park (",
+   "parking area"
+  ],
+  "ant": []
+ },
+ "block party": {
+  "syn": [
+   "street party",
+   "neighborhood party"
+  ],
+  "ant": []
+ },
+ "based on": {
+  "syn": [
+   "founded on",
+   "grounded in",
+   "built on"
+  ],
+  "ant": []
+ },
+ "DJing": {
+  "syn": [
+   "spinning records",
+   "mixing tracks"
+  ],
+  "ant": []
+ },
+ "MCing": {
+  "syn": [
+   "hosting",
+   "emceeing"
+  ],
+  "ant": []
+ },
+ "graffiti": {
+  "syn": [
+   "street art"
+  ],
+  "ant": []
+ },
+ "host": {
+  "syn": [
+   "hold",
+   "organize",
+   "put on",
+   "organizer"
+  ],
+  "ant": [
+   "guest"
+  ]
+ },
+ "regard A as B": {
+  "syn": [
+   "consider A (to be) B",
+   "view A as B",
+   "see A as B"
+  ],
+  "ant": []
+ },
+ "found": {
+  "syn": [
+   "establish",
+   "set up",
+   "start"
+  ],
+  "ant": [
+   "dissolve",
+   "close down"
+  ]
+ },
+ "birthplace": {
+  "syn": [
+   "origin",
+   "cradle",
+   "home"
+  ],
+  "ant": []
+ },
+ "turntable": {
+  "syn": [
+   "record player"
+  ],
+  "ant": []
+ },
+ "at the same time": {
+  "syn": [
+   "simultaneously",
+   "concurrently",
+   "all at once"
+  ],
+  "ant": [
+   "one after another",
+   "in turn"
+  ]
+ },
+ "switch": {
+  "syn": [
+   "change",
+   "shift",
+   "swap"
+  ],
+  "ant": [
+   "keep",
+   "maintain"
+  ]
+ },
+ "no longer": {
+  "syn": [
+   "not ~ anymore"
+  ],
+  "ant": [
+   "still"
+  ]
+ },
+ "influential": {
+  "syn": [
+   "powerful",
+   "leading",
+   "authoritative"
+  ],
+  "ant": [
+   "insignificant",
+   "powerless"
+  ]
+ },
+ "rise": {
+  "syn": [
+   "emergence",
+   "advance",
+   "arrival",
+   "increase",
+   "growth",
+   "climb"
+  ],
+  "ant": [
+   "decline",
+   "fall",
+   "drop"
+  ]
+ },
+ "anticipated": {
+  "syn": [
+   "expected",
+   "awaited",
+   "long-awaited"
+  ],
+  "ant": [
+   "unexpected",
+   "unforeseen"
+  ]
+ },
+ "short for~": {
+  "syn": [
+   "a shortened form of",
+   "a short form of"
+  ],
+  "ant": []
+ },
+ "rhythm": {
+  "syn": [
+   "beat",
+   "tempo"
+  ],
+  "ant": []
+ },
+ "rhyme": {
+  "syn": [
+   "rhyming word"
+  ],
+  "ant": []
+ },
+ "instrumental": {
+  "syn": [
+   "non-vocal"
+  ],
+  "ant": [
+   "vocal"
+  ]
+ },
+ "crowd": {
+  "syn": [
+   "audience",
+   "spectators"
+  ],
+  "ant": []
+ },
+ "phrase": {
+  "syn": [
+   "expression",
+   "wording"
+  ],
+  "ant": []
+ },
+ "take the role of": {
+  "syn": [
+   "play the part of",
+   "serve as",
+   "act as"
+  ],
+  "ant": []
+ },
+ "address": {
+  "syn": [
+   "speak to",
+   "give a speech to",
+   "deal with",
+   "tackle"
+  ],
+  "ant": [
+   "ignore",
+   "neglect"
+  ]
+ },
+ "audience": {
+  "syn": [
+   "spectators",
+   "listeners",
+   "viewers"
+  ],
+  "ant": []
+ },
+ "that is": {
+  "syn": [
+   "namely",
+   "in other words",
+   "i.e"
+  ],
+  "ant": []
+ },
+ "Master of Ceremonies (= MC)": {
+  "syn": [
+   "host",
+   "presenter",
+   "emcee"
+  ],
+  "ant": []
+ },
+ "separate": {
+  "syn": [
+   "distinct",
+   "unconnected",
+   "divide",
+   "split",
+   "detach"
+  ],
+  "ant": [
+   "combined",
+   "combine",
+   "unite",
+   "join"
+  ]
+ },
+ "origin": {
+  "syn": [
+   "source",
+   "root",
+   "beginning"
+  ],
+  "ant": [
+   "end"
+  ]
+ },
+ "originate from ~": {
+  "syn": [
+   "stem from",
+   "derive from",
+   "arise from"
+  ],
+  "ant": []
+ },
+ "exact": {
+  "syn": [
+   "precise",
+   "accurate",
+   "correct"
+  ],
+  "ant": [
+   "approximate",
+   "rough"
+  ]
+ },
+ "be about to V": {
+  "syn": [
+   "be on the point of V-ing",
+   "be on the verge of V-ing"
+  ],
+  "ant": []
+ },
+ "join the army": {
+  "syn": [
+   "enlist",
+   "sign up"
+  ],
+  "ant": [
+   "leave the army",
+   "be discharged"
+  ]
+ },
+ "remind": {
+  "syn": [
+   "call to mind",
+   "jog one's memory"
+  ],
+  "ant": []
+ },
+ "jokey (joky)": {
+  "syn": [
+   "humorous",
+   "playful"
+  ],
+  "ant": [
+   "serious",
+   "solemn"
+  ]
+ },
+ "military instructor": {
+  "syn": [
+   "drill sergeant",
+   "army trainer"
+  ],
+  "ant": []
+ },
+ "to the beat": {
+  "syn": [
+   "in time with the rhythm",
+   "in rhythm"
+  ],
+  "ant": [
+   "off beat",
+   "out of time"
+  ]
+ },
+ "chant": {
+  "syn": [
+   "shout rhythmically",
+   "recite",
+   "slogan"
+  ],
+  "ant": []
+ },
+ "try out": {
+  "syn": [
+   "test",
+   "experiment with",
+   "give ~ a try"
+  ],
+  "ant": []
+ },
+ "line": {
+  "syn": [
+   "words",
+   "dialogue",
+   "lyrics"
+  ],
+  "ant": []
+ },
+ "standard": {
+  "syn": [
+   "typical",
+   "normal",
+   "usual",
+   "criterion",
+   "norm"
+  ],
+  "ant": [
+   "unusual",
+   "nonstandard"
+  ]
+ },
+ "lyric": {
+  "syn": [
+   "words (of a song)",
+   "lines"
+  ],
+  "ant": []
+ },
+ "immediate": {
+  "syn": [
+   "instant",
+   "prompt",
+   "instantaneous"
+  ],
+  "ant": [
+   "delayed",
+   "gradual"
+  ]
+ },
+ "spread - spread - spread": {
+  "syn": [
+   "expand",
+   "circulate"
+  ],
+  "ant": [
+   "shrink"
+  ]
+ },
+ "unexplained": {
+  "syn": [
+   "unclear",
+   "mysterious",
+   "unaccounted for"
+  ],
+  "ant": [
+   "explained",
+   "clarified"
+  ]
+ },
+ "decline": {
+  "syn": [
+   "decrease",
+   "drop",
+   "fall"
+  ],
+  "ant": [
+   "rise",
+   "increase"
+  ]
+ },
+ "rap lyric": {
+  "syn": [
+   "rap verse"
+  ],
+  "ant": []
+ },
+ "typically": {
+  "syn": [
+   "usually",
+   "generally",
+   "normally"
+  ],
+  "ant": [
+   "rarely",
+   "exceptionally"
+  ]
+ },
+ "focus on": {
+  "syn": [
+   "concentrate on",
+   "center on",
+   "zero in on"
+  ],
+  "ant": [
+   "ignore",
+   "overlook"
+  ]
+ },
+ "significant": {
+  "syn": [
+   "important",
+   "considerable",
+   "notable"
+  ],
+  "ant": [
+   "insignificant",
+   "trivial"
+  ]
+ },
+ "detail": {
+  "syn": [
+   "describe fully",
+   "spell out",
+   "elaborate on"
+  ],
+  "ant": [
+   "summarize",
+   "outline"
+  ]
+ },
+ "ghetto": {
+  "syn": [
+   "slum",
+   "shantytown"
+  ],
+  "ant": [
+   "affluent neighborhood"
+  ]
+ },
+ "aim": {
+  "syn": [
+   "goal",
+   "objective",
+   "purpose",
+   "intend to V",
+   "plan to V"
+  ],
+  "ant": []
+ },
+ "tradition": {
+  "syn": [
+   "custom",
+   "convention",
+   "heritage"
+  ],
+  "ant": [
+   "innovation",
+   "novelty"
+  ]
+ },
+ "of all time": {
+  "syn": [
+   "in history",
+   "ever"
+  ],
+  "ant": []
+ },
+ "racial": {
+  "syn": [
+   "ethnic"
+  ],
+  "ant": []
+ },
+ "rhythmic": {
+  "syn": [
+   "rhythmical"
+  ],
+  "ant": [
+   "monotonous"
+  ]
+ },
+ "attitude": {
+  "syn": [
+   "stance",
+   "outlook",
+   "mindset"
+  ],
+  "ant": []
+ },
+ "gradually": {
+  "syn": [
+   "little by little",
+   "step by step",
+   "slowly"
+  ],
+  "ant": [
+   "suddenly",
+   "all at once"
+  ]
+ },
+ "summarize": {
+  "syn": [
+   "sum up",
+   "outline",
+   "recap"
+  ],
+  "ant": [
+   "elaborate on ~",
+   "detail"
+  ]
+ },
+ "overcome - overcame - overcome": {
+  "syn": [
+   "get over",
+   "conquer",
+   "surmount"
+  ],
+  "ant": [
+   "succumb to",
+   "give in to ~"
+  ]
+ },
+ "go on to V": {
+  "syn": [
+   "proceed to V",
+   "move on to V"
+  ],
+  "ant": [
+   "stop V-ing"
+  ]
+ },
+ "something from nothing": {
+  "syn": [
+   "creation from scratch"
+  ],
+  "ant": []
+ },
+ "genre": {
+  "syn": [
+   "category",
+   "type",
+   "style"
+  ],
+  "ant": []
+ },
+ "admiration": {
+  "syn": [
+   "respect",
+   "esteem",
+   "awe"
+  ],
+  "ant": [
+   "contempt",
+   "scorn"
+  ]
+ },
+ "resource": {
+  "syn": [
+   "supply",
+   "asset",
+   "material"
+  ],
+  "ant": []
+ },
+ "suffer": {
+  "syn": [
+   "undergo",
+   "endure",
+   "go through"
+  ],
+  "ant": [
+   "enjoy",
+   "thrive"
+  ]
+ },
+ "emphasize": {
+  "syn": [
+   "stress",
+   "highlight",
+   "underline"
+  ],
+  "ant": [
+   "downplay",
+   "understate"
+  ]
+ },
+ "declaration": {
+  "syn": [
+   "statement",
+   "proclamation",
+   "announcement"
+  ],
+  "ant": []
+ },
+ "present": {
+  "syn": [
+   "show",
+   "put forward",
+   "submit",
+   "current"
+  ],
+  "ant": [
+   "withhold",
+   "past",
+   "future"
+  ]
+ },
+ "document": {
+  "syn": [
+   "paper",
+   "record",
+   "file"
+  ],
+  "ant": []
+ },
+ "remind A of B": {
+  "syn": [
+   "make A think of B",
+   "bring B to A's mind"
+  ],
+  "ant": []
+ },
+ "award": {
+  "syn": [
+   "grant",
+   "confer",
+   "present",
+   "prize",
+   "honor"
+  ],
+  "ant": [
+   "withhold",
+   "deny"
+  ]
+ },
+ "means": {
+  "syn": [
+   "method",
+   "way",
+   "tool"
+  ],
+  "ant": [
+   "end"
+  ]
+ },
+ "fight against": {
+  "syn": [
+   "struggle against",
+   "combat",
+   "resist"
+  ],
+  "ant": [
+   "support",
+   "side with ~"
+  ]
+ },
+ "bring about": {
+  "syn": [
+   "cause",
+   "lead to",
+   "result in"
+  ],
+  "ant": [
+   "prevent",
+   "avert"
+  ]
+ },
+ "be connected to": {
+  "syn": [
+   "be linked to",
+   "be tied to",
+   "be related to"
+  ],
+  "ant": [
+   "be disconnected from ~",
+   "be unrelated to ~"
+  ]
+ },
+ "phenomenon": {
+  "syn": [
+   "occurrence",
+   "event",
+   "happening"
+  ],
+  "ant": []
+ }
+}

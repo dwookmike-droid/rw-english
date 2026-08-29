@@ -1,0 +1,10 @@
+# 개인정보 — 학생 명단은 공개 저장소에 올리지 않는다.
+# 노션에서 뽑은 이름·학교·노션 id 가 들어 있다.
+supabase/roster.json
+supabase/roster.sql
+
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+audio/

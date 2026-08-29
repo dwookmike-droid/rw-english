@@ -1,0 +1,1302 @@
+{
+ "decks": [
+  {
+   "id": "eng2-l1",
+   "subject": "textbook",
+   "label": "영어II 1과",
+   "passages": [
+    {
+     "tag": "1회차 · 교과서 17쪽 (25개)",
+     "words": [
+      {
+       "en": "urban",
+       "ko": "도시의",
+       "src": "school"
+      },
+      {
+       "en": "slum",
+       "ko": "빈민가, 슬럼",
+       "src": "school"
+      },
+      {
+       "en": "economic recession",
+       "ko": "경기 침체, 불황",
+       "src": "school"
+      },
+      {
+       "en": "abandoned",
+       "ko": "버려진",
+       "src": "school"
+      },
+      {
+       "en": "can/cannot afford",
+       "ko": "~할 여유가 있다/없다",
+       "src": "school"
+      },
+      {
+       "en": "move out",
+       "ko": "이사 나가다",
+       "src": "school"
+      },
+      {
+       "en": "unemployment",
+       "ko": "실업, 실업률",
+       "src": "school"
+      },
+      {
+       "en": "gang",
+       "ko": "갱단, 폭력단",
+       "src": "school"
+      },
+      {
+       "en": "gangster",
+       "ko": "갱단원, 폭력배",
+       "src": "school"
+      },
+      {
+       "en": "emerge",
+       "ko": "나타나다, 생겨나다",
+       "src": "school"
+      },
+      {
+       "en": "violence",
+       "ko": "폭력",
+       "src": "school"
+      },
+      {
+       "en": "despair",
+       "ko": "절망",
+       "src": "school"
+      },
+      {
+       "en": "respect",
+       "ko": "존경하다; 존경",
+       "src": "school"
+      },
+      {
+       "en": "medical care",
+       "ko": "의료서비스",
+       "src": "school"
+      },
+      {
+       "en": "persuade A to V",
+       "ko": "A에게 V하도록 설득하다",
+       "src": "school"
+      },
+      {
+       "en": "unite",
+       "ko": "단결하다, 하나로 묶다",
+       "src": "school"
+      },
+      {
+       "en": "suggest",
+       "ko": "제안하다, 암시하다, 연상시키다",
+       "src": "school"
+      },
+      {
+       "en": "peace treaty",
+       "ko": "평화 협정",
+       "src": "school"
+      },
+      {
+       "en": "take away",
+       "ko": "제거하다, 죽이다",
+       "src": "school"
+      },
+      {
+       "en": "have got to V",
+       "ko": "~ 해야 한다",
+       "src": "school"
+      },
+      {
+       "en": "dispute",
+       "ko": "분쟁, 다툼",
+       "src": "school"
+      },
+      {
+       "en": "immigrant",
+       "ko": "이민자",
+       "src": "school"
+      },
+      {
+       "en": "dominant",
+       "ko": "우세한, 지배적인",
+       "src": "school"
+      },
+      {
+       "en": "fascinating",
+       "ko": "매혹적인, 흥미로운",
+       "src": "school"
+      },
+      {
+       "en": "explore",
+       "ko": "탐험하다, 탐구하다",
+       "src": "school"
+      }
+     ]
+    },
+    {
+     "tag": "2회차 · 교과서 18쪽 (22개)",
+     "words": [
+      {
+       "en": "fight - fought - fought",
+       "ko": "싸우다",
+       "src": "school"
+      },
+      {
+       "en": "party",
+       "ko": "파티; 파티를 하다",
+       "src": "school"
+      },
+      {
+       "en": "parking lot",
+       "ko": "주차장",
+       "src": "school"
+      },
+      {
+       "en": "block party",
+       "ko": "블록 파티",
+       "src": "school"
+      },
+      {
+       "en": "vibrant",
+       "ko": "활기찬, 생기 넘치는",
+       "src": "school"
+      },
+      {
+       "en": "based on",
+       "ko": "~에 기반을 둔",
+       "src": "school"
+      },
+      {
+       "en": "DJing",
+       "ko": "디제잉, 음악을 틀고 믹싱하는 활동",
+       "src": "school"
+      },
+      {
+       "en": "MCing",
+       "ko": "MC 활동, 랩을 하며 분위기를 이끄는 것",
+       "src": "school"
+      },
+      {
+       "en": "graffiti",
+       "ko": "그래피티, (공공장소의 벽에 하는) 낙서",
+       "src": "school"
+      },
+      {
+       "en": "replace A with B",
+       "ko": "A를 B로 대체하다",
+       "src": "school"
+      },
+      {
+       "en": "host",
+       "ko": "주최하다; 주최자",
+       "src": "school"
+      },
+      {
+       "en": "regard A as B",
+       "ko": "A를 B로 여기다",
+       "src": "school"
+      },
+      {
+       "en": "found",
+       "ko": "설립하다, 창립하다",
+       "src": "school"
+      },
+      {
+       "en": "founding father",
+       "ko": "창시자, 창립자",
+       "src": "school"
+      },
+      {
+       "en": "birthplace",
+       "ko": "발생지, 탄생지",
+       "src": "school"
+      },
+      {
+       "en": "turntable",
+       "ko": "(음반을 돌리는) 턴테이블",
+       "src": "school"
+      },
+      {
+       "en": "at the same time",
+       "ko": "동시에",
+       "src": "school"
+      },
+      {
+       "en": "switch",
+       "ko": "(번갈아) 바꾸다",
+       "src": "school"
+      },
+      {
+       "en": "extend",
+       "ko": "연장하다, 늘이다",
+       "src": "school"
+      },
+      {
+       "en": "no longer",
+       "ko": "(부정어) 더 이상 ~않다",
+       "src": "school"
+      },
+      {
+       "en": "influential",
+       "ko": "영향력 있는",
+       "src": "school"
+      },
+      {
+       "en": "rise",
+       "ko": "등장, 발전; 증가",
+       "src": "school"
+      }
+     ]
+    },
+    {
+     "tag": "3회차 · 교과서 19쪽 (15개)",
+     "words": [
+      {
+       "en": "anticipated",
+       "ko": "기대되는, 고대하던",
+       "src": "school"
+      },
+      {
+       "en": "show off",
+       "ko": "과시하다, 자랑하다",
+       "src": "school"
+      },
+      {
+       "en": "short for~",
+       "ko": "~의 줄임말인",
+       "src": "school"
+      },
+      {
+       "en": "rhythm",
+       "ko": "리듬, 율동",
+       "src": "school"
+      },
+      {
+       "en": "rhyme",
+       "ko": "라임, 운",
+       "src": "school"
+      },
+      {
+       "en": "instrumental",
+       "ko": "악기의, 악기 연주의",
+       "src": "school"
+      },
+      {
+       "en": "excite",
+       "ko": "흥분시키다, 열광시키다",
+       "src": "school"
+      },
+      {
+       "en": "crowd",
+       "ko": "군중, 관중",
+       "src": "school"
+      },
+      {
+       "en": "phrase",
+       "ko": "구, 어구",
+       "src": "school"
+      },
+      {
+       "en": "take the role of",
+       "ko": "~의 역할을 맡다",
+       "src": "school"
+      },
+      {
+       "en": "address",
+       "ko": "(청중에게) 말하다, 연설하다 / (문제를) 처리하다, 다루다",
+       "src": "school"
+      },
+      {
+       "en": "audience",
+       "ko": "청중, 관객",
+       "src": "school"
+      },
+      {
+       "en": "that is",
+       "ko": "즉",
+       "src": "school"
+      },
+      {
+       "en": "Master of Ceremonies (= MC)",
+       "ko": "(행사의) 진행자, 사회자",
+       "src": "school"
+      },
+      {
+       "en": "separate",
+       "ko": "별개의, 분리된; 분리하다",
+       "src": "school"
+      }
+     ]
+    },
+    {
+     "tag": "4회차 · 교과서 20쪽 (18개)",
+     "words": [
+      {
+       "en": "origin",
+       "ko": "기원, 유래",
+       "src": "school"
+      },
+      {
+       "en": "originate from ~",
+       "ko": "~에서 유래하다, 비롯되다",
+       "src": "school"
+      },
+      {
+       "en": "exact",
+       "ko": "정확한",
+       "src": "school"
+      },
+      {
+       "en": "be about to V",
+       "ko": "(아주 가까운 미래) 막 V하려 하다",
+       "src": "school"
+      },
+      {
+       "en": "join the army",
+       "ko": "군대에 들어가다, 입대하다",
+       "src": "school"
+      },
+      {
+       "en": "remind",
+       "ko": "상기시키다",
+       "src": "school"
+      },
+      {
+       "en": "jokey (joky)",
+       "ko": "농담조의, 재미있는",
+       "src": "school"
+      },
+      {
+       "en": "military instructor",
+       "ko": "(군대의) 교관",
+       "src": "school"
+      },
+      {
+       "en": "to the beat",
+       "ko": "비트에 맞춰",
+       "src": "school"
+      },
+      {
+       "en": "chant",
+       "ko": "(반복하여) 구호를 외치다; 구호",
+       "src": "school"
+      },
+      {
+       "en": "try out",
+       "ko": "시험해보다",
+       "src": "school"
+      },
+      {
+       "en": "line",
+       "ko": "대사, 가사",
+       "src": "school"
+      },
+      {
+       "en": "standard",
+       "ko": "표준적인; 기준",
+       "src": "school"
+      },
+      {
+       "en": "lyric",
+       "ko": "가사",
+       "src": "school"
+      },
+      {
+       "en": "immediate",
+       "ko": "즉각적인",
+       "src": "school"
+      },
+      {
+       "en": "spread - spread - spread",
+       "ko": "퍼지다, 확산되다",
+       "src": "school"
+      },
+      {
+       "en": "unexplained",
+       "ko": "설명되지 않은, 밝혀지지 않은",
+       "src": "school"
+      },
+      {
+       "en": "decline",
+       "ko": "감소, 하락; 감소하다",
+       "src": "school"
+      }
+     ]
+    },
+    {
+     "tag": "5회차 · 교과서 21쪽 (22개)",
+     "words": [
+      {
+       "en": "rap lyric",
+       "ko": "랩 가사",
+       "src": "school"
+      },
+      {
+       "en": "typically",
+       "ko": "일반적으로, 보통",
+       "src": "school"
+      },
+      {
+       "en": "focus on",
+       "ko": "~에 초점을 맞추다",
+       "src": "school"
+      },
+      {
+       "en": "boast",
+       "ko": "자랑하다, 뽐내다",
+       "src": "school"
+      },
+      {
+       "en": "significant",
+       "ko": "중요한, 상당한",
+       "src": "school"
+      },
+      {
+       "en": "shift",
+       "ko": "변화, 전환",
+       "src": "school"
+      },
+      {
+       "en": "appearance",
+       "ko": "등장, 출현",
+       "src": "school"
+      },
+      {
+       "en": "groundbreaking",
+       "ko": "획기적인, 혁신적인",
+       "src": "school"
+      },
+      {
+       "en": "detail",
+       "ko": "상세히 설명하다",
+       "src": "school"
+      },
+      {
+       "en": "harsh",
+       "ko": "가혹한, 혹독한",
+       "src": "school"
+      },
+      {
+       "en": "ghetto",
+       "ko": "빈민가",
+       "src": "school"
+      },
+      {
+       "en": "second-class",
+       "ko": "이류의, 열등한",
+       "src": "school"
+      },
+      {
+       "en": "aim",
+       "ko": "목표, 목적; 목표로 하다",
+       "src": "school"
+      },
+      {
+       "en": "tradition",
+       "ko": "전통",
+       "src": "school"
+      },
+      {
+       "en": "criticism",
+       "ko": "비판",
+       "src": "school"
+      },
+      {
+       "en": "injustice",
+       "ko": "부당함, 불의",
+       "src": "school"
+      },
+      {
+       "en": "of all time",
+       "ko": "역대, 지금까지, 역사상",
+       "src": "school"
+      },
+      {
+       "en": "A is followed by B",
+       "ko": "B가 A를 뒤따르다 / A에 이어 B가 나오다",
+       "src": "school"
+      },
+      {
+       "en": "confront",
+       "ko": "맞서다, 직면하다",
+       "src": "school"
+      },
+      {
+       "en": "racial",
+       "ko": "인종의",
+       "src": "school"
+      },
+      {
+       "en": "discrimination",
+       "ko": "차별",
+       "src": "school"
+      },
+      {
+       "en": "rhythmic",
+       "ko": "리듬감 있는",
+       "src": "school"
+      }
+     ]
+    },
+    {
+     "tag": "6회차 · 교과서 22쪽 (17개)",
+     "words": [
+      {
+       "en": "attitude",
+       "ko": "태도",
+       "src": "school"
+      },
+      {
+       "en": "gradually",
+       "ko": "점차, 서서히",
+       "src": "school"
+      },
+      {
+       "en": "summarize",
+       "ko": "요약하다",
+       "src": "school"
+      },
+      {
+       "en": "pioneer",
+       "ko": "선구자, 개척자",
+       "src": "school"
+      },
+      {
+       "en": "overcome - overcame - overcome",
+       "ko": "극복하다",
+       "src": "school"
+      },
+      {
+       "en": "hardship",
+       "ko": "고난, 어려움",
+       "src": "school"
+      },
+      {
+       "en": "injustice",
+       "ko": "부당함, 불의",
+       "src": "school"
+      },
+      {
+       "en": "go on to V",
+       "ko": "계속해서 V하다",
+       "src": "school"
+      },
+      {
+       "en": "cannot ~ too much / cannot ~ enough",
+       "ko": "아무리 ~해도 지나치지 않다; (강조) 매우 ~하다",
+       "src": "school"
+      },
+      {
+       "en": "something from nothing",
+       "ko": "무에서 유를 만들어 내는 것",
+       "src": "school"
+      },
+      {
+       "en": "genre",
+       "ko": "장르, 유형",
+       "src": "school"
+      },
+      {
+       "en": "admiration",
+       "ko": "존경, 감탄",
+       "src": "school"
+      },
+      {
+       "en": "despite",
+       "ko": "~에도 불구하고",
+       "src": "school"
+      },
+      {
+       "en": "resource",
+       "ko": "자원",
+       "src": "school"
+      },
+      {
+       "en": "suffer",
+       "ko": "고통받다, 겪다",
+       "src": "school"
+      },
+      {
+       "en": "self-worth",
+       "ko": "자존감, 자기 가치",
+       "src": "school"
+      },
+      {
+       "en": "emphasize",
+       "ko": "강조하다",
+       "src": "school"
+      }
+     ]
+    },
+    {
+     "tag": "7회차 · 교과서 23쪽 (19개)",
+     "words": [
+      {
+       "en": "declaration",
+       "ko": "선언, 선언문",
+       "src": "school"
+      },
+      {
+       "en": "present",
+       "ko": "제시하다, 제출하다; 현재의",
+       "src": "school"
+      },
+      {
+       "en": "recognize A as B",
+       "ko": "A를 B로 인정하다",
+       "src": "school"
+      },
+      {
+       "en": "document",
+       "ko": "문서",
+       "src": "school"
+      },
+      {
+       "en": "remind A of B",
+       "ko": "A에게 B를 상기시키다",
+       "src": "school"
+      },
+      {
+       "en": "original",
+       "ko": "원래의, 최초의",
+       "src": "school"
+      },
+      {
+       "en": "imply",
+       "ko": "암시하다",
+       "src": "school"
+      },
+      {
+       "en": "award",
+       "ko": "수여하다; 상",
+       "src": "school"
+      },
+      {
+       "en": "Pulitzer Prize",
+       "ko": "퓰리처상",
+       "src": "school"
+      },
+      {
+       "en": "underground",
+       "ko": "비주류의, 언더그라운드의",
+       "src": "school"
+      },
+      {
+       "en": "regard A as B",
+       "ko": "A를 B로 여기다, 간주하다",
+       "src": "school"
+      },
+      {
+       "en": "means",
+       "ko": "수단, 방법",
+       "src": "school"
+      },
+      {
+       "en": "fight against",
+       "ko": "~에 맞서 싸우다",
+       "src": "school"
+      },
+      {
+       "en": "bring about",
+       "ko": "~을 초래하다, 유발하다",
+       "src": "school"
+      },
+      {
+       "en": "be engage with",
+       "ko": "~에 몰입하다, 참여하다",
+       "src": "school"
+      },
+      {
+       "en": "be connected to",
+       "ko": "~에 연결되다",
+       "src": "school"
+      },
+      {
+       "en": "unique",
+       "ko": "독특한",
+       "src": "school"
+      },
+      {
+       "en": "appeal",
+       "ko": "매력, 호소력",
+       "src": "school"
+      },
+      {
+       "en": "phenomenon",
+       "ko": "현상",
+       "src": "school"
+      }
+     ]
+    },
+    {
+     "tag": "8회차 · WORD TEST 보강 (17개)",
+     "words": [
+      {
+       "en": "pop culture",
+       "ko": "n. 대중문화",
+       "src": "wordtest"
+      },
+      {
+       "en": "come ~ across",
+       "ko": "~을 우연히 발견하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "attention",
+       "ko": "n. 주목",
+       "src": "wordtest"
+      },
+      {
+       "en": "blend",
+       "ko": "vt. ~을 혼합하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "relevant",
+       "ko": "a. 관련된",
+       "src": "wordtest"
+      },
+      {
+       "en": "performance",
+       "ko": "n. 공연",
+       "src": "wordtest"
+      },
+      {
+       "en": "wave",
+       "ko": "n. (특정 현상의) 급증",
+       "src": "wordtest"
+      },
+      {
+       "en": "bridge the gap",
+       "ko": "차이를 좁히다",
+       "src": "wordtest"
+      },
+      {
+       "en": "impressed",
+       "ko": "a. 깊은 인상을 받은",
+       "src": "wordtest"
+      },
+      {
+       "en": "showcase",
+       "ko": "vt. ~을 선보이다",
+       "src": "wordtest"
+      },
+      {
+       "en": "modern",
+       "ko": "a. 현대의",
+       "src": "wordtest"
+      },
+      {
+       "en": "setting",
+       "ko": "n. 환경",
+       "src": "wordtest"
+      },
+      {
+       "en": "come up with ~",
+       "ko": "~을 생각해내다",
+       "src": "wordtest"
+      },
+      {
+       "en": "mass culture",
+       "ko": "대중문화",
+       "src": "wordtest"
+      },
+      {
+       "en": "refer to ~",
+       "ko": "~을 지칭하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "practice",
+       "ko": "n. 관행",
+       "src": "wordtest"
+      },
+      {
+       "en": "trend",
+       "ko": "n. 추세",
+       "src": "wordtest"
+      }
+     ]
+    },
+    {
+     "tag": "9회차 · WORD TEST 보강 (18개)",
+     "words": [
+      {
+       "en": "content",
+       "ko": "n. (웹 사이트의) 콘텐츠, 정보",
+       "src": "wordtest"
+      },
+      {
+       "en": "streaming",
+       "ko": "n. 스트리밍 (인터넷상에서 영상이나 음성 등을 저장 없이 실시간으로 재생하는 방식)",
+       "src": "wordtest"
+      },
+      {
+       "en": "social media",
+       "ko": "n. 소셜 미디어",
+       "src": "wordtest"
+      },
+      {
+       "en": "significantly",
+       "ko": "adv. 상당히",
+       "src": "wordtest"
+      },
+      {
+       "en": "influence",
+       "ko": "vt. ~에 영향을 주다",
+       "src": "wordtest"
+      },
+      {
+       "en": "platform",
+       "ko": "n. 플랫폼 (컴퓨터 시스템의 기반이 되는 하드웨어나 소프트웨어)",
+       "src": "wordtest"
+      },
+      {
+       "en": "leave an impact",
+       "ko": "영향을 남기다",
+       "src": "wordtest"
+      },
+      {
+       "en": "evolve",
+       "ko": "vi. 발전하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "fundraising",
+       "ko": "n. 기금 모금",
+       "src": "wordtest"
+      },
+      {
+       "en": "cool",
+       "ko": "a. 멋진",
+       "src": "wordtest"
+      },
+      {
+       "en": "mirror",
+       "ko": "n. (사실∙현상 등을) 반영하는 거울",
+       "src": "wordtest"
+      },
+      {
+       "en": "reflect",
+       "ko": "vt. ~을 반영하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "shape",
+       "ko": "vt. ~을 형성하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "area",
+       "ko": "n. 지역",
+       "src": "wordtest"
+      },
+      {
+       "en": "owner",
+       "ko": "n. 소유주, 주인",
+       "src": "wordtest"
+      },
+      {
+       "en": "leave",
+       "ko": "vi. 떠나다",
+       "src": "wordtest"
+      },
+      {
+       "en": "full of ~",
+       "ko": "~으로 가득 찬",
+       "src": "wordtest"
+      },
+      {
+       "en": "heating",
+       "ko": "n. 난방",
+       "src": "wordtest"
+      }
+     ]
+    },
+    {
+     "tag": "10회차 · WORD TEST 보강 (18개)",
+     "words": [
+      {
+       "en": "afford+to부정사",
+       "ko": "~할 여유가 되다, 형편이 되다",
+       "src": "wordtest"
+      },
+      {
+       "en": "remain",
+       "ko": "vi. 남아 있다",
+       "src": "wordtest"
+      },
+      {
+       "en": "free",
+       "ko": "a. 무료의",
+       "src": "wordtest"
+      },
+      {
+       "en": "meal",
+       "ko": "n. 식사",
+       "src": "wordtest"
+      },
+      {
+       "en": "instead",
+       "ko": "adv. 대신에",
+       "src": "wordtest"
+      },
+      {
+       "en": "persuade",
+       "ko": "vt. ~을 설득하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "community",
+       "ko": "n. (같은 성향의) 공동체, 커뮤니티",
+       "src": "wordtest"
+      },
+      {
+       "en": "not ~ anymore",
+       "ko": "더 이상 ~하지 않는",
+       "src": "wordtest"
+      },
+      {
+       "en": "thanks to ~",
+       "ko": "~ 덕분에",
+       "src": "wordtest"
+      },
+      {
+       "en": "all over ~",
+       "ko": "~의 전체에 걸쳐",
+       "src": "wordtest"
+      },
+      {
+       "en": "sign",
+       "ko": "vt. ~에 서명하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "solve",
+       "ko": "vt. ~을 해결하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "hip-hop",
+       "ko": "a. 힙합의 n. 힙합",
+       "src": "wordtest"
+      },
+      {
+       "en": "major",
+       "ko": "a. 주요한, 중요한",
+       "src": "wordtest"
+      },
+      {
+       "en": "breakdancing",
+       "ko": "n. 브레이크댄싱 (1970년대 뉴욕에서 아프리카계 미국인과 라틴계 젊은이들을 중심으로 발달한 자유롭고 곡예적인 거리 춤)",
+       "src": "wordtest"
+      },
+      {
+       "en": "event",
+       "ko": "n. 행사, 이벤트",
+       "src": "wordtest"
+      },
+      {
+       "en": "eventually",
+       "ko": "adv. 결국, 마침내",
+       "src": "wordtest"
+      },
+      {
+       "en": "youth",
+       "ko": "n. 청년, 젊은이",
+       "src": "wordtest"
+      }
+     ]
+    },
+    {
+     "tag": "11회차 · WORD TEST 보강 (18개)",
+     "words": [
+      {
+       "en": "movement",
+       "ko": "n. (사회적∙정치적) 운동; n. 동작",
+       "src": "wordtest"
+      },
+      {
+       "en": "be known as ~",
+       "ko": "~이라고 알려지다",
+       "src": "wordtest"
+      },
+      {
+       "en": "because of ~",
+       "ko": "~ 때문에",
+       "src": "wordtest"
+      },
+      {
+       "en": "switch between ~",
+       "ko": "~의 사이를 넘나들다",
+       "src": "wordtest"
+      },
+      {
+       "en": "section",
+       "ko": "n. 구간",
+       "src": "wordtest"
+      },
+      {
+       "en": "break",
+       "ko": "n. [음악] 브레이크(보컬    없이 드럼 비트만 나오는  가장 신나는 구간)",
+       "src": "wordtest"
+      },
+      {
+       "en": "LP",
+       "ko": "n. 엘피 (Long Playing 또는 Long Play의 약자)",
+       "src": "wordtest"
+      },
+      {
+       "en": "disc",
+       "ko": "n. 디스크, 원형의 판",
+       "src": "wordtest"
+      },
+      {
+       "en": "form",
+       "ko": "vt. ~을 형성하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "individual",
+       "ko": "a. 개인의",
+       "src": "wordtest"
+      },
+      {
+       "en": "name",
+       "ko": "vt. ~의 이름을 짓다, ~을 …이라고 이름 짓다[부르다]",
+       "src": "wordtest"
+      },
+      {
+       "en": "in groups",
+       "ko": "집단으로, 무리를 지어",
+       "src": "wordtest"
+      },
+      {
+       "en": "in rhythm",
+       "ko": "리듬[박자]에 맞춰",
+       "src": "wordtest"
+      },
+      {
+       "en": "in rhyme",
+       "ko": "(각)운[운율]에 맞춰",
+       "src": "wordtest"
+      },
+      {
+       "en": "shout",
+       "ko": "vt. ~을 외치다",
+       "src": "wordtest"
+      },
+      {
+       "en": "beat",
+       "ko": "n. 박자, 장단",
+       "src": "wordtest"
+      },
+      {
+       "en": "shouting",
+       "ko": "n. 외침",
+       "src": "wordtest"
+      },
+      {
+       "en": "role",
+       "ko": "n. 역할",
+       "src": "wordtest"
+      }
+     ]
+    },
+    {
+     "tag": "12회차 · WORD TEST 보강 (18개)",
+     "words": [
+      {
+       "en": "be over",
+       "ko": "끝나다",
+       "src": "wordtest"
+      },
+      {
+       "en": "move across ~",
+       "ko": "~을 가로질러 가다",
+       "src": "wordtest"
+      },
+      {
+       "en": "stage",
+       "ko": "n. 무대",
+       "src": "wordtest"
+      },
+      {
+       "en": "such",
+       "ko": "a. 그러한",
+       "src": "wordtest"
+      },
+      {
+       "en": "include ~ in …",
+       "ko": "~을 …에 포함시키다",
+       "src": "wordtest"
+      },
+      {
+       "en": "recorded",
+       "ko": "a. 녹음된",
+       "src": "wordtest"
+      },
+      {
+       "en": "delight",
+       "ko": "n. 큰 기쁨, 환희, 즐거움",
+       "src": "wordtest"
+      },
+      {
+       "en": "success",
+       "ko": "n. 성공",
+       "src": "wordtest"
+      },
+      {
+       "en": "start as ~",
+       "ko": "~으로서 출발하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "boast about ~",
+       "ko": "~을 뽐내다",
+       "src": "wordtest"
+      },
+      {
+       "en": "occur",
+       "ko": "vi. 일어나다, 발생하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "reality",
+       "ko": "n. 현실",
+       "src": "wordtest"
+      },
+      {
+       "en": "citizen",
+       "ko": "n. 시민",
+       "src": "wordtest"
+      },
+      {
+       "en": "criticism against ~",
+       "ko": "~에 맞선 비판",
+       "src": "wordtest"
+      },
+      {
+       "en": "single",
+       "ko": "n. 싱글(곡), 싱글 음반",
+       "src": "wordtest"
+      },
+      {
+       "en": "express",
+       "ko": "vt. ~을 표현하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "particularly",
+       "ko": "adv. 특히",
+       "src": "wordtest"
+      },
+      {
+       "en": "hip-hopper",
+       "ko": "n. 힙합인",
+       "src": "wordtest"
+      }
+     ]
+    },
+    {
+     "tag": "13회차 · WORD TEST 보강 (18개)",
+     "words": [
+      {
+       "en": "agree that+완전한 절",
+       "ko": "~라는 것에 동의하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "cannot ~ too+형용사",
+       "ko": "아무리 ~해도 지나치지 않다",
+       "src": "wordtest"
+      },
+      {
+       "en": "limited",
+       "ko": "a. 제한된",
+       "src": "wordtest"
+      },
+      {
+       "en": "importance",
+       "ko": "n. 중요성",
+       "src": "wordtest"
+      },
+      {
+       "en": "cannot ~ enough",
+       "ko": "아무리 ~해도 충분하지 않다",
+       "src": "wordtest"
+      },
+      {
+       "en": "strongly",
+       "ko": "adv. 강하게",
+       "src": "wordtest"
+      },
+      {
+       "en": "present ~ to …",
+       "ko": "~을 …에 제출하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "the UN",
+       "ko": "n. 유엔, 국제연합 (the United Nations)",
+       "src": "wordtest"
+      },
+      {
+       "en": "officially",
+       "ko": "adv. 공식적으로",
+       "src": "wordtest"
+      },
+      {
+       "en": "international",
+       "ko": "a. 국제적인",
+       "src": "wordtest"
+      },
+      {
+       "en": "mission",
+       "ko": "n. 사명, 임무",
+       "src": "wordtest"
+      },
+      {
+       "en": "bring ~ to …",
+       "ko": "~을 …에 가져오다",
+       "src": "wordtest"
+      },
+      {
+       "en": "award+I·O+D·O",
+       "ko": "~에게 …을 수여하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "powerful",
+       "ko": "a. 강력한",
+       "src": "wordtest"
+      },
+      {
+       "en": "express oneself",
+       "ko": "자신을 표현하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "be engaged with ~",
+       "ko": "~에 몰입하다",
+       "src": "wordtest"
+      },
+      {
+       "en": "growing",
+       "ko": "a. 증가하는, 커지는",
+       "src": "wordtest"
+      },
+      {
+       "en": "global",
+       "ko": "a. 전 세계적인",
+       "src": "wordtest"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "total": 245
+}
