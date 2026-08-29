@@ -280,6 +280,57 @@ const SupabaseBackend = {
     return p;
   },
 
+  /**
+   * 아카이브 — 시험을 넘어 쌓인 것. 학생 '내 기록' 화면이 쓴다.
+   *
+   * `loadProgress` 는 **지금 시험** 한 벌만 가져온다(화면이 그것만 쓰므로).
+   * 여기서는 시험 구분 없이 파트·시도를 통째로 받아 시험별로 갈라 본다.
+   *
+   * 시험 표는 로그인한 사람이면 전부 읽을 수 있지만 **내 기록에 든 것만** 받는다.
+   * 학생 기기에 다른 학교 시험 목록이 내려갈 이유가 없다.
+   */
+  async history(sid) {
+    if (!sid) return null;
+    const [parts, atts] = await Promise.all([
+      this._get(`part_state?student_id=eq.${sid}&select=term_id,part_id,first_pct,first_at,best_pct,last_pct,tries,cleared_at,updated_at`),
+      this._get(`attempts?student_id=eq.${sid}&select=id,term_id,part_id,kind,score,total,pct,duration_s,created_at&order=created_at.desc&limit=1000`)
+    ]);
+    if (!parts && !atts) return null;
+
+    const ids = [];
+    (parts || []).concat(atts || []).forEach(r => {
+      if (r.term_id && !ids.includes(r.term_id)) ids.push(r.term_id);
+    });
+    const list = ids.map(id => '"' + String(id).replace(/"/g, "") + '"').join(",");
+    const terms = ids.length
+      ? await this._get(`terms?select=id,label,subject,exam_date,pass_pct&id=in.(${encodeURIComponent(list)})`)
+      : [];
+
+    return { terms: terms || [], parts: parts || [], attempts: atts || [] };
+  },
+
+  /**
+   * 틀린 문항. `attempt_items` 를 시도(attempt)에 붙여 언제·어느 시험 것인지 함께 받는다.
+   *
+   * 최신순은 `attempt_id` 로 잡는다 — bigserial 이라 시간순과 같고,
+   * 붙여 온 표의 컬럼으로는 정렬이 안 되는 경우가 있다.
+   */
+  async wrongItems(termId, limit) {
+    const q = [
+      "select=attempt_id,idx,word,prompt,answer,given,attempts!inner(term_id,kind,created_at)",
+      "ok=is.false",
+      "order=attempt_id.desc",
+      "limit=" + (limit || 400)
+    ];
+    if (termId) q.push(`attempts.term_id=eq.${encodeURIComponent(termId)}`);
+    const rows = await this._get("attempt_items?" + q.join("&"));
+    return (rows || []).map(r => {
+      const a = r.attempts || {};
+      return { word: r.word, prompt: r.prompt, answer: r.answer, given: r.given,
+               termId: a.term_id, kind: a.kind, at: a.created_at };
+    });
+  },
+
   /* ---------- 쓰기 ---------- */
 
   /**

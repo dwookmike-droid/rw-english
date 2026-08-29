@@ -214,8 +214,11 @@ const PartRun = {
         VocabMemory.record(q.en, ok, Daily.today());
         if (!ok) {
           [...list.children].find(x => x.textContent === q.answer)?.classList.add("right");
+          // 고른 답(given)까지 남긴다. '내 기록'에서 되물을 때
+          // "무엇을 틀렸나"만으로는 부족하고 **뭐라고 틀렸나**가 있어야
+          // 헷갈리는 짝(urban/rural 같은)이 보인다.
           this.wrong.push({ type: "vocab", key: q.en, en: q.en, ko: q.ko,
-                            q: q.stem, answer: q.answer });
+                            q: q.stem, answer: q.answer, given: c });
         }
         this.at++;
         this._saveResume();
@@ -260,7 +263,10 @@ const PartRun = {
       partId: isPart ? this.part.id : null,
       scope: this.part.scope || null,
       score, total, pct, duration: sec,
-      wrong: this.wrong.map(w => ({ q: w.en, answer: w.ko }))
+      // 문항 그대로 보낸다 — 문제·정답·고른 답. 뜻(ko)만 남기면
+      // 나중에 그 문항이 무엇을 물었는지 되살릴 수 없다.
+      wrong: this.wrong.map(w => ({ q: w.en, prompt: w.q,
+                                    answer: w.answer || w.ko, given: w.given || null }))
     });
 
     const r = Router.main; r.innerHTML = "";

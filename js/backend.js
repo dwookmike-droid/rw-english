@@ -19,7 +19,9 @@
  *    saveProgressNow(sid, prog)    앱을 떠날 때(비동기 보장 없음)
  *    submit(payload)               한 판의 결과 + 오답
  *    report(payload)               문항 오류 신고
- *    adminSnapshot(cred)           → {ok, students, results, progress, now}
+ *    history()                     → {terms, parts, attempts}  (내 기록)
+    wrongItems(termId)            → [{word, prompt, answer, given, at}]
+    adminSnapshot(cred)           → {ok, students, results, progress, now}
  *
  *  어느 어댑터든 **같은 모양**을 돌려준다. 특히 `progress` 는 지금 화면들이
  *  쓰는 그 모양 그대로다(parts·vocabBox·wrong·results·streak).
@@ -68,6 +70,22 @@ const Backend = {
   saveProgressNow(sid, progress) {
     if (!this.enabled) return;
     try { this.impl.saveProgressNow(sid, progress); } catch (e) {}
+  },
+
+  /**
+   * 학생 '내 기록' — 시험을 넘어 쌓인 파트·시도.
+   * 어댑터가 없으면 null. 화면은 이 기기 기록으로 되돌아간다.
+   */
+  async history() {
+    if (!this.enabled || !this.impl.history) return null;
+    const sid = (Store.state.student || {}).sid;
+    return this.impl.history(sid);
+  },
+
+  /** 틀린 문항. `termId` 가 없으면 전체 시험. */
+  async wrongItems(termId, limit) {
+    if (!this.enabled || !this.impl.wrongItems) return null;
+    return this.impl.wrongItems(termId, limit);
   },
 
   async submit(payload) {

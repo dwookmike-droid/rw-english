@@ -30,6 +30,23 @@ const Home = {
     r.appendChild(this._resumeCard());
     r.appendChild(this._weakCard());
     r.appendChild(this._partList());
+    r.appendChild(this._archiveLink());
+  },
+
+  /**
+   * 맨 아래 '내 기록' 문. 첫 화면은 **지금 시험**만 말한다 —
+   * 지난 시험까지 견주는 화면은 따로 두고, 들어가는 길만 여기 남긴다.
+   * 위에 두면 오늘 할 일보다 지난 점수를 먼저 보게 된다.
+   */
+  _archiveLink() {
+    return el("button", { class: "hm-archive", onclick: () => Archive.entry() }, [
+      el("span", { class: "hm-archive-ic", text: "🗂" }),
+      el("span", { class: "hm-archive-body" }, [
+        el("b", { text: "내 기록" }),
+        el("span", { text: "시험별 점수 추이 · 틀린 문항 다시 보기" })
+      ]),
+      el("span", { class: "hm-archive-go", text: "→" })
+    ]);
   },
 
   _dday() { return Exam.ddayLabel(); },

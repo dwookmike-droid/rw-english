@@ -1099,3 +1099,112 @@ html.dark .hm-resume-name { color: #a9c3f0; }
 .hm-today > span + span { margin-left: 0; }
 .hm-today.dim { opacity: .72; }
 .hm-who-name + .hm-who-streak { margin-left: auto; }
+
+/* ===========================================================
+ *  내 기록 (archive.js)
+ * =========================================================== */
+
+.ar-load { padding: 26px 16px; text-align: center; color: var(--muted); font-size: 13.5px; }
+.ar-note {
+  margin: 12px 14px 0; padding: 10px 12px; border-radius: 11px;
+  background: #fff6e5; border: 1px solid #f3d9a5; color: #8a5a00; font-size: 12.5px;
+}
+
+/* 맨 위 · 통틀어 얼마나 */
+.ar-sum {
+  display: flex; gap: 6px; margin: 14px 14px 4px; padding: 14px 10px;
+  border-radius: 15px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.ar-sum-cell { flex: 1; min-width: 0; text-align: center; }
+.ar-sum-cell b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+.ar-sum-cell span { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+
+.ar-sec { padding: 18px 14px 4px; }
+.ar-h { margin: 0 0 3px; font-size: 16px; font-weight: 800; }
+.ar-h-sub { margin: 0 0 11px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* 시험 카드 */
+.ar-terms { display: flex; flex-direction: column; gap: 10px; }
+.ar-term {
+  display: block; width: 100%; box-sizing: border-box; text-align: left;
+  padding: 14px 15px; border-radius: 15px; background: var(--card);
+  border: 1.5px solid var(--line); font-family: inherit; cursor: pointer;
+}
+.ar-term.now { border-color: #c9daf6; background: #f7faff; }
+.ar-term-head { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+.ar-term-name { font-size: 14.5px; font-weight: 700; }
+.ar-term-now {
+  font-size: 10.5px; font-weight: 700; color: #fff; background: var(--primary);
+  padding: 2px 8px; border-radius: 20px;
+}
+.ar-term-date { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+
+.ar-bar-row { display: flex; align-items: center; gap: 10px; }
+.ar-bar { flex: 1; height: 10px; border-radius: 6px; background: #e9edf4; overflow: hidden; }
+.ar-bar-fill { height: 100%; width: 0; background: var(--primary); transition: width .7s ease; }
+.ar-bar-num { flex: none; font-size: 14px; font-weight: 800; min-width: 42px; text-align: right; }
+
+.ar-diff { margin-top: 7px; font-size: 12px; font-weight: 600; }
+.ar-diff.up { color: var(--ok); }
+.ar-diff.down { color: var(--bad); }
+
+.ar-term-meta { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.ar-term-go { display: block; margin-top: 9px; font-size: 12px; font-weight: 700; color: var(--primary); }
+
+/* 시험 고르기 칩 */
+.ar-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+.ar-chip {
+  padding: 7px 13px; border-radius: 20px; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--muted);
+  font-family: inherit; font-size: 12.5px; cursor: pointer;
+}
+.ar-chip.on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+
+/* 틀린 문항 */
+.ar-wrong { display: flex; flex-direction: column; gap: 7px; padding-bottom: 26px; }
+.ar-wrong-cnt { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.ar-w { border: 1.5px solid var(--line); border-radius: 13px; background: var(--card); overflow: hidden; }
+.ar-w-head {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  padding: 12px 14px; background: none; border: none;
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+.ar-w-word { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 700;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-w-n {
+  flex: none; font-size: 11.5px; font-weight: 700; color: #b34545;
+  background: #fdeceb; padding: 3px 9px; border-radius: 20px;
+}
+.ar-w-when { flex: none; font-size: 11.5px; color: var(--muted); }
+.ar-w-chev { flex: none; font-size: 12px; color: var(--muted); }
+
+.ar-hits { padding: 0 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.ar-hit { padding: 10px 12px; border-radius: 11px; background: #f7f8fb; border: 1px solid var(--line); }
+.ar-hit-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.ar-hit-when { font-size: 11px; font-weight: 700; color: var(--muted); }
+.ar-hit-kind { font-size: 11px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-hit-q { font-size: 13px; line-height: 1.55; margin-bottom: 6px; }
+.ar-hit-ans { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.ar-hit-ans .ok { color: #2f7d43; font-weight: 700; }
+.ar-hit-ans .bad { color: #b34545; }
+
+/* 첫 화면 맨 아래 · 내 기록으로 */
+.hm-archive {
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box;
+  width: calc(100% - 28px); margin: 0 14px 28px; padding: 13px 15px;
+  border-radius: 13px; background: var(--card); border: 1.5px solid var(--line);
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+.hm-archive-ic { flex: none; font-size: 18px; }
+.hm-archive-body { flex: 1; min-width: 0; }
+.hm-archive-body b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+.hm-archive-body span { font-size: 11.5px; color: var(--muted); }
+.hm-archive-go { flex: none; color: var(--primary); font-weight: 700; }
+
+html.dark .ar-sum, html.dark .ar-term, html.dark .ar-w,
+html.dark .ar-chip, html.dark .hm-archive { background: #1c2028; border-color: #2c3240; }
+html.dark .ar-term.now { background: #16203a; border-color: #24365e; }
+html.dark .ar-bar { background: #2c3240; }
+html.dark .ar-hit { background: #171b22; border-color: #2c3240; }

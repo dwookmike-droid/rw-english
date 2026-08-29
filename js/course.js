@@ -120,7 +120,8 @@ const Menu = {
       item("🧭", "학습 가이드", () => openSub("학습 가이드", r => StudyGuide.render(r))),
       item("🏠", "학습 현황", () => Home.start()),
       item("🎲", "무작위 테스트", () => RandomRun.setup()),
-      item("📊", "지난 기록", () => openSub("지난 기록", r => HomeLegacy.render(r))),
+      // '내 기록' 이 옛 홈(HomeLegacy)을 대신한다. 시험을 넘어 쌓인 것을 여기서 본다.
+      item("🗂", "내 기록", () => Archive.entry()),
       item("📖", "단어장 사전", () => openSub("단어장 사전", r => VocabDict.render(r))),
       item("📝", "단어 시험 따로 풀기", () => openSub("단어 시험", r => VocabTest.setup(r))),
       // 아래 다섯은 1학기 올림포스 문항을 쓴다. CONFIG.LEGACY_TOOLS 로 잠가 둔다.
