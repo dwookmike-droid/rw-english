@@ -46,7 +46,7 @@
 | 항목 | 값 |
 |---|---|
 | 프로젝트 | `R&R archive` (`abaakjkidxsnfigqfcbx`) |
-| 마이그레이션 | `schema.sql` → `roster.sql` → `001_academy.sql` 순서로 1회씩 |
+| 마이그레이션 | `schema.sql` → `roster.sql` → `001_academy.sql` → `002_school_lookup.sql` 순서로 1회씩 |
 | URL | `https://abaakjkidxsnfigqfcbx.supabase.co` |
 | 키 | publishable(anon) — 브라우저에 실려도 되는 키. 보호는 RLS 가 한다 |
 | 스키마 | `supabase/schema.sql` 을 SQL Editor 에서 1회 실행 |
@@ -57,6 +57,22 @@
 
 학생 로그인은 그대로 이름·반·PIN 이다. 내부적으로만 이메일·비밀번호로 바뀐다
 (`PIN + CONFIG.PIN_SUFFIX` — Supabase 최소 6자 정책 때문).
+
+### 학생 로그인이 도는 방식
+
+학교는 **목록이 아니라 대조**다. 첫 화면에 학교 이름을 안 뿌린다 —
+주소만 알면 열리는 페이지라 목록 자체가 "이 학원이 어느 학교를 맡는지"를 알려 준다.
+
+```
+학생이 친 "동대전 고등학교"
+   → resolve_school()  띄어쓰기·'등학교' 꼬리를 떼고 대조
+   → 등록된 학교면 {id, code:'ddj', name:'동대전고등학교'}
+   → 계정 키 = ddj.고2.S반.이름   ← 학생이 친 글자가 아니라 서버가 준 코드
+   → 못 맞히면 "등록되지 않은 학교예요"  (계정이 안 생긴다)
+```
+
+**새 학교 학생이 들어오기 전에 `schools` 에 그 학교를 먼저 넣어야 한다.**
+안 넣으면 그 학생은 로그인 자체가 막힌다(의도된 동작이다 — 유령 계정을 막는다).
 
 ### 새 학교·새 시험을 여는 절차
 
