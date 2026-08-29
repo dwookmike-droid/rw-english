@@ -3,6 +3,9 @@
 supabase/roster.json
 supabase/roster.sql
 
+# 비밀키 — 노션 토큰과 service_role 키. 저장소는 공개다.
+scripts/.env
+
 .DS_Store
 __pycache__/
 *.pyc

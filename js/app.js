@@ -543,6 +543,13 @@ function warnAuthLost() {
 async function boot() {
   Backend.onAuthLost = warnAuthLost;
   if (/[?&]admin(\b|=)/.test(location.search)) { Admin.start(); return; }   // 선생님 대시보드
+
+  // 학부모 리포트. **Store.load() 보다 앞이어야 한다** — 학부모 폰에 학생용 저장소를
+  // 만들지 않고, 학생이 쓰던 폰으로 열어도 그 학생 세션을 안 건드리기 위해서다.
+  // 서비스워커도 여기서는 등록하지 않는다(캐시된 옛 리포트를 보는 사고를 막는다).
+  const ptok = Parent.read();
+  if (ptok) { Parent.start(ptok); return; }
+
   const preview = Preview.requested();                                      // 선생님 미리보기
   if (localStorage.getItem("ddj_dark") === "1") document.documentElement.classList.add("dark");
   const fs = localStorage.getItem("ddj_fs"); if (fs) document.documentElement.style.fontSize = fs + "%";

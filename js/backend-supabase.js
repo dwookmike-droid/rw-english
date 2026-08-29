@@ -436,6 +436,75 @@ const SupabaseBackend = {
     return { ok: !!r.ok };
   },
 
+  /* ---------- 학원 운영 (출결·성적·수강료) ---------- */
+
+  /**
+   * 선생님 로그인·확인만 한다. `adminSnapshot()` 은 표를 여덟 번 읽는데,
+   * 출석만 찍으러 들어온 화면이 그걸 기다릴 이유가 없다.
+   */
+  async teacherSignIn(cred) {
+    const email = (cred && cred.email) || "", password = (cred && cred.password) || "";
+    if (email && password) {
+      const t = await this._token(email, password);
+      if (t.network) return { ok: false, reason: "network" };
+      if (t.status !== 200) return { ok: false, reason: "auth" };
+      this._store(t.body);
+    } else if (!this._session()) {
+      return { ok: false, reason: "auth" };
+    }
+    const me = await this._get("teachers?select=id,name&limit=1");
+    if (!me || !me.length) return { ok: false, reason: "auth" };
+    return { ok: true, teacher: me[0] };
+  },
+
+  /** 재원생 명단. 학생 계정(students)이 아니라 **원생**(roster)이다. */
+  async members() {
+    return this._get("roster?select=id,name,grade,class,school_id,student_id,active,parent_memo" +
+                     "&active=is.true&order=grade.asc,class.asc,name.asc");
+  },
+
+  /** 그 날짜의 출결 한 벌. */
+  async attendanceOn(ymd) {
+    const d = encodeURIComponent(ymd);
+    return this._get(`attendance?on_date=eq.${d}&select=member_id,status,source,note`);
+  },
+
+  /**
+   * 출결 저장. `(member_id, on_date)` 가 유일하므로 몇 번을 눌러도 한 줄이다.
+   * 찍은 사람을 같이 남긴다 — 나중에 "이거 누가 결석 처리했지?"를 되물을 수 있어야 한다.
+   */
+  async markAttendance(rows) {
+    const uid = (this._session() || {}).uid || null;
+    const body = (rows || []).map(r => ({
+      member_id: r.member_id, on_date: r.on_date,
+      status: r.status, source: "teacher", marked_by: uid
+    }));
+    return this._upsert("attendance", body, "member_id,on_date");
+  },
+
+  /** 살아 있는 학부모 링크. 토큰까지 받는다 — 선생님이 복사해 보내야 하기 때문이다. */
+  async parentLinks() {
+    return this._get("parent_links?select=token,member_id,phone_last4,view_count,last_seen_at,created_at" +
+                     "&active=is.true&order=created_at.desc");
+  },
+
+  /**
+   * 링크 발급. 서버 함수가 **옛 링크를 그 자리에서 죽인다**(재발급 = 무효화).
+   * 그래야 "예전에 보낸 링크가 아직 열리는" 상태가 안 남는다.
+   */
+  async parentLinkIssue(memberId, last4) {
+    await this._fresh();
+    try {
+      const r = await fetch(`${this.url}/rest/v1/rpc/parent_link_issue`, {
+        method: "POST", headers: this._headers(),
+        body: JSON.stringify({ p_member_id: memberId, p_last4: String(last4) })
+      });
+      if (!r.ok) return { ok: false, status: r.status };
+      const tok = await r.json();
+      return { ok: true, token: typeof tok === "string" ? tok : String(tok) };
+    } catch (e) { return { ok: false, error: String(e) }; }
+  },
+
   /* ---------- 선생님 대시보드 ---------- */
 
   /**

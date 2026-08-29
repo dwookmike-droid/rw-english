@@ -31,6 +31,10 @@ const Admin = {
   open: {},              // 펼쳐 둔 학생 sid
 
   async start() {
+    // 출결은 따로 뺐다. 대시보드는 콘텐츠 팩까지 기다리는데
+    // 출석만 찍으러 들어온 화면이 그걸 기다릴 이유가 없다.
+    if (location.hash === "#today") return Teach.start();
+
     document.documentElement.classList.remove("dark");   // 대시보드는 라이트
     // 이 화면의 세션은 학생 세션과 따로 둔다(같은 기기에서 서로 덮지 않게).
     if (typeof SupabaseBackend !== "undefined") SupabaseBackend.scope = "teacher";
@@ -51,7 +55,11 @@ const Admin = {
 
   /* ---------- 잠금 ---------- */
 
-  renderLogin(msg) {
+  /**
+   * `onCred` 를 주면 그쪽으로 넘긴다. 출결 화면(teach.js)이 이 화면을 그대로 쓴다 —
+   * 선생님 로그인 화면을 두 벌 만들 이유가 없다.
+   */
+  renderLogin(msg, onCred) {
     const app = $("#app"); app.innerHTML = "";
     const byEmail = Backend.adminAuth === "email";
 
@@ -66,8 +74,10 @@ const Admin = {
     const submit = () => {
       const v = f1.value.trim();
       if (!v) return;
-      if (byEmail) { if (!f2.value) return; this._load({ email: v, password: f2.value }); }
-      else this._load({ key: v });
+      const cred = byEmail ? { email: v, password: f2.value } : { key: v };
+      if (byEmail && !f2.value) return;
+      if (onCred) return onCred(cred);
+      this._load(cred);
     };
     const btn = el("button", { class: "primary-btn big", text: "대시보드 열기", onclick: submit });
     [f1, f2].filter(Boolean).forEach(x =>
@@ -248,6 +258,9 @@ const Admin = {
     return el("div", { class: "adm-top" }, [
       el("div", { class: "adm-title", text: "선생님 대시보드" }),
       el("div", { class: "adm-actions" }, [
+        this.local ? null : el("button", { class: "primary-btn sm", text: "오늘 출석", onclick: () => {
+          location.hash = "#today"; Teach.start();
+        }}),
         el("button", { class: "ghost-btn sm", text: "CSV", onclick: () => this._csv() }),
         el("button", { class: "ghost-btn sm", text: "새로고침", onclick: () =>
           this.local ? (this.data = this._fromDevice(), this.render())

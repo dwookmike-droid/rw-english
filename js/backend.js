@@ -98,6 +98,40 @@ const Backend = {
     return this.impl.report(payload);
   },
 
+  /* ---------- 학원 운영 ---------- */
+  //  어댑터가 이 자리를 안 채우면 화면은 "이 저장소로는 안 됩니다"를 띄운다.
+  //  시트 방식에는 출결·성적을 담을 자리가 없다(진도 한 칸이 5만 자에서 막힌다).
+
+  async teacherSignIn(cred) {
+    if (!this.enabled || !this.impl.teacherSignIn) return { ok: false, reason: "backend" };
+    return this.impl.teacherSignIn(cred);
+  },
+
+  async members() {
+    if (!this.enabled || !this.impl.members) return null;
+    return this.impl.members();
+  },
+
+  async attendanceOn(ymd) {
+    if (!this.enabled || !this.impl.attendanceOn) return null;
+    return this.impl.attendanceOn(ymd);
+  },
+
+  async markAttendance(rows) {
+    if (!this.enabled || !this.impl.markAttendance) return { ok: false, offline: true };
+    return this.impl.markAttendance(rows);
+  },
+
+  async parentLinks() {
+    if (!this.enabled || !this.impl.parentLinks) return null;
+    return this.impl.parentLinks();
+  },
+
+  async parentLinkIssue(memberId, last4) {
+    if (!this.enabled || !this.impl.parentLinkIssue) return { ok: false, offline: true };
+    return this.impl.parentLinkIssue(memberId, last4);
+  },
+
   async adminSnapshot(cred, opts) {
     if (!this.enabled) return { ok: false, offline: true };
     return this.impl.adminSnapshot(cred, opts);
