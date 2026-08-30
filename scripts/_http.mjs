@@ -83,7 +83,8 @@ export async function sbFetch(pathWithQuery, { method = "GET", body, prefer, ran
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!res.ok) throw new Error(`Supabase ${method} ${pathWithQuery} → ${res.status} ${await res.text()}`);
-  return res.status === 204 ? null : res.json();
+  const text = await res.text();                 // return=minimal 이면 201 이어도 본문이 없다
+  return text ? JSON.parse(text) : null;
 }
 
 /** 표 전체 — PostgREST 는 한 번에 1000행까지라 Range 로 넘긴다. */

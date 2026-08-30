@@ -85,24 +85,43 @@ if (!DRY) {
 console.log(`학생 DB ${studentPages.length}행 · 이관 ${memberByPage.size} · 제외 ${stExcluded}`);
 
 /* 3 ── 업무 표 넷 */
+// 수강료를 먼저 읽어 "수강료 page → 학생 page" 경유 맵을 만든다 —
+// 출석부 83행(실측)이 학생 relation 없이 수강료 기간 relation 만 들고 있어서다.
+const tuitionPages = await notionQueryAll(TABLES.tuition.db);
+const tuitionStudent = new Map();
+for (const tp of tuitionPages) {
+  const sid = read.relation1(tp.properties[TABLES.tuition.studentProp]);
+  if (sid) tuitionStudent.set(nid(tp.id), nid(sid));
+}
+
 const report = [];
 let hardStop = false;
 
 for (const [name, cfg] of Object.entries(TABLES)) {
-  const pages = await notionQueryAll(cfg.db);
+  const pages = name === "tuition" ? tuitionPages : await notionQueryAll(cfg.db);
   const rows = [];
-  const errors = [], conflicts = [], mismatches = [];
+  const errors = [], conflicts = [], mismatches = [], skips = [], dups = [], notes = [];
   let skippedExcluded = 0, noRelation = 0, substituted = 0;
 
   for (const page of pages) {
-    const sid = read.relation1(page.properties[cfg.studentProp]);
+    let sid = read.relation1(page.properties[cfg.studentProp]);
+    let viaTuition = false;
+    if (!sid && cfg.studentViaTuitionProp) {
+      const tid = read.relation1(page.properties[cfg.studentViaTuitionProp]);
+      const s = tid ? tuitionStudent.get(nid(tid)) : null;
+      if (s) { sid = s; viaTuition = true; }
+    }
     if (!sid) { noRelation++; continue; }
     const m = memberByPage.get(nid(sid));
     if (!m) { skippedExcluded++; continue; }
 
     const { row, subs } = cfg.fromNotion(page);
     row.member_id = m.id;
+    if (viaTuition) subs.push("학생←수강료");
     substituted += subs.length;
+
+    const skipReason = cfg.skipIf ? cfg.skipIf(row) : null;
+    if (skipReason) { skips.push(`${skipReason} · ${m.name} ${row.on_date || ""} — ${page.url}`); continue; }
 
     for (const [field, allowed] of Object.entries(cfg.checks || {})) {
       if (row[field] != null && !allowed.includes(row[field]))
@@ -111,15 +130,43 @@ for (const [name, cfg] of Object.entries(TABLES)) {
     for (const k of cfg.key) {
       if (row[k] == null || row[k] === "") { errors.push(`${page.url} — 키 ${k} 가 비었음`); break; }
     }
-    rows.push({ row, page });
+    rows.push({ row, page, subs });
   }
 
   // 배치 안 자연키 충돌 — merge-duplicates 가 조용히 덮기 전에 우리가 먼저 세운다.
+  //  · 모든 값이 똑같은 완전 중복(노션에 같은 행이 두 번) → 하나만 남기고 보고
+  //  · 수강료: 같은 달·같은 금액이 미납판/완납판으로 두 번 → 완납판을 남긴다
+  //    (미납판을 남기면 낸 달에 '미납'이 뜬다 — 계획서가 경고한 바로 그 사고)
+  //  · 제목이 폴백(롤업·본문)에서 온 행끼리 겹치면 " (2)" 를 붙여 둘 다 살린다
+  //    (같은 날 두 번 본 단어시험 실측 1쌍) — 사람이 직접 쓴 제목이 겹치면 중단
   const byKey = new Map();
+  const fallbackTitled = (it) => it.subs.some((s) => s.startsWith("제목"));
   for (const it of rows) {
-    const key = cfg.key.map((k) => it.row[k]).join(SEP);
-    if (byKey.has(key)) conflicts.push(`${byKey.get(key).page.url}\n  ↔ ${it.page.url}`);
-    else byKey.set(key, it);
+    let key = cfg.key.map((k) => it.row[k]).join(SEP);
+    const prev = byKey.get(key);
+    if (prev) {
+      if (JSON.stringify(prev.row) === JSON.stringify(it.row)) { dups.push(`완전 중복 — ${it.page.url}`); continue; }
+      if (name === "tuition" && prev.row.amount === it.row.amount && !!prev.row.paid_on !== !!it.row.paid_on) {
+        const paid = prev.row.paid_on ? prev : it;
+        const unpaid = prev.row.paid_on ? it : prev;
+        byKey.set(key, paid);
+        dups.push(`같은 달 미납판/완납판 — 완납판을 남김, 스킵: ${unpaid.page.url}`);
+        continue;
+      }
+      if (cfg.key.includes("title") && fallbackTitled(it)) {
+        const base = it.row.title;
+        for (let n = 2; ; n++) {
+          it.row.title = `${base} (${n})`;
+          key = cfg.key.map((k) => it.row[k]).join(SEP);
+          if (!byKey.has(key)) break;
+        }
+        substituted++;
+        notes.push(`제목 겹침 — '${it.row.title}' 로 구분해 둘 다 이관: ${it.page.url}`);
+        byKey.set(key, it);
+        continue;
+      }
+      conflicts.push(`${prev.page.url}\n  ↔ ${it.page.url}`);
+    } else byKey.set(key, it);
   }
 
   // 기존 행과 대조 — 만들/고칠 분류 + 다른 노션 페이지가 같은 키를 주장하면 중단.
@@ -135,11 +182,24 @@ for (const [name, cfg] of Object.entries(TABLES)) {
     } else creates++;
   }
 
+  if (skips.length) {
+    console.log(`\n${name} — 넣지 않은 행 (직접 확인 필요):`);
+    for (const s of skips) console.log("  · " + s);
+  }
+  if (dups.length) {
+    console.log(`\n${name} — 중복이라 하나만 남긴 행:`);
+    for (const d of dups) console.log("  · " + d);
+  }
+  if (notes.length) {
+    console.log(`\n${name} — 참고:`);
+    for (const n of notes) console.log("  · " + n);
+  }
   if (errors.length || conflicts.length || mismatches.length) {
     console.error(`\n중단 — ${name}`);
     for (const e of [...errors, ...conflicts, ...mismatches]) console.error("  · " + e);
     hardStop = true;
     report.push({ name, fetched: pages.length, creates, updates, skippedExcluded, noRelation, substituted,
+                  skipped: skips.length, dups: dups.length,
                   problems: errors.length + conflicts.length + mismatches.length });
     continue;
   }
@@ -167,18 +227,20 @@ for (const [name, cfg] of Object.entries(TABLES)) {
     }
   }
 
-  report.push({ name, fetched: pages.length, creates, updates, skippedExcluded, noRelation, substituted, problems: 0 });
+  report.push({ name, fetched: pages.length, creates, updates, skippedExcluded, noRelation, substituted,
+                skipped: skips.length, dups: dups.length, problems: 0 });
 }
 
 /* 4 ── 리포트 */
-console.log("\n표            노션   만들   고칠   제외   관계없음  대체   문제");
+console.log("\n표            노션   만들   고칠   제외   관계없음  대체   스킵   중복   문제");
 for (const r of report) {
   console.log(
     r.name.padEnd(12) + String(r.fetched).padStart(6) + String(r.creates).padStart(7) +
     String(r.updates).padStart(7) + String(r.skippedExcluded).padStart(7) +
-    String(r.noRelation).padStart(9) + String(r.substituted).padStart(7) + String(r.problems).padStart(7)
+    String(r.noRelation).padStart(9) + String(r.substituted).padStart(7) +
+    String(r.skipped).padStart(7) + String(r.dups).padStart(7) + String(r.problems).padStart(7)
   );
-  const covered = r.creates + r.updates + r.skippedExcluded + r.noRelation;
+  const covered = r.creates + r.updates + r.skippedExcluded + r.noRelation + r.skipped + r.dups;
   if (!r.problems && covered !== r.fetched)
     console.log(`  ⚠ ${r.name}: ${r.fetched}행 중 ${covered}행만 설명됨 — 어딘가에서 조용히 샜다`);
 }

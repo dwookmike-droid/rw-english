@@ -61,6 +61,12 @@ export const read = {
     for (const k in props) if (props[k]?.type === "title") return titleText(props[k]);
     return "";
   },
+  /** 관계 대상의 title 을 끌어오는 롤업 — 시험명롤업이 이 모양이다 */
+  rollupTitle: (p) => {
+    const r = p?.rollup;
+    if (!r || r.type !== "array") return "";
+    return r.array.map((a) => (a.type === "title" ? (a.title || []).map((t) => t.plain_text ?? "").join("") : "")).join("").trim();
+  },
 };
 
 /** ISO 시각 → KST 날짜. created_time 을 날짜로 떨어뜨릴 때 쓴다. */
@@ -91,7 +97,12 @@ export const TABLES = {
     db: DB.attendance,
     key: ["member_id", "on_date"],
     studentProp: "학생",
+    // 학생 relation 이 빈 행이 83건인데 대부분 수강료 기간 relation 은 걸려 있다 —
+    // 수강료 페이지의 학생을 빌려 복구한다(import 가 이 속성으로 경유 맵을 만든다).
+    studentViaTuitionProp: "수강료 기간",
     checks: { status: ["출석", "결석", "지각", "보강", "휴강"] },
+    // 출석여부가 빈 행(9건 실측)은 넣을 수 없다 — status 는 not null 이고 지어낼 값이 아니다.
+    skipIf: (row) => (!row.status ? "출석여부없음" : null),
     fromNotion(page) {
       const p = page.properties;
       return {
@@ -121,7 +132,18 @@ export const TABLES = {
       const subs = [];
       let taken_on = read.date(p["날짜 1"]);
       if (!taken_on) { taken_on = kstDate(page.created_time); subs.push("날짜없음→작성일"); }
+      // 이름 없는 시험이 137건(실측) — 이름은 시험 카테고리 relation 에 있고
+      // 시험명롤업이 그걸 이 행까지 끌어다 준다. 유형도 롤업 앞머리("단어 - …")에서 얻는다.
+      const rolled = read.rollupTitle(p["시험명롤업"]);
       let title = read.text(p["시험명텍스트"]) || read.anyTitle(p);
+      if (!title && rolled) { title = rolled; subs.push("제목←롤업"); }
+      let category = read.select(p["시험유형"]);
+      if (!category) {
+        const m = /^(모의고사|내신|단어|문법|듣기)/.exec(rolled);
+        if (m) { category = m[1]; subs.push("유형←롤업"); }
+        else category = "기타";
+      }
+      if (!title) { title = category; subs.push("제목없음→유형"); }   // 실측 1건 — 유일키를 지키는 최후 폴백
       const sub = {};
       for (const [k, prop] of [["듣기", p["듣기점수"]], ["독해", p["독해점수"]],
                                ["어휘", p["어휘점수"]], ["어법", p["어법점수"]]]) {
@@ -131,7 +153,7 @@ export const TABLES = {
       return {
         row: {
           taken_on, title,
-          category: read.select(p["시험유형"]) || "기타",
+          category,
           score: read.number(p["점수"]),
           total: read.number(p["총점"]),
           raw_score: read.number(p["원점수"]),
@@ -177,14 +199,19 @@ export const TABLES = {
       // 재실행마다 행이 불어난다 — 작성일로 채우고 몇 건인지 센다.
       let assigned_on = read.date(p["날짜"]);
       if (!assigned_on) { assigned_on = kstDate(page.created_time); subs.push("날짜없음→작성일"); }
+      // 과제명이 빈 행이 127건(실측) — 내용은 과제(본문)에 있다. 첫 줄을 이름으로 빌린다.
+      let title = read.title(p["과제명"]);
+      const body = read.text(p["과제"]) || null;
+      if (!title && body) { title = body.split("\n")[0].slice(0, 80); subs.push("제목←본문"); }
+      if (!title) { title = "과제"; subs.push("제목없음"); }
       return {
         row: {
           assigned_on,
-          title: read.title(p["과제명"]),
+          title,
           due_on: read.date(p["제출기한"]),
           submitted_on: read.date(p["제출일"]),
           status: read.select(p["상태"]),
-          body: read.text(p["과제"]) || null,
+          body,
           comment: read.text(p["특이사항 & 코멘트"]) || null,
         },
         subs,
@@ -224,7 +251,11 @@ export const TABLES = {
         const y = (paid_on || kstDate(page.created_time)).slice(0, 4);
         period_label = `${y}-${String(+m[1]).padStart(2, "0")}`;
         subs.push("연도추정");
-      } else { period_label = name; subs.push("라벨원문"); }
+      } else if (name) { period_label = name; subs.push("라벨원문"); }
+      else {   // 제목까지 빈 행(실측 1건) — 수납일의 달을 빌린다. 이름은 웹앱에서 고치면 된다.
+        period_label = (paid_on || read.formulaDate(p["납부예상일"]) || kstDate(page.created_time)).slice(0, 7);
+        subs.push("라벨←수납월");
+      }
       // due_on 은 NOT NULL. 납부예상일(수식)이 정본이고, 비면 수납일→작성일로 메운다.
       let due_on = read.formulaDate(p["납부예상일"]);
       if (!due_on) { due_on = paid_on || kstDate(page.created_time); subs.push("예상일없음"); }

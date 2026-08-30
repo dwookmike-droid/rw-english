@@ -1,0 +1,30 @@
+# 노션 아카이빙 — Supabase → 노션, 매일 새벽 1시(KST) 단방향.
+# 실패하면 워크플로가 빨갛게 되고 GitHub 이 저장소 주인에게 메일을 보낸다.
+# 실패한 행은 notion_synced_at 이 안 움직였으므로 다음 실행이 알아서 다시 민다.
+#
+# 비밀값(Settings → Secrets and variables → Actions):
+#   NOTION_TOKEN                노션 internal integration. OPS-HUB 페이지에 connect 되어 있어야 한다.
+#   SUPABASE_SERVICE_ROLE_KEY   Supabase → Settings → API. 여기와 Edge Function 밖으로 못 나간다.
+#
+# 공개 저장소는 60일간 커밋이 없으면 schedule 이 꺼진다(사전 경고 메일이 온다).
+# 그때는 Actions 탭 → notion-archive → Enable workflow 한 번이면 된다.
+name: notion-archive
+
+on:
+  schedule:
+    - cron: "0 16 * * *"        # UTC 16:00 = KST 다음 날 01:00
+  workflow_dispatch: {}          # 손 실행용 — 첫 가동 확인과 재활성에 쓴다
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/notion-archive.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
