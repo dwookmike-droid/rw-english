@@ -1,5 +1,5 @@
 /* ===========================================================
- *  teach.js — 선생님 운영 화면 (출결)
+ *  teach.js — 선생님 운영 화면 (출결 · 성적 · 수강료 · 학부모 링크)
  *
  *  `?admin#today` 로 들어온다. 폰 홈화면에 그 주소를 저장하면
  *  아이콘 한 번에 이 화면이 뜬다.
@@ -31,7 +31,7 @@ const Teach = {
   ],
   QUEUE_KEY: "rw_teach_queue",
 
-  tab: "roll",       // roll | links
+  tab: "roll",       // roll | exam | fee | links
   links: {},         // member_id → 학부모 링크 한 줄
   date: null,        // 보고 있는 날짜 YYYY-MM-DD
   members: [],       // roster
@@ -40,6 +40,13 @@ const Teach = {
   saveT: null,
   pending: {},       // member_id → 아직 안 올라간 것
   failed: {},        // member_id → 올리다 실패한 것
+
+  exams: null,       // 최근 입력한 성적 (성적 탭에 들어갈 때 받는다)
+  examForm: null,    // {date, category, title, total}
+  examScores: {},    // member_id → 입력 중인 점수
+  examBands: {},     // member_id → 모의고사 등급
+  tuition: null,     // 수강료 전체 회차 (수강료 탭에 들어갈 때 받는다)
+  feeMonth: null,    // 보고 있는 달 YYYY-MM
 
   /* ---------- 진입 ---------- */
 
@@ -116,23 +123,42 @@ const Teach = {
 
   render() {
     const app = $("#app"); app.innerHTML = "";
-    const roll = this.tab === "roll";
+    const body = this.tab === "roll" ? [this._summary(), this._bulk(), this._groups()]
+               : this.tab === "exam" ? [this._exam()]
+               : this.tab === "fee"  ? [this._fee()]
+               : [this._links()];
     app.appendChild(el("div", { class: "tc-wrap" }, [
       this._bar(),
       this._tabs(),
-      ...(roll ? [this._summary(), this._bulk(), this._groups()] : [this._links()])
+      ...body
     ]));
   },
 
   _tabs() {
     const t = (id, label) => el("button", {
       class: "tc-tab" + (this.tab === id ? " on" : ""),
-      text: label, onclick: () => { this.tab = id; this.render(); }
+      text: label, onclick: () => this._openTab(id)
     });
     return el("div", { class: "tc-tabs" }, [
       t("roll", "출결"),
-      t("links", "학부모 링크")
+      t("exam", "성적"),
+      t("fee", "수강료"),
+      t("links", "링크")
     ]);
+  },
+
+  /** 성적·수강료 자료는 그 탭에 들어갈 때 받는다 — 출결만 찍으러 온 진입을 무겁게 하지 않게. */
+  async _openTab(id) {
+    this.tab = id;
+    if (id === "exam" && this.exams === null) {
+      this.render();
+      this.exams = (await Backend.examRecent()) || [];
+    }
+    if (id === "fee" && this.tuition === null) {
+      this.render();
+      this.tuition = (await Backend.tuitionAll()) || [];
+    }
+    this.render();
   },
 
   _bar() {
@@ -370,6 +396,263 @@ const Teach = {
   _md(ymd) {
     const p = String(ymd).split("-");
     return p.length === 3 ? `${+p[1]}/${+p[2]}` : ymd;
+  },
+
+  /* ---------- 성적 ----------
+   *
+   * 시험 정보를 위에 한 번 적고, 아래에서 점수만 죽 넣는다. 빈 칸은 건너뛴다.
+   * `(원생, 날짜, 이름)` 이 유일이라 같은 시험을 다시 저장하면 그 줄이 고쳐진다 —
+   * 오타 수정이 재저장 한 번이고, 최근 입력 줄을 누르면 그 시험이 그대로 올라온다.
+   */
+
+  EXAM_CATS: ["단어", "내신", "모의고사", "문법", "듣기", "기타"],
+  BANDS: ["1등급", "2등급", "3등급", "4등급", "5등급", "6등급", "7등급", "8등급", "9등급", "등급외"],
+
+  _exam() {
+    if (this.exams === null) return el("div", { class: "boot", text: "불러오는 중…" });
+    const f = this.examForm || (this.examForm = { date: this.date, category: "단어", title: "", total: "" });
+    const mock = f.category === "모의고사";
+
+    const inDate = el("input", { class: "tc-input", type: "date", value: f.date });
+    inDate.addEventListener("change", () => { f.date = inDate.value || this.date; });
+    const inCat = el("select", { class: "tc-input" }, this.EXAM_CATS.map(c =>
+      el("option", { value: c, text: c, ...(f.category === c ? { selected: "selected" } : {}) })));
+    inCat.addEventListener("change", () => { f.category = inCat.value; this.render(); });
+    const inTitle = el("input", { class: "tc-input", placeholder: "시험 이름 (예: 단어 8회)", value: f.title });
+    inTitle.addEventListener("input", () => { f.title = inTitle.value; });
+    const inTotal = el("input", { class: "tc-input", type: "number", inputmode: "numeric",
+                                  placeholder: mock ? "총점 (모의고사 100)" : "총점", value: f.total });
+    inTotal.addEventListener("input", () => { f.total = inTotal.value; });
+
+    const rows = this.members.map(m => {
+      const inp = el("input", { class: "tc-score", type: "number", inputmode: "decimal",
+                                placeholder: "-", value: this.examScores[m.id] ?? "" });
+      inp.addEventListener("input", () => { this.examScores[m.id] = inp.value; });
+      const right = el("div", { class: "tc-link-right" }, [inp]);
+      if (mock) {
+        const band = el("select", { class: "tc-input tc-band" }, [
+          el("option", { value: "", text: "등급" }),
+          ...this.BANDS.map(b => el("option", { value: b, text: b,
+            ...(this.examBands[m.id] === b ? { selected: "selected" } : {}) }))
+        ]);
+        band.addEventListener("change", () => { this.examBands[m.id] = band.value; });
+        right.appendChild(band);
+      }
+      return el("div", { class: "tc-link" }, [
+        el("div", { class: "tc-link-body" }, [el("b", { text: m.name })]), right
+      ]);
+    });
+
+    return el("div", { class: "tc-links" }, [
+      el("div", { class: "tc-form" }, [inDate, inCat, inTitle, inTotal]),
+      ...rows,
+      el("button", { class: "tc-bulk", onclick: () => this._examSave() }, [
+        el("b", { text: "저장" }),
+        el("span", { text: "점수를 넣은 학생만 저장합니다" })
+      ]),
+      this._examRecent()
+    ]);
+  },
+
+  /** 최근 입력분 — 시험 단위로 묶어 보여 주고, 누르면 그 시험을 다시 불러 고칠 수 있다. */
+  _examRecent() {
+    if (!this.exams || !this.exams.length) return el("div", { class: "hidden" });
+    const groups = [];
+    this.exams.forEach(e => {
+      const key = e.taken_on + "" + e.title;
+      let g = groups.find(x => x.key === key);
+      if (!g) groups.push(g = { key, taken_on: e.taken_on, title: e.title, category: e.category,
+                                total: e.total, rows: [] });
+      g.rows.push(e);
+    });
+
+    return el("div", { class: "tc-recent" }, [
+      el("div", { class: "tc-group-head" }, [el("span", { text: "최근 입력" })]),
+      ...groups.slice(0, 8).map(g => el("button", { class: "tc-recent-row", onclick: () => {
+        this.examForm = { date: g.taken_on, category: g.category, title: g.title, total: g.total ?? "" };
+        this.examScores = {}; this.examBands = {};
+        g.rows.forEach(e => {
+          if (e.score != null) this.examScores[e.member_id] = String(e.score);
+          if (e.grade_band) this.examBands[e.member_id] = e.grade_band;
+        });
+        this.render();
+        window.scrollTo(0, 0);
+        toast("불러왔습니다. 고쳐서 다시 저장하면 그 줄이 바뀝니다.");
+      }}, [
+        el("b", { text: `${this._md(g.taken_on)} ${g.title}` }),
+        el("span", { text: `${g.category} · ${g.rows.length}명` })
+      ]))
+    ]);
+  },
+
+  async _examSave() {
+    const f = this.examForm || {};
+    const title = (f.title || "").trim();
+    if (!title) return toast("시험 이름을 넣어주세요.");
+    const total = Number(f.total);
+    if (!(total > 0)) return toast("총점을 넣어주세요.");
+
+    const rows = [];
+    this.members.forEach(m => {
+      const v = String(this.examScores[m.id] ?? "").trim();
+      if (v === "") return;
+      const s = Number(v);
+      if (!isFinite(s)) return;
+      rows.push({
+        member_id: m.id, taken_on: f.date, category: f.category, title,
+        score: s, total,
+        grade_band: f.category === "모의고사" ? (this.examBands[m.id] || null) : null
+      });
+    });
+    if (!rows.length) return toast("점수를 넣은 학생이 없습니다.");
+
+    const r = await Backend.examSave(rows);
+    if (!r || !r.ok) {
+      if (r && (r.status === 401 || r.status === 403)) return this._login("세션이 끊겼어요. 다시 들어와 주세요.");
+      return toast("저장에 실패했어요. 다시 시도하세요.");
+    }
+    toast(`${rows.length}명 저장했습니다. 학부모 화면에 바로 반영됩니다.`);
+    this.examScores = {}; this.examBands = {};
+    this.exams = (await Backend.examRecent()) || [];
+    this.render();
+  },
+
+  /* ---------- 수강료 ----------
+   *
+   * 달 단위 한 화면. `(원생, 회차)` 가 유일이라 청구·수납·취소 전부
+   * 같은 upsert 한 길이다. '미납' 은 저장하지 않고 그때그때 센다 —
+   * due_on 사흘까지는 '확인 중'(입금 확인이 늦었다고 미납이 뜨면 신뢰가 깨진다).
+   */
+
+  FEE_METHODS: ["현금", "카드", "계좌이체", "기타"],
+
+  _fee() {
+    if (this.tuition === null) return el("div", { class: "boot", text: "불러오는 중…" });
+    const month = this.feeMonth || (this.feeMonth = this.date.slice(0, 7));
+
+    const shift = n => {
+      const d = new Date(month + "-15T00:00:00");
+      d.setMonth(d.getMonth() + n);
+      this.feeMonth = Daily._ymd(d).slice(0, 7);
+      this.render();
+    };
+    const head = el("div", { class: "tc-fee-head" }, [
+      el("button", { class: "tc-nav", text: "‹", onclick: () => shift(-1) }),
+      el("b", { text: `${+month.slice(0, 4)}년 ${+month.slice(5)}월` }),
+      el("button", { class: "tc-nav", text: "›", onclick: () => shift(1) })
+    ]);
+
+    const billOf = m => this.tuition.find(t => t.member_id === m.id && t.period_label === month);
+    const unbilled = this.members.filter(m => !billOf(m) && this._feePrev(m.id));
+
+    const bulk = unbilled.length
+      ? el("button", { class: "tc-bulk", onclick: () => this._feeBillAll(month, unbilled) }, [
+          el("b", { text: `${unbilled.length}명 이번 달 청구 만들기` }),
+          el("span", { text: "지난 회차와 같은 금액으로 만듭니다. 처음인 학생은 줄에서 [청구]로." })
+        ])
+      : el("div", { class: "hidden" });
+
+    const past = this.tuition.filter(t => !t.paid_on && t.period_label < month);
+
+    return el("div", { class: "tc-links" }, [
+      head, bulk,
+      ...this.members.map(m => this._feeRow(m, billOf(m), month)),
+      past.length ? el("div", { class: "tc-recent" }, [
+        el("div", { class: "tc-group-head" }, [el("span", { text: "지난 달 미납" })]),
+        ...past.map(t => {
+          const m = this.members.find(x => x.id === t.member_id);
+          return this._feeRow(m || { id: t.member_id, name: "(퇴원)" }, t, t.period_label, true);
+        })
+      ]) : null
+    ].filter(Boolean));
+  },
+
+  /** 그 원생의 가장 최근 회차 — 금액·납부일 규칙을 지난 회차에서 이어받는다. */
+  _feePrev(memberId) {
+    return this.tuition.find(t => t.member_id === memberId && t.amount != null) || null;
+  },
+
+  _feeState(t) {
+    if (t.paid_on) return { cls: "ok", label: "완납" };
+    const grace = new Date(Daily.today() + "T00:00:00");
+    grace.setDate(grace.getDate() - 3);
+    return t.due_on >= Daily._ymd(grace)
+      ? { cls: "late", label: "확인 중" }
+      : { cls: "bad", label: "미납" };
+  },
+
+  _feeDue(m, month) {
+    const prev = this._feePrev(m.id);
+    const day = prev ? +String(prev.due_on).slice(8, 10)
+              : m.enrolled_on ? +String(m.enrolled_on).slice(8, 10) : 1;
+    const last = new Date(+month.slice(0, 4), +month.slice(5), 0).getDate();
+    return `${month}-${String(Math.min(day, last)).padStart(2, "0")}`;
+  },
+
+  _feeRow(m, t, month, compact) {
+    const won = n => (n == null ? "" : Number(n).toLocaleString("ko-KR") + "원");
+    const body = el("div", { class: "tc-link-body" }, [
+      el("b", { text: m.name + (compact ? ` · ${month}` : "") })
+    ]);
+    const right = el("div", { class: "tc-link-right" });
+    const row = el("div", { class: "tc-link" }, [body, right]);
+
+    if (!t) {
+      body.appendChild(el("span", { text: "이 달 청구 없음" }));
+      right.appendChild(el("button", { class: "tc-link-btn", text: "청구", onclick: () => {
+        const prev = this._feePrev(m.id);
+        const v = prompt(`${m.name} ${month} 수강료 금액(원)`, prev ? String(prev.amount) : "");
+        if (v == null) return;
+        const amount = Number(String(v).replace(/[^\d]/g, ""));
+        if (!(amount > 0)) return toast("금액을 숫자로 넣어주세요.");
+        this._feeSave(row, { member_id: m.id, period_label: month, amount, due_on: this._feeDue(m, month) });
+      }}));
+      return row;
+    }
+
+    const st = this._feeState(t);
+    body.appendChild(el("span", { text:
+      t.paid_on ? `${this._md(t.paid_on)} 완납 · ${won(t.amount)}${t.method ? " · " + t.method : ""}`
+                : `${this._md(t.due_on)} 예정 · ${won(t.amount)}` }));
+    right.appendChild(el("span", { class: "pt-pill " + st.cls, text: st.label }));
+
+    if (!t.paid_on) {
+      right.appendChild(el("button", { class: "tc-link-btn", text: "수납", onclick: () => {
+        const v = (prompt(`수납 방법 (${this.FEE_METHODS.join("/")})`, t.method || "카드") || "").trim();
+        if (!v) return;
+        if (!this.FEE_METHODS.includes(v)) return toast(`방법은 ${this.FEE_METHODS.join("·")} 중 하나로.`);
+        this._feeSave(row, { member_id: t.member_id, period_label: t.period_label,
+                             paid_on: Daily.today(), method: v });
+      }}));
+    } else {
+      right.appendChild(el("button", { class: "tc-link-btn ghost", text: "취소", onclick: () => {
+        if (!confirm(`${m.name} ${t.period_label} 수납을 취소할까요?`)) return;
+        this._feeSave(row, { member_id: t.member_id, period_label: t.period_label,
+                             paid_on: null, method: null });
+      }}));
+    }
+    return row;
+  },
+
+  async _feeBillAll(month, targets) {
+    const rows = targets.map(m => ({
+      member_id: m.id, period_label: month,
+      amount: this._feePrev(m.id).amount, due_on: this._feeDue(m, month)
+    }));
+    await this._feeSave(null, rows);
+  },
+
+  async _feeSave(row, rowsOrOne) {
+    const rows = Array.isArray(rowsOrOne) ? rowsOrOne : [rowsOrOne];
+    if (row) row.classList.add("busy");
+    const r = await Backend.tuitionSave(rows);
+    if (row) row.classList.remove("busy");
+    if (!r || !r.ok) {
+      if (r && (r.status === 401 || r.status === 403)) return this._login("세션이 끊겼어요. 다시 들어와 주세요.");
+      return toast("저장에 실패했어요. 다시 시도하세요.");
+    }
+    this.tuition = (await Backend.tuitionAll()) || [];
+    this.render();
   },
 
   /* ---------- 저장 ---------- */

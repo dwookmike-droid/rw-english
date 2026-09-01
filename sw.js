@@ -1,14 +1,14 @@
 /* 서비스워커 — 앱 셸 오프라인 캐시 */
-const VER = "rw-v52";
+const VER = "rw-v53";
 const SHELL = [
   ".", "index.html",
-  "css/app.css?v=52",
-  "js/config.js?v=52", "js/backend.js?v=52", "js/backend-sheets.js?v=52",
-  "js/backend-supabase.js?v=52", "js/exam.js?v=52", "js/core.js?v=52", "js/vocab.js?v=52",
-  "js/reading.js?v=52", "js/quiz.js?v=52", "js/course.js?v=52", "js/preview.js?v=52",
-  "js/vocab-memory.js?v=52", "js/parts.js?v=52", "js/daily.js?v=52",
-  "js/part-run.js?v=52", "js/home.js?v=52", "js/archive.js?v=52", "js/parent.js?v=52", "js/guide.js?v=52", "js/admin.js?v=52", "js/teach.js?v=52",
-  "js/app.js?v=52",
+  "css/app.css?v=53",
+  "js/config.js?v=53", "js/backend.js?v=53", "js/backend-sheets.js?v=53",
+  "js/backend-supabase.js?v=53", "js/exam.js?v=53", "js/core.js?v=53", "js/vocab.js?v=53",
+  "js/reading.js?v=53", "js/quiz.js?v=53", "js/course.js?v=53", "js/preview.js?v=53",
+  "js/vocab-memory.js?v=53", "js/parts.js?v=53", "js/daily.js?v=53",
+  "js/part-run.js?v=53", "js/home.js?v=53", "js/archive.js?v=53", "js/parent.js?v=53", "js/guide.js?v=53", "js/admin.js?v=53", "js/teach.js?v=53",
+  "js/app.js?v=53",
   "manifest.webmanifest"
 ];
 // 콘텐츠(data/*.json)는 셸에서 뺐다.

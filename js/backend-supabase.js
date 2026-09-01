@@ -459,7 +459,7 @@ const SupabaseBackend = {
 
   /** 재원생 명단. 학생 계정(students)이 아니라 **원생**(roster)이다. */
   async members() {
-    return this._get("roster?select=id,name,grade,class,school_id,student_id,active,parent_memo" +
+    return this._get("roster?select=id,name,grade,class,school_id,student_id,active,parent_memo,enrolled_on" +
                      "&active=is.true&order=grade.asc,class.asc,name.asc");
   },
 
@@ -503,6 +503,43 @@ const SupabaseBackend = {
       const tok = await r.json();
       return { ok: true, token: typeof tok === "string" ? tok : String(tok) };
     } catch (e) { return { ok: false, error: String(e) }; }
+  },
+
+  /* ---------- 성적 (선생님) ---------- */
+
+  /** 최근 입력분 — 같은 시험을 두 번 넣는 것을 화면에서 막아 준다. */
+  async examRecent() {
+    return this._get("exam_scores?select=id,member_id,taken_on,category,title,score,total,grade_band" +
+                     "&order=taken_on.desc,id.desc&limit=60");
+  },
+
+  /**
+   * 성적 저장. `(member_id, taken_on, title)` 이 유일이라 같은 시험을 다시
+   * 저장하면 새 줄이 아니라 **그 줄이 고쳐진다** — 오타 수정이 재저장 한 번이다.
+   */
+  async examSave(rows) {
+    const body = (rows || []).map(r => ({
+      member_id: r.member_id, taken_on: r.taken_on, category: r.category,
+      title: r.title, score: r.score, total: r.total,
+      grade_band: r.grade_band || null
+    }));
+    return this._upsert("exam_scores", body, "member_id,taken_on,title");
+  },
+
+  /* ---------- 수강료 (선생님) ---------- */
+
+  /** 전체 회차. 몇 십 행 규모라 통째로 받아 화면에서 나눈다. */
+  async tuitionAll() {
+    return this._get("tuition?select=id,member_id,period_label,amount,due_on,paid_on,method" +
+                     "&order=due_on.desc");
+  },
+
+  /**
+   * 청구·수납 둘 다 이 한 길이다. `(member_id, period_label)` 이 유일이라
+   * 같은 달을 다시 저장하면 그 줄이 고쳐진다(수납 = paid_on·method 를 얹는 것).
+   */
+  async tuitionSave(rows) {
+    return this._upsert("tuition", rows, "member_id,period_label");
   },
 
   /* ---------- 선생님 대시보드 ---------- */

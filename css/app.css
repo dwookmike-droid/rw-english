@@ -1541,3 +1541,33 @@ html.dark .tc-btn { background: #1c2028; border-color: #2c3240; }
   font-family: inherit;
 }
 html.dark .tc-tab, html.dark .tc-link { background: #1c2028; border-color: #2c3240; }
+
+/* 선생님 화면 · 성적/수강료 탭 */
+.tc-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px;
+}
+.tc-form .tc-input:nth-child(3) { grid-column: 1 / -1; }
+.tc-input {
+  padding: 11px 12px; border-radius: 11px; border: 1.5px solid var(--line);
+  background: var(--card); font-family: inherit; font-size: 14px; box-sizing: border-box;
+  width: 100%; min-width: 0;
+}
+.tc-score {
+  width: 72px; padding: 9px 10px; text-align: right;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--card);
+  font-family: inherit; font-size: 15px; font-weight: 700;
+}
+.tc-band { width: 92px; padding: 9px 8px; font-size: 12.5px; }
+.tc-fee-head {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 4px 0 10px; font-size: 16px;
+}
+.tc-recent { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.tc-recent-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 9px;
+  padding: 11px 13px; border-radius: 11px; text-align: left;
+  background: var(--card); border: 1.5px solid var(--line);
+  font-family: inherit; font-size: 13.5px; cursor: pointer;
+}
+.tc-recent-row b { font-weight: 700; }
+.tc-recent-row span { font-size: 11.5px; color: var(--muted); flex: none; }

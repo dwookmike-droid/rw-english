@@ -132,6 +132,26 @@ const Backend = {
     return this.impl.parentLinkIssue(memberId, last4);
   },
 
+  async examRecent() {
+    if (!this.enabled || !this.impl.examRecent) return null;
+    return this.impl.examRecent();
+  },
+
+  async examSave(rows) {
+    if (!this.enabled || !this.impl.examSave) return { ok: false, offline: true };
+    return this.impl.examSave(rows);
+  },
+
+  async tuitionAll() {
+    if (!this.enabled || !this.impl.tuitionAll) return null;
+    return this.impl.tuitionAll();
+  },
+
+  async tuitionSave(rows) {
+    if (!this.enabled || !this.impl.tuitionSave) return { ok: false, offline: true };
+    return this.impl.tuitionSave(rows);
+  },
+
   async adminSnapshot(cred, opts) {
     if (!this.enabled) return { ok: false, offline: true };
     return this.impl.adminSnapshot(cred, opts);
