@@ -459,7 +459,7 @@ const SupabaseBackend = {
 
   /** 재원생 명단. 학생 계정(students)이 아니라 **원생**(roster)이다. */
   async members() {
-    return this._get("roster?select=id,name,grade,class,school_id,student_id,active,parent_memo,enrolled_on" +
+    return this._get("roster?select=id,name,grade,class,school_id,student_id,active,parent_memo,enrolled_on,goal_grade" +
                      "&active=is.true&order=grade.asc,class.asc,name.asc");
   },
 
@@ -530,7 +530,7 @@ const SupabaseBackend = {
 
   /** 전체 회차. 몇 십 행 규모라 통째로 받아 화면에서 나눈다. */
   async tuitionAll() {
-    return this._get("tuition?select=id,member_id,period_label,amount,due_on,paid_on,method" +
+    return this._get("tuition?select=id,member_id,period_label,amount,due_on,paid_on,method,memo" +
                      "&order=due_on.desc");
   },
 
@@ -540,6 +540,73 @@ const SupabaseBackend = {
    */
   async tuitionSave(rows) {
     return this._upsert("tuition", rows, "member_id,period_label");
+  },
+
+  /* ---------- 원생 카드 (선생님) ---------- */
+
+  /**
+   * 진짜 UPDATE. roster 는 name 이 not null 이라 upsert 로 못 고친다 —
+   * upsert 는 INSERT 를 경유하고, NOT NULL 검사는 ON CONFLICT 보다 먼저 걸린다.
+   * 고칠 컬럼만 보내므로 다른 값을 덮을 길도 없다.
+   */
+  async _patch(table, filter, patch) {
+    await this._fresh();
+    try {
+      const r = await fetch(`${this.url}/rest/v1/${table}?${filter}`, {
+        method: "PATCH",
+        headers: this._headers({ Prefer: "return=minimal" }),
+        body: JSON.stringify(patch)
+      });
+      return { ok: r.ok, status: r.status };
+    } catch (e) { return { ok: false, error: String(e) }; }
+  },
+
+  /** 원생 한 줄 고치기 — parent_memo(학부모 화면의 '선생님 한마디')·goal_grade. */
+  async memberUpdate(id, patch) {
+    return this._patch("roster", "id=eq." + encodeURIComponent(id), patch);
+  },
+
+  /**
+   * 원생 한 명의 전부. 학부모 RPC 와 달리 선생님 전용 컬럼(note·memo·오답번호·
+   * 영역별 점수·재시험 상태)까지 다 받는다 — 감출 것을 거르는 곳은 parent_report() 쪽이다.
+   */
+  async memberDetail(memberId, studentId) {
+    const id = encodeURIComponent(memberId);
+    const [attendance, exams, homework, tuition, attempts] = await Promise.all([
+      this._get(`attendance?member_id=eq.${id}&select=on_date,status,source,note&order=on_date.desc&limit=200`),
+      this._get(`exam_scores?member_id=eq.${id}&select=id,taken_on,category,title,score,total,pct,grade_band,sub,wrong_nos,status,memo&order=taken_on.desc&limit=100`),
+      this._get(`homework?member_id=eq.${id}&select=assigned_on,due_on,submitted_on,title,status,comment&order=assigned_on.desc&limit=50`),
+      this._get(`tuition?member_id=eq.${id}&select=id,period_label,amount,due_on,paid_on,method,memo&order=due_on.desc`),
+      studentId
+        ? this._get(`attempts?student_id=eq.${encodeURIComponent(studentId)}&select=pct,duration_s,created_at&order=created_at.desc&limit=100`)
+        : Promise.resolve(null)
+    ]);
+    if (!attendance && !exams) return null;
+    return { attendance: attendance || [], exams: exams || [], homework: homework || [],
+             tuition: tuition || [], attempts };
+  },
+
+  /** 출결 메모(선생님 내부용) — 이미 마크된 날만 화면이 허용한다. */
+  async attendanceNote(memberId, ymd, note) {
+    return this._upsert("attendance", [{ member_id: memberId, on_date: ymd, note }], "member_id,on_date");
+  },
+
+  /* ---------- 과제 (선생님) ---------- */
+
+  async homeworkRecent() {
+    return this._get("homework?select=member_id,assigned_on,due_on,submitted_on,title,status,comment" +
+                     "&order=assigned_on.desc,id.desc&limit=120");
+  },
+
+  /** `(member_id, assigned_on, title)` 이 유일 — 상태 버튼을 다시 누르면 그 줄이 고쳐진다. */
+  async homeworkSave(rows) {
+    return this._upsert("homework", rows, "member_id,assigned_on,title");
+  },
+
+  /** 신호용 — 최근 N일 출결 전체 한 방. */
+  async attendanceRange(fromYmd) {
+    return this._get(`attendance?on_date=gte.${encodeURIComponent(fromYmd)}` +
+                     "&select=member_id,on_date,status&order=on_date.desc");
   },
 
   /* ---------- 선생님 대시보드 ---------- */
@@ -581,7 +648,7 @@ const SupabaseBackend = {
       this._get("word_memory?select=student_id,word,box,wrong_n"),
       this._get(`attempts?term_id=eq.${t}&select=id,student_id,part_id,kind,score,total,pct,duration_s,created_at&order=created_at.desc&limit=1000`),
       this._get("device_state?key=eq.streak&select=student_id,value"),
-      this._get("roster?select=name,grade,class,school_id,student_id&order=name")
+      this._get("roster?select=id,name,grade,class,school_id,student_id&order=name")
     ]);
     if (!students) return { ok: false, reason: "auth" };
 

@@ -31,7 +31,7 @@ const Teach = {
   ],
   QUEUE_KEY: "rw_teach_queue",
 
-  tab: "roll",       // roll | exam | fee | links
+  tab: "roll",       // roll | member | exam | hw | fee
   links: {},         // member_id → 학부모 링크 한 줄
   date: null,        // 보고 있는 날짜 YYYY-MM-DD
   members: [],       // roster
@@ -48,12 +48,35 @@ const Teach = {
   tuition: null,     // 수강료 전체 회차 (수강료 탭에 들어갈 때 받는다)
   feeMonth: null,    // 보고 있는 달 YYYY-MM
 
+  hw: null,          // 과제 최근 배정분 (과제 탭에 들어갈 때 받는다)
+  hwForm: null,      // {date, title, due, body}
+  hwPick: null,      // 배정 대상 member_id Set
+  hwOpen: null,      // 검사 모드로 펼친 배정 key
+  member: null,      // 원생 상세로 열어 둔 member_id (Member 가 그린다)
+  pendingMember: null, // ?admin 쪽에서 "원생 카드 열기"로 넘어올 때
+  signals: null,     // 신호(연속결석·미납·링크과다·출석률) — 렌더 뒤 비동기로 채운다
+
   /* ---------- 진입 ---------- */
 
   async start() {
     document.documentElement.classList.remove("dark");
     if (typeof SupabaseBackend !== "undefined") SupabaseBackend.scope = "teacher";
     this.date = this.date || Daily.today();
+
+    // 폰 뒤로가기가 원생 상세 → 목록 복귀가 되도록 해시를 듣는다. 한 번만 건다.
+    if (!this._hashed) {
+      this._hashed = true;
+      window.addEventListener("hashchange", () => {
+        const mm = /^#today\/m\/(\d+)$/.exec(location.hash);
+        if (mm) {
+          if (this.member !== +mm[1]) Member.open(+mm[1], true);
+        } else if (/^#today/.test(location.hash) && this.member) {
+          this.member = null; Member.data = null;
+          this.tab = "member";
+          this.render();
+        }
+      });
+    }
 
     const app = $("#app"); app.innerHTML = "";
     app.appendChild(el("div", { class: "boot", text: "불러오는 중…" }));
@@ -117,16 +140,24 @@ const Teach = {
     await this._drainQueue();
 
     this.render();
+
+    // 원생 상세로 직진하는 두 길 — 해시(#today/m/N)와 대시보드의 "원생 카드 열기".
+    const mm = /^#today\/m\/(\d+)$/.exec(location.hash);
+    if (mm) Member.open(+mm[1], true);
+    else if (this.pendingMember) { const id = this.pendingMember; this.pendingMember = null; Member.open(id); }
+
+    this._loadSignals();      // 신호는 화면 뒤에서 채운다 — 출결 진입을 무겁게 하지 않는다
   },
 
   /* ---------- 화면 ---------- */
 
   render() {
     const app = $("#app"); app.innerHTML = "";
-    const body = this.tab === "roll" ? [this._summary(), this._bulk(), this._groups()]
-               : this.tab === "exam" ? [this._exam()]
-               : this.tab === "fee"  ? [this._fee()]
-               : [this._links()];
+    const body = this.tab === "roll"   ? [this._summary(), this._signals(), this._bulk(), this._groups()]
+               : this.tab === "member" ? [Member.section()]
+               : this.tab === "exam"   ? [this._exam()]
+               : this.tab === "hw"     ? [this._hwTab()]
+               : [this._fee()];
     app.appendChild(el("div", { class: "tc-wrap" }, [
       this._bar(),
       this._tabs(),
@@ -141,18 +172,28 @@ const Teach = {
     });
     return el("div", { class: "tc-tabs" }, [
       t("roll", "출결"),
+      t("member", "원생"),
       t("exam", "성적"),
-      t("fee", "수강료"),
-      t("links", "링크")
+      t("hw", "과제"),
+      t("fee", "수강료")
     ]);
   },
 
-  /** 성적·수강료 자료는 그 탭에 들어갈 때 받는다 — 출결만 찍으러 온 진입을 무겁게 하지 않게. */
+  /** 성적·과제·수강료 자료는 그 탭에 들어갈 때 받는다 — 출결만 찍으러 온 진입을 무겁게 하지 않게. */
   async _openTab(id) {
+    if (id !== "member" && this.member) {
+      // 상세를 벗어난다 — 해시도 목록 자리로 되돌려 뒤로가기 이력이 안 꼬이게.
+      this.member = null; Member.data = null;
+      if (/^#today\//.test(location.hash)) location.hash = "#today";
+    }
     this.tab = id;
     if (id === "exam" && this.exams === null) {
       this.render();
       this.exams = (await Backend.examRecent()) || [];
+    }
+    if (id === "hw" && this.hw === null) {
+      this.render();
+      this.hw = (await Backend.homeworkRecent()) || [];
     }
     if (id === "fee" && this.tuition === null) {
       this.render();
@@ -294,14 +335,7 @@ const Teach = {
     return location.origin + location.pathname + "#/p/" + token;
   },
 
-  _links() {
-    return el("div", { class: "tc-links" }, [
-      el("p", { class: "tc-links-note", text:
-        "링크를 만들 때 학부모 전화번호 뒷 4자리를 함께 넣습니다. 학부모는 처음 열 때 그 넷을 " +
-        "확인하고, 그 뒤로는 바로 열립니다. 전화번호 전체는 저장하지 않습니다." }),
-      ...this.members.map(m => this._linkRow(m))
-    ]);
-  },
+  /* 링크 탭은 원생 상세(⑥ 학부모)로 들어갔다 — 발급 아래 함수들은 Member 가 그대로 쓴다. */
 
   _linkRow(m) {
     const l = this.links[m.id];
@@ -459,7 +493,7 @@ const Teach = {
     if (!this.exams || !this.exams.length) return el("div", { class: "hidden" });
     const groups = [];
     this.exams.forEach(e => {
-      const key = e.taken_on + "" + e.title;
+      const key = e.taken_on + "\u0001" + e.title;
       let g = groups.find(x => x.key === key);
       if (!g) groups.push(g = { key, taken_on: e.taken_on, title: e.title, category: e.category,
                                 total: e.total, rows: [] });
@@ -653,6 +687,251 @@ const Teach = {
     }
     this.tuition = (await Backend.tuitionAll()) || [];
     this.render();
+  },
+
+  /* ---------- 과제 ----------
+   *
+   * 성적 탭과 같은 문법. 배정은 폼 한 번 + 학생 칩, 검사는 출결처럼 4색 버튼
+   * 즉시 저장이다. `(원생, 배정일, 제목)` 이 유일이라 버튼을 다시 누르면
+   * 그 줄이 고쳐진다. 학부모 화면에는 안 나간다 — parent_report() 가 안 내려보낸다.
+   */
+
+  HW_STATUS: [
+    { id: "우수",   short: "우", cls: "ok" },
+    { id: "완료",   short: "완", cls: "make" },
+    { id: "미완료", short: "미", cls: "late" },
+    { id: "안 함",  short: "안", cls: "bad" }
+  ],
+
+  _hwTab() {
+    if (this.hw === null) return el("div", { class: "boot", text: "불러오는 중…" });
+    const f = this.hwForm || (this.hwForm = { date: this.date, title: "", due: "", body: "" });
+    if (!this.hwPick) this.hwPick = new Set(this.members.map(m => m.id));
+
+    const inDate = el("input", { class: "tc-input", type: "date", value: f.date });
+    inDate.addEventListener("change", () => { f.date = inDate.value || this.date; });
+    const inDue = el("input", { class: "tc-input", type: "date", value: f.due });
+    inDue.addEventListener("change", () => { f.due = inDue.value; });
+    const inTitle = el("input", { class: "tc-input", placeholder: "과제 이름 (예: 본문 암기 1~3)", value: f.title });
+    inTitle.addEventListener("input", () => { f.title = inTitle.value; });
+    const inBody = el("input", { class: "tc-input", placeholder: "내용 (선택)", value: f.body });
+    inBody.addEventListener("input", () => { f.body = inBody.value; });
+
+    const chip = (label, on, onclick) =>
+      el("button", { class: "pick" + (on ? " on" : ""), text: label, onclick });
+    const allOn = this.hwPick.size === this.members.length;
+    const picks = el("div", { class: "chip-row" }, [
+      chip("전원", allOn, () => {
+        this.hwPick = allOn ? new Set() : new Set(this.members.map(m => m.id));
+        this.render();
+      }),
+      ...this.members.map(m => chip(m.name, this.hwPick.has(m.id), () => {
+        this.hwPick.has(m.id) ? this.hwPick.delete(m.id) : this.hwPick.add(m.id);
+        this.render();
+      }))
+    ]);
+
+    return el("div", { class: "tc-links" }, [
+      el("div", { class: "tc-form" }, [inDate, inDue, inTitle, inBody]),
+      picks,
+      el("button", { class: "tc-bulk", onclick: () => this._hwAssign() }, [
+        el("b", { text: `${this.hwPick.size}명에게 배정` }),
+        el("span", { text: "검사는 아래 목록에서 학생별로 찍습니다" })
+      ]),
+      this._hwRecent()
+    ]);
+  },
+
+  async _hwAssign() {
+    const f = this.hwForm || {};
+    const title = (f.title || "").trim();
+    if (!title) return toast("과제 이름을 넣어주세요.");
+    if (!this.hwPick.size) return toast("배정할 학생을 골라주세요.");
+    const rows = [...this.hwPick].map(id => ({
+      member_id: id, assigned_on: f.date, title,
+      due_on: f.due || null, body: (f.body || "").trim() || null, status: "미완료"
+    }));
+    const r = await Backend.homeworkSave(rows);
+    if (!r || !r.ok) {
+      if (r && (r.status === 401 || r.status === 403)) return this._login("세션이 끊겼어요. 다시 들어와 주세요.");
+      return toast("저장에 실패했어요. 다시 시도하세요.");
+    }
+    toast(`${rows.length}명에게 배정했습니다.`);
+    this.hwForm.title = ""; this.hwForm.body = "";
+    this.hw = (await Backend.homeworkRecent()) || [];
+    this.hwOpen = f.date + "\u0001" + title;             // 방금 배정한 것을 펼쳐 둔다
+    this.render();
+  },
+
+  _hwRecent() {
+    if (!this.hw.length) return el("div", { class: "hidden" });
+    const groups = [];
+    this.hw.forEach(h => {
+      const key = h.assigned_on + "\u0001" + h.title;
+      let g = groups.find(x => x.key === key);
+      if (!g) groups.push(g = { key, assigned_on: h.assigned_on, title: h.title, rows: [] });
+      g.rows.push(h);
+    });
+
+    return el("div", { class: "tc-recent" }, [
+      el("div", { class: "tc-group-head" }, [el("span", { text: "최근 배정" })]),
+      ...groups.slice(0, 10).map(g => {
+        const undone = g.rows.filter(h => h.status === "미완료" || !h.status).length;
+        const open = this.hwOpen === g.key;
+        const head = el("button", { class: "tc-recent-row", onclick: () => {
+          this.hwOpen = open ? null : g.key;
+          this.render();
+        } }, [
+          el("b", { text: `${this._md(g.assigned_on)} ${g.title}` }),
+          el("span", { text: `${g.rows.length}명` + (undone ? ` · 미검사 ${undone}` : " · 검사 끝") })
+        ]);
+        if (!open) return head;
+        return el("div", { class: "tc-hw-open" }, [
+          head,
+          ...g.rows.map(h => this._hwRow(h))
+        ]);
+      })
+    ]);
+  },
+
+  _hwRow(h) {
+    const m = this.members.find(x => x.id === h.member_id);
+    const btns = el("div", { class: "tc-btns" }, [
+      ...this.HW_STATUS.map(s => el("button", {
+        class: "tc-btn " + s.cls + (h.status === s.id ? " on" : ""),
+        text: s.short, title: s.id,
+        onclick: () => this._hwMark(h, s.id)
+      })),
+      el("button", { class: "tc-btn off" + (h.comment ? " on" : ""), text: "✎", title: "코멘트",
+        onclick: async () => {
+          const v = prompt(`${m ? m.name : ""} 코멘트`, h.comment || "");
+          if (v == null) return;
+          h.comment = v.trim() || null;
+          this._hwMark(h, h.status || "미완료", true);
+        } })
+    ]);
+    return el("div", { class: "tc-row" + (h.status && h.status !== "미완료" ? " marked" : "") }, [
+      el("div", { class: "tc-name" }, [
+        el("b", { text: m ? m.name : "(퇴원)" }),
+        h.comment ? el("span", { class: "tc-nolink", text: h.comment }) : null
+      ].filter(Boolean)),
+      btns
+    ]);
+  },
+
+  async _hwMark(h, status, keepStatus) {
+    if (!keepStatus) {
+      h.status = status;
+      // 우수·완료로 찍는 순간이 곧 제출 확인이다.
+      h.submitted_on = (status === "우수" || status === "완료") ? Daily.today() : null;
+    }
+    this.render();
+    const r = await Backend.homeworkSave([{
+      member_id: h.member_id, assigned_on: h.assigned_on, title: h.title,
+      status: h.status, submitted_on: h.submitted_on || null, comment: h.comment || null
+    }]);
+    if (!r || !r.ok) {
+      if (r && (r.status === 401 || r.status === 403)) return this._login("세션이 끊겼어요. 다시 들어와 주세요.");
+      toast("저장에 실패했어요. 다시 눌러주세요.");
+    }
+  },
+
+  /* ---------- 원생 상세 → 성적 탭으로 불러가기 ---------- */
+
+  async _openExamFor(ex, memberId) {
+    if (this.exams === null) this.exams = (await Backend.examRecent()) || [];
+    this.tab = "exam";
+    if (this.member) { this.member = null; Member.data = null; if (/^#today\//.test(location.hash)) location.hash = "#today"; }
+    const group = this.exams.filter(x => x.taken_on === ex.taken_on && x.title === ex.title);
+    this.examForm = { date: ex.taken_on, category: ex.category, title: ex.title, total: ex.total ?? "" };
+    this.examScores = {}; this.examBands = {};
+    (group.length ? group : [{ ...ex, member_id: memberId }]).forEach(x => {
+      if (x.member_id == null) return;
+      if (x.score != null) this.examScores[x.member_id] = String(x.score);
+      if (x.grade_band) this.examBands[x.member_id] = x.grade_band;
+    });
+    this.render();
+    window.scrollTo(0, 0);
+    toast("고쳐서 저장하면 그 줄이 바뀝니다.");
+  },
+
+  /* ---------- 신호 ----------
+   *
+   * 화면을 그린 **뒤에** 채운다 — 출석 찍으러 들어온 3초를 신호가 잡아먹으면 안 된다.
+   * 도착해도 출결·원생 목록에서만 다시 그린다(성적·과제 입력 중 화면 리셋 방지).
+   */
+
+  _signals() {
+    const s = this.signals;
+    if (!s) return el("div", { class: "hidden" });
+    const chips = [];
+    Object.entries(s.absent || {}).forEach(([mid, n]) => {
+      const m = this.members.find(x => x.id === +mid);
+      if (m) chips.push(el("button", { class: "tc-sig bad", text: `연속결석 ${m.name} ${n}회`,
+        onclick: () => Member.open(+mid) }));
+    });
+    const od = Object.keys(s.overdue || {}).length;
+    if (od) chips.push(el("button", { class: "tc-sig bad", text: `미납 ${od}명`,
+      onclick: () => this._openTab("fee") }));
+    Object.entries(s.links || {}).forEach(([mid, n]) => {
+      const m = this.members.find(x => x.id === +mid);
+      if (m) chips.push(el("button", { class: "tc-sig late", text: `${m.name} 링크 오늘 ${n}회`,
+        onclick: () => Member.open(+mid) }));
+    });
+    if (!chips.length) return el("div", { class: "hidden" });
+    return el("div", { class: "tc-sigrow" }, chips);
+  },
+
+  async _loadSignals() {
+    if (this._sigBusy) return;
+    this._sigBusy = true;
+    try {
+      const from = (() => {
+        const t = new Date(Daily.today() + "T00:00:00"); t.setDate(t.getDate() - 34);
+        return Daily._ymd(t);
+      })();
+      const [att, tuition] = await Promise.all([
+        Backend.attendanceRange(from),
+        this.tuition ? Promise.resolve(this.tuition) : Backend.tuitionAll()
+      ]);
+      if (!this.tuition && tuition) this.tuition = tuition;
+
+      const sig = { rate: {}, absent: {}, overdue: {}, links: {} };
+      const byM = {};
+      (att || []).forEach(r => (byM[r.member_id] = byM[r.member_id] || []).push(r));   // 최신순
+      for (const [mid, rows] of Object.entries(byM)) {
+        const c = {};
+        rows.forEach(r => { c[r.status] = (c[r.status] || 0) + 1; });
+        sig.rate[mid] = Member._rate(c).pct;
+        let n = 0;
+        for (const r of rows) {                       // 최신부터 — 휴강은 건너뛰고 센다
+          if (r.status === "결석") n++;
+          else if (r.status === "휴강") continue;
+          else break;
+        }
+        if (n >= 2) sig.absent[mid] = n;
+      }
+      (this.tuition || []).forEach(t => {
+        if (this._feeState(t).cls === "bad") sig.overdue[t.member_id] = true;
+      });
+
+      // 링크 과다 열람 — 서버엔 누적 조회수뿐이라, 이 기기에 어제의 눈금을 남겨 하루치를 잰다.
+      try {
+        const KEY = "rw_teach_viewstat", today = Daily.today();
+        const snap = JSON.parse(localStorage.getItem(KEY) || "{}");
+        Object.values(this.links).forEach(l => {
+          const prev = snap[l.token];
+          if (prev && prev.ymd === today && (l.view_count || 0) - prev.count >= 20)
+            sig.links[l.member_id] = (l.view_count || 0) - prev.count;
+          if (!prev || prev.ymd !== today) snap[l.token] = { ymd: today, count: l.view_count || 0 };
+        });
+        localStorage.setItem(KEY, JSON.stringify(snap));
+      } catch (e) {}
+
+      this.signals = sig;
+    } catch (e) {} finally { this._sigBusy = false; }
+
+    if ((this.tab === "roll" || this.tab === "member") && !this.member) this.render();
   },
 
   /* ---------- 저장 ---------- */

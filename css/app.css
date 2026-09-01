@@ -1571,3 +1571,51 @@ html.dark .tc-tab, html.dark .tc-link { background: #1c2028; border-color: #2c32
 }
 .tc-recent-row b { font-weight: 700; }
 .tc-recent-row span { font-size: 11.5px; color: var(--muted); flex: none; }
+
+/* 선생님 화면 · 원생 탭 / 과제 탭 / 신호 */
+.tc-sigrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tc-sig {
+  border: none; border-radius: 20px; padding: 6px 11px;
+  font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.tc-sig.bad  { background: #fdeceb; color: #b34545; }
+.tc-sig.late { background: #fdf0dc; color: #97640d; }
+
+.tc-mrow { width: 100%; font-family: inherit; font-size: inherit; text-align: left; cursor: pointer; }
+.tc-mrow .tc-chip { font-size: 10.5px; padding: 2px 7px; }
+.tc-mrate { flex: none; font-size: 13px; font-weight: 800; color: var(--muted); }
+
+.tc-detail { display: flex; flex-direction: column; gap: 4px; }
+.tc-dhead { padding: 4px 2px 14px; }
+.tc-dhead h2 { margin: 0 0 2px; font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+.tc-dhead-sub { font-size: 13px; color: var(--muted); }
+.tc-dhead-meta { display: flex; align-items: center; gap: 9px; margin-top: 7px; font-size: 12.5px; color: var(--muted); }
+.tc-goal {
+  border: 1.5px solid var(--line); background: var(--card); border-radius: 20px;
+  padding: 4px 11px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+
+.tc-exrow { text-align: left; font-family: inherit; cursor: pointer; }
+.tc-exrow-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tc-exrow-body small { font-size: 11.5px; color: var(--muted); }
+.tc-exrow-right { flex: none; display: flex; align-items: baseline; gap: 5px; }
+.tc-exrow-right b { font-size: 14.5px; font-weight: 800; }
+.tc-exrow-right small { font-size: 11.5px; color: var(--muted); }
+.tc-noterow { width: 100%; border: none; background: var(--card); font-family: inherit; cursor: pointer; }
+.tc-more { align-self: center; margin-top: 8px; }
+
+.tc-memo-cap { margin-top: 14px !important; }
+.tc-memo-ta {
+  width: 100%; box-sizing: border-box; padding: 12px 13px; resize: vertical;
+  border: 1.5px solid var(--line); border-radius: 13px; background: var(--card);
+  font-family: inherit; font-size: 14px; line-height: 1.6;
+}
+.tc-memo-save { display: flex; gap: 7px; margin-top: 8px; }
+.tc-memo-save a { text-decoration: none; display: inline-flex; align-items: center; }
+
+.tc-hw-open {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 8px; border-radius: 13px; background: #eef2f9;
+}
+.adm-member-btn { margin-bottom: 10px; }
+@media (max-width: 360px) { .tc-tab { font-size: 12.5px; padding-left: 2px; padding-right: 2px; } }

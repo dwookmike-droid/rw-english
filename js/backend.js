@@ -152,6 +152,36 @@ const Backend = {
     return this.impl.tuitionSave(rows);
   },
 
+  async memberUpdate(id, patch) {
+    if (!this.enabled || !this.impl.memberUpdate) return { ok: false, offline: true };
+    return this.impl.memberUpdate(id, patch);
+  },
+
+  async memberDetail(memberId, studentId) {
+    if (!this.enabled || !this.impl.memberDetail) return null;
+    return this.impl.memberDetail(memberId, studentId);
+  },
+
+  async attendanceNote(memberId, ymd, note) {
+    if (!this.enabled || !this.impl.attendanceNote) return { ok: false, offline: true };
+    return this.impl.attendanceNote(memberId, ymd, note);
+  },
+
+  async homeworkRecent() {
+    if (!this.enabled || !this.impl.homeworkRecent) return null;
+    return this.impl.homeworkRecent();
+  },
+
+  async homeworkSave(rows) {
+    if (!this.enabled || !this.impl.homeworkSave) return { ok: false, offline: true };
+    return this.impl.homeworkSave(rows);
+  },
+
+  async attendanceRange(fromYmd) {
+    if (!this.enabled || !this.impl.attendanceRange) return null;
+    return this.impl.attendanceRange(fromYmd);
+  },
+
   async adminSnapshot(cred, opts) {
     if (!this.enabled) return { ok: false, offline: true };
     return this.impl.adminSnapshot(cred, opts);

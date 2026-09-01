@@ -33,7 +33,7 @@ const Admin = {
   async start() {
     // 출결은 따로 뺐다. 대시보드는 콘텐츠 팩까지 기다리는데
     // 출석만 찍으러 들어온 화면이 그걸 기다릴 이유가 없다.
-    if (location.hash === "#today") return Teach.start();
+    if (/^#today/.test(location.hash)) return Teach.start();
 
     document.documentElement.classList.remove("dark");   // 대시보드는 라이트
     // 이 화면의 세션은 학생 세션과 따로 둔다(같은 기기에서 서로 덮지 않게).
@@ -258,7 +258,7 @@ const Admin = {
     return el("div", { class: "adm-top" }, [
       el("div", { class: "adm-title", text: "선생님 대시보드" }),
       el("div", { class: "adm-actions" }, [
-        this.local ? null : el("button", { class: "primary-btn sm", text: "오늘 출석", onclick: () => {
+        this.local ? null : el("button", { class: "primary-btn sm", text: "운영", onclick: () => {
           location.hash = "#today"; Teach.start();
         }}),
         el("button", { class: "ghost-btn sm", text: "CSV", onclick: () => this._csv() }),
@@ -403,6 +403,13 @@ const Admin = {
   _detail(r) {
     const pm = this._partsOf(r.sid);
     const wrap = el("div", { class: "adm-detail" });
+
+    // 운영 쪽 원생 카드로 건너가는 다리. roster 는 adminSnapshot 이 이미 준다.
+    const ro = (this.data.roster || []).find(x => x.student_id === r.sid);
+    if (ro && ro.id != null && typeof Teach !== "undefined") {
+      wrap.appendChild(el("button", { class: "ghost-btn sm adm-member-btn", text: "원생 카드 열기 →",
+        onclick: () => { Teach.pendingMember = ro.id; location.hash = "#today"; Teach.start(); } }));
+    }
 
     // 문단별 격자
     const bySc = {};
