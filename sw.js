@@ -1,15 +1,20 @@
 /* 서비스워커 — 앱 셸 오프라인 캐시 */
-const VER = "rw-v56";
+const VER = "rw-v57";
+
+// 버전은 **한 곳**에서 나온다. 예전엔 SHELL 안에 ?v= 를 손으로 적어 두었다가
+// index.html 만 올리고 여기를 잊어 ?v=54 에 멈춰 있었다 — 그러면 미리 받아 둔
+// 파일과 실제로 요청하는 주소가 달라 셸 캐시가 통째로 헛돈다.
+const V = "?v=" + VER.replace("rw-v", "");
+const JS = [
+  "config", "backend", "backend-sheets", "backend-supabase", "exam", "core",
+  "vocab", "reading", "quiz", "course", "preview", "vocab-memory", "parts",
+  "daily", "part-run", "home", "archive", "parent", "guide", "admin",
+  "member", "desk", "teach", "app",
+];
 const SHELL = [
-  ".", "index.html",
-  "css/app.css?v=54",
-  "js/config.js?v=54", "js/backend.js?v=54", "js/backend-sheets.js?v=54",
-  "js/backend-supabase.js?v=54", "js/exam.js?v=54", "js/core.js?v=54", "js/vocab.js?v=54",
-  "js/reading.js?v=54", "js/quiz.js?v=54", "js/course.js?v=54", "js/preview.js?v=54",
-  "js/vocab-memory.js?v=54", "js/parts.js?v=54", "js/daily.js?v=54",
-  "js/part-run.js?v=54", "js/home.js?v=54", "js/archive.js?v=54", "js/parent.js?v=54", "js/guide.js?v=54", "js/admin.js?v=54", "js/member.js?v=54", "js/teach.js?v=54",
-  "js/app.js?v=54",
-  "manifest.webmanifest"
+  ".", "index.html", "css/app.css" + V,
+  ...JS.map((n) => `js/${n}.js${V}`),
+  "manifest.webmanifest",
 ];
 // 콘텐츠(data/*.json)는 셸에서 뺐다.
 // 학생마다 학교·시험이 달라 받아야 할 자료가 다르다. 미리 받아 두면

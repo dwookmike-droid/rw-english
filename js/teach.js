@@ -161,6 +161,10 @@ const Teach = {
   /* ---------- 화면 ---------- */
 
   render() {
+    // 폭이 넓으면 배치가 달라진다. 자료·저장은 같고 껍데기만 바뀐다(desk.js).
+    if (typeof Desk !== "undefined" && Desk.on()) return Desk.render(this._deskBody());
+
+    document.documentElement.classList.remove("desk");
     const app = $("#app"); app.innerHTML = "";
     const body = this.tab === "roll"   ? [this._summary(), this._signals(), this._bulk(), this._groups(), this._lesson()]
                : this.tab === "member" ? [Member.section()]
@@ -173,6 +177,16 @@ const Teach = {
       this._tabs(),
       ...body
     ]));
+  },
+
+  /** 데스크톱 본문 — 오늘·원생은 표와 상세를 나란히, 나머지는 넓은 칸에 그대로. */
+  _deskBody() {
+    if (this.tab === "roll")   return [Desk.alerts(), Desk.roll(), Desk.wrap([this._lesson()])];
+    if (this.tab === "member") return [Desk.roster()];
+    if (this.tab === "counsel") return [Desk.wrap([this._counsel()])];
+    if (this.tab === "exam")   return [Desk.wrap([this._exam()])];
+    if (this.tab === "hw")     return [Desk.wrap([this._hwTab()])];
+    return [Desk.wrap([this._fee()])];
   },
 
   _tabs() {
@@ -274,14 +288,33 @@ const Teach = {
   },
 
   /** 안 찍힌 사람만 한 번에 출석 처리. 이미 찍힌 판단은 건드리지 않는다. */
+  /**
+   * 출결 한 번 찍기. 같은 것을 다시 누르면 지운다 —
+   * 잘못 누른 것을 되돌릴 길이 있어야 한다.
+   *
+   * 모바일 줄과 데스크톱 표가 **이 함수 하나**를 쓴다. 두 화면이 각자
+   * 저장 규칙을 갖는 순간 "폰에서는 되는데 PC 에서는 안 된다" 가 시작된다.
+   */
+  _mark(m, status) {
+    const cur = this.marks[m.id];
+    this._set(m.id, cur && cur.status === status ? null : status);
+    this.render();
+    this._schedule();
+  },
+
+  /** 아직 안 찍은 사람만 전원 출석. 이미 찍은 사람은 그대로 둔다. */
+  _bulkMark() {
+    const left = this.members.filter(m => !this.marks[m.id]);
+    if (!left.length) return;
+    left.forEach(m => this._set(m.id, "출석", true));
+    this.render();
+    this._schedule();
+  },
+
   _bulk() {
     const left = this.members.filter(m => !this.marks[m.id]);
     if (!left.length) return el("div", { class: "hidden" });
-    return el("button", { class: "tc-bulk", onclick: () => {
-      left.forEach(m => this._set(m.id, "출석", true));
-      this.render();
-      this._schedule();
-    }}, [
+    return el("button", { class: "tc-bulk", onclick: () => this._bulkMark() }, [
       el("b", { text: `나머지 ${left.length}명 전원 출석` }),
       el("span", { text: "이미 찍은 사람은 그대로 둡니다" })
     ]);
@@ -326,12 +359,7 @@ const Teach = {
         class: "tc-btn " + s.cls + (cur && cur.status === s.id ? " on" : ""),
         text: s.short,
         title: s.id,
-        onclick: () => {
-          // 같은 것을 다시 누르면 지운다 — 잘못 누른 것을 되돌릴 길이 있어야 한다.
-          this._set(m.id, cur && cur.status === s.id ? null : s.id);
-          this.render();
-          this._schedule();
-        }
+        onclick: () => this._mark(m, s.id)
       })));
 
     row.appendChild(name);
