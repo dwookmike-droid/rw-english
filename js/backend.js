@@ -182,6 +182,45 @@ const Backend = {
     return this.impl.attendanceRange(fromYmd);
   },
 
+  /* ---- 수업일지 · 상담 · 발송 이력 (005) ---- */
+
+  async lessonRecent(limit) {
+    if (!this.enabled || !this.impl.lessonRecent) return null;
+    return this.impl.lessonRecent(limit);
+  },
+
+  async lessonSave(row) {
+    if (!this.enabled || !this.impl.lessonSave) return { ok: false, offline: true };
+    return this.impl.lessonSave(row);
+  },
+
+  async counselRecent(limit) {
+    if (!this.enabled || !this.impl.counselRecent) return null;
+    return this.impl.counselRecent(limit);
+  },
+
+  async counselSave(row) {
+    if (!this.enabled || !this.impl.counselSave) return { ok: false, offline: true };
+    return this.impl.counselSave(row);
+  },
+
+  async messageRecent(limit) {
+    if (!this.enabled || !this.impl.messageRecent) return null;
+    return this.impl.messageRecent(limit);
+  },
+
+  async messageLog(memberId, kind, channel, title, body) {
+    if (!this.enabled || !this.impl.messageLog) return { ok: false, offline: true };
+    return this.impl.messageLog(memberId, kind, channel, title, body);
+  },
+
+  /* ---- 숙제 검사 알림 (006) ---- */
+
+  async homeworkPending() {
+    if (!this.enabled || !this.impl.homeworkPending) return [];
+    return this.impl.homeworkPending();
+  },
+
   async adminSnapshot(cred, opts) {
     if (!this.enabled) return { ok: false, offline: true };
     return this.impl.adminSnapshot(cred, opts);

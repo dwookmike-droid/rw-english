@@ -101,6 +101,9 @@ const Member = {
       d ? this._hw(d) : null,
       d ? this._fee(m, d) : null,
       this._parent(m),
+      d ? this._msgs(d) : null,
+      d ? this._counsel(d) : null,
+      d ? this._lessons(d) : null,
       d ? this._study(m, d) : null
     ].filter(Boolean));
   },
@@ -313,16 +316,88 @@ const Member = {
   _hw(d) {
     const rows = (d.homework || []).slice(0, 5);
     if (!rows.length) return el("div", { class: "hidden" });
+
+    // OMR 로 매긴 숙제는 점수가 붙어 있고(006), 손으로 검사한 숙제는 상태만 있다.
+    // 그 차이가 화면에 그대로 보여야 한다 — 없는 점수를 지어내지 않는다.
     return el("section", { class: "pt-sec" }, [
       el("h2", { text: "과제" }),
       el("p", { class: "pt-sec-sub", text: "최근 5건 · 배정과 검사는 과제 탭에서" }),
-      el("div", { class: "tc-recent" }, rows.map(h =>
-        el("div", { class: "tc-recent-row" }, [
+      el("div", { class: "tc-recent" }, rows.map(h => {
+        const scored = h.score != null && h.total;
+        return el("div", { class: "tc-recent-row" }, [
           el("div", { class: "tc-exrow-body" }, [
             el("b", { text: `${Teach._md(h.assigned_on)} ${h.title}` }),
+            scored ? el("small", { text: `${h.score} / ${h.total}점` +
+              (h.graded_at ? " · 자동 채점" : "") }) : null,
             h.comment ? el("small", { text: h.comment }) : null
           ].filter(Boolean)),
-          h.status ? el("span", { class: "pt-pill " + (this.HW_CLS[h.status] || "off"), text: h.status }) : null
+          scored ? el("b", { class: "pt-score",
+                             text: Math.round(100 * h.score / h.total) + "점" }) : null,
+          h.status ? el("span", { class: "pt-pill " + (this.HW_CLS[h.status] || "off"),
+                                  text: h.status }) : null
+        ].filter(Boolean));
+      }))
+    ]);
+  },
+
+  /* ---------- 발송 · 상담 · 수업일지 (005) ----------
+   *
+   * 셋 다 원생 카드에 붙는 이유가 같다 — 진단서의 완성 기준 하나가
+   * "학생 페이지 **1곳**에서 성적·출석·과제·상담 추이 확인"이었다.
+   * 상담만 노션에 남아 있어서 그 줄이 아직 안 채워져 있었다.
+   */
+
+  _msgs(d) {
+    const rows = (d.messages || []).slice(0, 6);
+    if (!rows.length) return el("div", { class: "hidden" });
+    return el("section", { class: "pt-sec" }, [
+      el("h2", { text: "보낸 것" }),
+      el("p", { class: "pt-sec-sub", text: "학부모에게 보냈다고 기록한 것" }),
+      el("div", { class: "tc-recent" }, rows.map(x =>
+        el("div", { class: "tc-recent-row" }, [
+          el("div", { class: "tc-exrow-body" }, [
+            el("b", { text: x.title || x.kind }),
+            el("small", { text: `${Teach._when(x.sent_at)} · ${x.channel}` })
+          ]),
+          el("span", { class: "pt-pill " + (x.status === "성공" ? "ok" : x.status === "실패" ? "bad" : "off"),
+                       text: x.kind })
+        ])
+      ))
+    ]);
+  },
+
+  _counsel(d) {
+    const rows = (d.counsel || []).slice(0, 6);
+    if (!rows.length) return el("div", { class: "hidden" });
+    return el("section", { class: "pt-sec" }, [
+      el("h2", { text: "상담" }),
+      el("p", { class: "pt-sec-sub", text: "이름이 명단과 같은 상담만 여기 붙습니다 · 입력은 상담 탭에서" }),
+      el("div", { class: "tc-recent" }, rows.map(c =>
+        el("div", { class: "tc-recent-row" }, [
+          el("div", { class: "tc-exrow-body" }, [
+            el("b", { text: `${Teach._md(c.on_date)} ${c.kind || "상담"}` }),
+            c.body ? el("small", { text: c.body.slice(0, 120) }) : null,
+            c.follow_up ? el("small", { text: "→ " + c.follow_up }) : null
+          ].filter(Boolean)),
+          c.next_on ? el("span", { class: "pt-pill off", text: `다음 ${Teach._md(c.next_on)}` }) : null
+        ].filter(Boolean))
+      ))
+    ]);
+  },
+
+  _lessons(d) {
+    const rows = (d.lessons || []).slice(0, 6);
+    if (!rows.length) return el("div", { class: "hidden" });
+    return el("section", { class: "pt-sec" }, [
+      el("h2", { text: "들은 수업" }),
+      el("p", { class: "pt-sec-sub", text: "참여자로 찍힌 수업일지 최근 6건" }),
+      el("div", { class: "tc-recent" }, rows.map(l =>
+        el("div", { class: "tc-recent-row" }, [
+          el("div", { class: "tc-exrow-body" }, [
+            el("b", { text: `${Teach._md(l.on_date)} ${l.title}` }),
+            l.body ? el("small", { text: l.body.slice(0, 120) }) : null
+          ].filter(Boolean)),
+          (l.tags && l.tags.length) ? el("span", { class: "pt-pill off", text: l.tags.join("·") }) : null
         ].filter(Boolean))
       ))
     ]);

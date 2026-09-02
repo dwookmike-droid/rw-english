@@ -29,6 +29,19 @@ export const DB = {
   tuition:     "2fbf16f670cb81e1b92ad2a9ac13632e",
 };
 
+/** 005 에서 웹으로 들여온 세 표의 노션 쪽 DB id.
+ *  상담일지는 OPS-HUB 에 인라인으로 걸린 블록 id 와 데이터소스 id 가 다르다.
+ *  어느 쪽이 /databases/{id}/query 를 받는지는 워크스페이스마다 달라서
+ *  후보를 둘 다 적어 두고 실행 시점에 되는 쪽을 고른다(notion-import-ops.mjs). */
+export const DB_OPS = {
+  classes:     ["2fbf16f670cb81529a4ce320dacdc879"],   // 이름만 빌린다. 웹에 클래스 표는 없다
+  messages:    ["ed6525790df3472084a41767c191ceab"],
+  lesson_logs: ["110fc8f0aed04df791f24fbaeaff3ec0", "3fade5fce02640b38dd1a883a366f475"],
+  // 주의: OPS-HUB 에 인라인으로 보이는 "상담일지 보기"(2fbf…925)는 **링크된 뷰**라
+  // /databases/{id}/query 가 400 을 낸다. 진짜 DB 는 아래 것이다(관리자 영역 목록에 있다).
+  counseling:  ["2fbf16f670cb81928b32f4ce78645dc1"],
+};
+
 /** 노션 count 대조용 기준값(2026-06 진단서 시점). 다르면 리포트에 표시만 한다. */
 export const EXPECTED = { students: 12, attendance: 252, exam_scores: 216, homework: 174 };
 
@@ -48,6 +61,9 @@ export const read = {
   title: titleText,
   checkbox: (p) => !!p?.checkbox,
   relation1: (p) => p?.relation?.[0]?.id ?? null,
+  relationAll: (p) => (p?.relation || []).map((r) => r.id),
+  multi: (p) => (p?.multi_select || []).map((o) => o.name),
+  phone: (p) => p?.phone_number ?? null,
   /** 수식 — 납부예상일처럼 계산값으로만 오는 속성 */
   formulaDate: (p) => {
     const f = p?.formula;
@@ -83,6 +99,9 @@ const W = {
   title: (v) => ({ title: [{ text: { content: String(v || "").slice(0, 2000) } }] }),
   checkbox: (v) => ({ checkbox: !!v }),
   relation: (id) => ({ relation: id ? [{ id }] : [] }),
+  relationMany: (ids) => ({ relation: (ids || []).filter(Boolean).map((id) => ({ id })) }),
+  multi: (names) => ({ multi_select: (names || []).filter(Boolean).map((name) => ({ name })) }),
+  datetime: (v) => ({ date: v ? { start: new Date(v).toISOString() } : null }),
 };
 
 /* ===========================================================
@@ -293,3 +312,147 @@ export const ROSTER = {
   selectCols: "id,name,notion_id,notion_synced_at,updated_at",
   toNotion(row) { return { "sb_id": W.number(row.id) }; },
 };
+
+/* ===========================================================
+ *  TABLES_OPS — 005 에서 들여온 세 표
+ *
+ *  위의 TABLES 와 **모양이 다르다.** 저기는 한 행이 원생 한 명의 것이라
+ *  `studentProp` relation 하나로 주인이 정해진다. 여기는 그렇지 않다.
+ *
+ *      messages     원생이 없을 수 있다 (전체 공지)
+ *      lesson_logs  원생이 여럿이다 (반 단위 한 줄 + 참여 학생 배열)
+ *      counseling   원생이 아직 아닐 수 있다 (등록 전 상담이 이 표의 절반)
+ *
+ *  그래서 notion-import.mjs 의 루프에 못 태운다. 그 루프는 이미 한 번
+ *  본 실행을 마쳤고 멱등을 보장하는 코드라 손대는 쪽이 더 위험하다.
+ *  이 셋은 notion-import-ops.mjs 가 따로 가져온다.
+ *  아카이빙(push)은 같은 루프를 쓴다 — 거기서 원생에 기대는 건 한 줄뿐이다.
+ *
+ *  fromNotion(page, ctx) 의 ctx: { memberByPage, memberByName, className }
+ * =========================================================== */
+export const TABLES_OPS = {
+  // 노션 발송 이력은 0건이다(진단서가 지적한 그 0건). 가져올 것이 없으므로 push 전용.
+  messages: {
+    db: DB_OPS.messages[0],
+    dbAlt: DB_OPS.messages.slice(1),
+    importable: false,
+    selectCols: "id,member_id,sent_at,kind,channel,status,title,body,notion_page_id,notion_synced_at,updated_at",
+    toNotion(row, studentPageId, name) {
+      return {
+        "제목": W.title(row.title || `${row.kind} · ${name || ""}`.trim()),
+        "발송일시": W.datetime(row.sent_at),
+        "발송채널": W.select(row.channel),
+        // '학부모링크' 는 노션 select 에 없는 이름이다. 노션은 없는 옵션을 받으면 만든다.
+        "발송 종류": W.select(row.kind),
+        "발송상태": W.select(row.status),
+        "발송내용": W.text(row.body),
+        "학생": W.relation(studentPageId),
+        "sb_id": W.number(row.id),
+      };
+    },
+  },
+
+  lesson_logs: {
+    db: DB_OPS.lesson_logs[0],
+    dbAlt: DB_OPS.lesson_logs.slice(1),
+    // 열쇠는 **노션 페이지**다. `(날짜, 제목)` 이 아니다 —
+    // 제목이 "수요일"·"금요일" 이라 같은 날 여러 반이 같은 제목을 갖는다(007).
+    key: ["notion_page_id"],
+    // 노션 '대분류' 와 종류별 내용 칸의 짝. detail jsonb 의 키가 곧 이 왼쪽 값이다.
+    kinds: ["문법", "독해", "회화", "단어", "듣기", "쓰기", "토익LC", "토익RC", "내신"],
+    fromNotion(page, ctx) {
+      const p = page.properties;
+      const subs = [];
+      let on_date = read.date(p["날짜"]);
+      if (!on_date) { on_date = kstDate(page.created_time); subs.push("날짜없음→작성일"); }
+
+      // 클래스는 relation 이다. 웹에는 클래스 표가 없으므로 **이름만** 빌려 텍스트로 둔다.
+      const classIds = read.relationAll(p["클래스"]);
+      const class_label = classIds.map((id) => ctx.className.get(nid(id))).filter(Boolean).join(", ") || null;
+
+      let title = read.title(p["Name"]);
+      if (!title) { title = class_label || "수업"; subs.push("제목←클래스"); }
+
+      const detail = {};
+      for (const k of TABLES_OPS.lesson_logs.kinds) {
+        const v = read.text(p[`${k}내용`]);
+        if (v) detail[k] = v;
+      }
+      // 참여 학생 — 명단에 없는 사람(성인·퇴원)은 조용히 빠진다. 행 자체는 남는다.
+      const member_ids = [];
+      for (const id of read.relationAll(p["참여 학생"])) {
+        const m = ctx.memberByPage.get(nid(id));
+        if (m) member_ids.push(m.id); else subs.push("참여학생제외");
+      }
+      return {
+        row: {
+          on_date, title, class_label,
+          tags: read.multi(p["대분류"]),
+          body: read.text(p["수업내용"]) || null,
+          detail, member_ids,
+        },
+        subs,
+      };
+    },
+    selectCols: "id,on_date,title,class_label,tags,body,detail,member_ids,notion_page_id,notion_synced_at,updated_at",
+    toNotion(row, _studentPageId, _name, studentByMember) {
+      const props = {
+        "Name": W.title(row.title),
+        "날짜": W.date(row.on_date),
+        "대분류": W.multi(row.tags),
+        "수업내용": W.text(row.body),
+        "참여 학생": W.relationMany((row.member_ids || []).map((id) => studentByMember?.get(id)?.notion_id)),
+        "sb_id": W.number(row.id),
+        // '클래스' 는 relation 이라 이름만으로 못 건다. class_label 의 정본은 Supabase 다.
+      };
+      for (const k of TABLES_OPS.lesson_logs.kinds) props[`${k}내용`] = W.text((row.detail || {})[k]);
+      return props;
+    },
+  },
+
+  counseling: {
+    db: DB_OPS.counseling[0],
+    dbAlt: DB_OPS.counseling.slice(1),
+    key: ["notion_page_id"],
+    /* 노션 상담일지의 실제 속성은 넷뿐이다 — 날짜(date) · 클래스(rollup) ·
+     * 상담내용(rich_text) · 이름(**relation**, 학생 DB). title 속성은 이름이
+     * 비어 있고 값도 12행 전부 비어 있다.
+     *
+     * 상담유형·학년·후속조치·다음 상담일·등록완료는 **노션에 칸이 없다.**
+     * 웹에서만 산다. 보내면 400 이 나므로 toNotion 에도 넣지 않는다. */
+    fromNotion(page, ctx) {
+      const p = page.properties;
+      const subs = [];
+      let on_date = read.date(p["날짜"]);
+      if (!on_date) { on_date = kstDate(page.created_time); subs.push("날짜없음→작성일"); }
+
+      // 이름은 학생 relation 에서 온다. 등록 전 상담은 그 relation 이 비어 있고,
+      // 그때는 이름을 지어내지 않는다 — 웹에서 사람이 채운다.
+      const sid = read.relation1(p["이름"]);
+      const m = sid ? ctx.memberByPage.get(nid(sid)) : null;
+      if (m) subs.push("원생연결"); else subs.push("이름없음");
+
+      return {
+        row: {
+          on_date,
+          name: m ? m.name : "무명",
+          member_id: m ? m.id : null,
+          body: read.text(p["상담내용"]) || null,
+        },
+        subs,
+      };
+    },
+    selectCols: "id,member_id,on_date,name,kind,school_label,grade,body,follow_up,next_on,enrolled,notion_page_id,notion_synced_at,updated_at",
+    toNotion(row, studentPageId) {
+      return {
+        "날짜": W.date(row.on_date),
+        "상담내용": W.text(row.body),
+        "이름": W.relation(studentPageId),
+        "sb_id": W.number(row.id),
+      };
+    },
+  },
+};
+
+/** 아카이빙은 일곱 표를 한 바퀴에 민다. */
+export const TABLES_ALL = { ...TABLES, ...TABLES_OPS };

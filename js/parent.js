@@ -151,6 +151,7 @@ const Parent = {
       this._attHistory(d.att_history || []),
       this._exams(d.exams || []),
       this._examHistory(d.exam_history || []),
+      this._homework(d.homework || []),
       this._study(d.study),
       this._tuition(d.tuition),
 
@@ -371,9 +372,55 @@ const Parent = {
                              text: diff === 0 ? "지난 회와 같음"
                                  : `지난 ${e.cat}보다 ${diff > 0 ? "+" : ""}${diff}점` })
               : null
-          ].filter(Boolean))
-        ]);
+          ].filter(Boolean)),
+          this._sub(e.sub)
+        ].filter(Boolean));
       }))
+    ]);
+  },
+
+  /**
+   * 영역별 점수. **총점보다 이쪽이 할 말이 있다** —
+   * 같은 80점이라도 어법에서만 깎였으면 다음에 뭘 볼지가 정해진다.
+   *
+   * 채워지는 칸은 시험마다 다르다(단어시험엔 듣기 점수가 없다). 값이 있는 것만 그린다.
+   * 오답 번호·선생님 메모는 여기 안 온다 — parent_report() 가 내려보내지 않는다.
+   */
+  _sub(sub) {
+    const keys = Object.keys(sub || {}).filter(k => sub[k] != null);
+    if (!keys.length) return null;
+    return el("div", { class: "pt-sub-row" }, keys.map(k =>
+      el("span", { class: "pt-sub-chip" }, [
+        el("small", { text: k }), el("b", { text: String(sub[k]) })
+      ])));
+  },
+
+  /* ---------- 과제 ---------- */
+
+  /**
+   * 낸 과제와 그 상태. 본문과 선생님 코멘트는 안 내려온다 —
+   * 여기 있는 것은 "냈나 안 냈나"까지다.
+   */
+  HW_CLS: { "우수": "ok", "완료": "ok", "미완료": "late", "안 함": "bad" },
+
+  _homework(rows) {
+    if (!rows.length) return el("div", { class: "hidden" });
+    const done = rows.filter(h => h.done).length;
+    return el("section", { class: "pt-sec" }, [
+      el("h2", { text: "과제" }),
+      el("p", { class: "pt-sec-sub", text: `최근 ${rows.length}건 중 ${done}건 제출` }),
+      el("div", { class: "pt-hw" }, rows.map(h =>
+        el("div", { class: "pt-hw-row" }, [
+          el("div", { class: "pt-hw-body" }, [
+            el("b", { text: h.title }),
+            el("small", { text: [h.a ? this._md(h.a) + " 냄" : null,
+                                 h.due ? "마감 " + this._md(h.due) : null,
+                                 h.done ? this._md(h.done) + " 제출" : null]
+                                .filter(Boolean).join(" · ") })
+          ]),
+          h.s ? el("span", { class: "pt-pill " + (this.HW_CLS[h.s] || "off"), text: h.s }) : null
+        ].filter(Boolean))
+      ))
     ]);
   },
 

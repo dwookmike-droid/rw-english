@@ -1619,3 +1619,56 @@ html.dark .tc-tab, html.dark .tc-link { background: #1c2028; border-color: #2c32
 }
 .adm-member-btn { margin-bottom: 10px; }
 @media (max-width: 360px) { .tc-tab { font-size: 12.5px; padding-left: 2px; padding-right: 2px; } }
+
+/* ===========================================================
+   005 — 수업일지 · 상담 · 발송 이력 · 학부모 화면 확장
+   =========================================================== */
+
+/* 칩을 단추로도 쓴다(대분류·참여 학생 고르기). span 으로 쓸 때의 모양은 그대로 두고
+   button 일 때만 기본 테두리를 지운다 — 기존 출결 요약 칩이 안 흔들리게. */
+button.tc-chip {
+  border: 0; font-family: inherit; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.tc-chip.lg { font-size: 12.5px; padding: 7px 13px; }
+.tc-chip.on { background: var(--primary); color: #fff; }
+.tc-chip.ok.on { background: #2f7d43; color: #fff; }
+
+.tc-area {
+  display: block; margin-bottom: 10px; min-height: 74px; resize: vertical;
+  line-height: 1.5;
+}
+.tc-note { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+
+/* 학부모 화면 — 영역별 점수 */
+.pt-sub-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.pt-sub-chip {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 4px 10px; border-radius: 20px; background: #eef1f6;
+}
+.pt-sub-chip small { font-size: 11px; color: #78818f; }
+.pt-sub-chip b { font-size: 12.5px; font-weight: 800; color: #3b4450; }
+
+/* 학부모 화면 — 과제 */
+.pt-hw { display: flex; flex-direction: column; gap: 7px; }
+.pt-hw-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 13px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--card);
+}
+.pt-hw-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pt-hw-body b { font-size: 13.5px; font-weight: 700; }
+.pt-hw-body small { font-size: 11.5px; color: var(--muted); }
+
+html.dark .tc-chip { background: #232833; color: #aab3c0; }
+html.dark .tc-chip.on { background: var(--primary); color: #fff; }
+html.dark .pt-sub-chip { background: #232833; }
+html.dark .pt-sub-chip b { color: #dce2ea; }
+html.dark .pt-hw-row { background: #1c2028; border-color: #2c3240; }
+.tc-bulk.spaced { margin-top: 12px; }
+/* 목록 줄 안에서 제목이 세로로 찢어지지 않게 — 오른쪽 배지가 폭을 다 가져가는 것을 막는다. */
+.tc-recent-row .tc-exrow-body b { font-size: 13.5px; }
+.tc-recent-row > .pt-pill { flex: none; }
+/* 숙제 자동 채점 점수 (006) */
+.pt-score { flex: none; font-size: 13px; font-weight: 800; color: var(--primary); }
+html.dark .pt-score { color: #8ab0ff; }

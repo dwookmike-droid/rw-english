@@ -1,5 +1,5 @@
 /* 서비스워커 — 앱 셸 오프라인 캐시 */
-const VER = "rw-v54";
+const VER = "rw-v56";
 const SHELL = [
   ".", "index.html",
   "css/app.css?v=54",

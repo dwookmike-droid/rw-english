@@ -21,11 +21,15 @@
  *
  *  ── 노션에서 손으로 고친 값은 덮인다. 그게 맞다 ─────────────
  *  애매하게 두면 두 곳 다 못 믿게 된다. 대신 PATCH 는 notion-map.mjs 에
- *  적힌 속성만 보낸다 — 상담일지·수업일지·학생 개별 안내사항은 매핑에
- *  없으므로 영원히 안 건드린다. 손으로 쓸 자리는 그리로 남는다.
+ *  적힌 속성만 보낸다 — 매핑에 없는 속성은 영원히 안 건드린다.
+ *
+ *  2026-09-01(005)부터 **수업일지·상담일지도 웹이 원본이다.** 그 전까지
+ *  이 둘은 매핑에 없어서 손글씨 자리로 남겨 뒀는데, 결과가 '두 곳을 쓰는 것'
+ *  이었다. 이제 노션에서 이 둘을 고쳐도 다음 새벽에 덮인다.
+ *  노션에만 남는 자리는 학생 개별 안내사항·전화번호·상담 연락처다.
  * =========================================================== */
 
-import { TABLES, ROSTER } from "./notion-map.mjs";
+import { TABLES_ALL, ROSTER } from "./notion-map.mjs";
 import { env, notionFetch, ensureSbIdProp, sbFetch, sbGetAll } from "./_http.mjs";
 
 env("NOTION_TOKEN"); env("SUPABASE_SERVICE_ROLE_KEY");
@@ -94,7 +98,7 @@ const summary = [];
   summary.push(`roster: 대상 ${target.length} · 처리 ${ok} · 실패 ${err}`);
 }
 
-for (const [table, cfg] of Object.entries(TABLES)) {
+for (const [table, cfg] of Object.entries(TABLES_ALL)) {
   const rows = await sbGetAll(table, cfg.selectCols);
   const target = rows.filter((r) => pending(r));
   if (target.length) await ensureSbIdProp(cfg.db);   // sb_id 없는 DB에 query 필터를 걸면 400 이 난다
@@ -104,7 +108,10 @@ for (const [table, cfg] of Object.entries(TABLES)) {
     if (pushed >= RUN_CAP) { capped = target.length - ok - err; break; }
     const stu = studentByMember.get(row.member_id);
     try {
-      const props = cfg.toNotion(row, stu?.notion_id || null, stu?.name || "");
+      // 4번째 인자는 수업일지 몫이다 — 참여 학생이 여럿이라 맵째 필요하다.
+      // member_id 가 null 인 행(전체 공지·미연결 상담)은 stu 가 undefined 이고,
+      // W.relation(null) 이 빈 relation 을 만들어 준다. 그대로 두면 된다.
+      const props = cfg.toNotion(row, stu?.notion_id || null, stu?.name || "", studentByMember);
       const pageId = await pushRow(cfg, table, row, props);
       await markSynced(table, row, pageId);
       ok++; pushed++;

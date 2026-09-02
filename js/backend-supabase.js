@@ -572,18 +572,23 @@ const SupabaseBackend = {
    */
   async memberDetail(memberId, studentId) {
     const id = encodeURIComponent(memberId);
-    const [attendance, exams, homework, tuition, attempts] = await Promise.all([
+    const [attendance, exams, homework, tuition, attempts, counsel, lessons, messages] = await Promise.all([
       this._get(`attendance?member_id=eq.${id}&select=on_date,status,source,note&order=on_date.desc&limit=200`),
       this._get(`exam_scores?member_id=eq.${id}&select=id,taken_on,category,title,score,total,pct,grade_band,sub,wrong_nos,status,memo&order=taken_on.desc&limit=100`),
-      this._get(`homework?member_id=eq.${id}&select=assigned_on,due_on,submitted_on,title,status,comment&order=assigned_on.desc&limit=50`),
+      this._get(`homework?member_id=eq.${id}&select=assigned_on,due_on,submitted_on,title,status,comment,score,total,answers,graded_at&order=assigned_on.desc&limit=50`),
       this._get(`tuition?member_id=eq.${id}&select=id,period_label,amount,due_on,paid_on,method,memo&order=due_on.desc`),
       studentId
         ? this._get(`attempts?student_id=eq.${encodeURIComponent(studentId)}&select=pct,duration_s,created_at&order=created_at.desc&limit=100`)
-        : Promise.resolve(null)
+        : Promise.resolve(null),
+      this._get(`counseling?member_id=eq.${id}&select=on_date,kind,body,follow_up,next_on,enrolled&order=on_date.desc&limit=30`),
+      // 수업일지는 이 아이가 **참여한** 줄만. member_ids 는 배열이라 cs(contains) 로 찾는다.
+      this._get(`lesson_logs?member_ids=cs.%7B${id}%7D&select=on_date,title,tags,body&order=on_date.desc&limit=30`),
+      this._get(`messages?member_id=eq.${id}&select=sent_at,kind,channel,status,title&order=sent_at.desc&limit=30`)
     ]);
     if (!attendance && !exams) return null;
     return { attendance: attendance || [], exams: exams || [], homework: homework || [],
-             tuition: tuition || [], attempts };
+             tuition: tuition || [], attempts,
+             counsel: counsel || [], lessons: lessons || [], messages: messages || [] };
   },
 
   /** 출결 메모(선생님 내부용) — 이미 마크된 날만 화면이 허용한다. */
@@ -601,6 +606,89 @@ const SupabaseBackend = {
   /** `(member_id, assigned_on, title)` 이 유일 — 상태 버튼을 다시 누르면 그 줄이 고쳐진다. */
   async homeworkSave(rows) {
     return this._upsert("homework", rows, "member_id,assigned_on,title");
+  },
+
+  /* ---------- 수업일지 · 상담 · 발송 이력 (005) ----------
+   *
+   * 셋 다 선생님 전용이다. 학생 세션으로는 정책이 아예 안 열린다.
+   * 노션에 남겨 뒀다가 "두 곳을 쓰게 되는" 원인이던 것들이라, 여기가 원본이다.
+   */
+
+  /** 최근 수업일지. 반 단위 한 줄이고 참여 학생은 배열이다. */
+  async lessonRecent(limit) {
+    return this._get("lesson_logs?select=id,on_date,title,class_label,tags,body,detail,member_ids" +
+                     "&order=on_date.desc,id.desc&limit=" + (limit || 40));
+  },
+
+  /**
+   * 있으면 고치고 없으면 새로 넣는다.
+   *
+   * `(on_date, title)` upsert 를 안 쓰는 이유 — 수업일지 제목은 "금요일" 같은
+   * 요일이라 같은 날 여러 반이 같은 제목을 갖는다(007). 무엇을 고칠지는
+   * 화면이 안다 — 그 날짜의 일지를 열면 id 를 들고 있다.
+   */
+  async lessonSave(row) {
+    const { id, ...rest } = row || {};
+    if (id) return this._patch("lesson_logs", "id=eq." + encodeURIComponent(id), rest);
+    return this._upsert("lesson_logs", [rest]);
+  },
+
+  /** 최근 상담. 등록 전 상담이 절반이라 member_id 가 비어 있는 줄이 정상이다. */
+  async counselRecent(limit) {
+    return this._get("counseling?select=id,member_id,on_date,name,kind,school_label,grade,body," +
+                     "follow_up,next_on,enrolled&order=on_date.desc,id.desc&limit=" + (limit || 60));
+  },
+
+  /** 상담도 같다 — 목록에서 고를 때 id 를 들고 오므로 그것으로 고친다. */
+  async counselSave(row) {
+    const { id, ...rest } = row || {};
+    if (id) return this._patch("counseling", "id=eq." + encodeURIComponent(id), rest);
+    return this._upsert("counseling", [rest]);
+  },
+
+  /** 최근 발송. 전체 공지는 member_id 가 null 이다. */
+  async messageRecent(limit) {
+    return this._get("messages?select=id,member_id,sent_at,kind,channel,status,title,body" +
+                     "&order=sent_at.desc&limit=" + (limit || 60));
+  },
+
+  /**
+   * 보냈다고 남기는 한 줄. insert 를 직접 안 하고 RPC 를 부르는 이유는 sent_by 다 —
+   * 누가 보냈는지는 화면이 아니라 세션이 안다.
+   */
+  async messageLog(memberId, kind, channel, title, body) {
+    await this._fresh();
+    try {
+      const r = await fetch(`${this.url}/rest/v1/rpc/message_log`, {
+        method: "POST", headers: this._headers(),
+        body: JSON.stringify({
+          p_member_id: memberId == null ? null : memberId,
+          p_kind: kind || "기타", p_channel: channel || "수동",
+          p_title: title || null, p_body: body || null
+        })
+      });
+      if (!r.ok) return { ok: false, status: r.status };
+      return { ok: true, id: await r.json() };
+    } catch (e) { return { ok: false, error: String(e) }; }
+  },
+
+  /**
+   * 검사할 숙제 — 기한이 지났는데 아직 안 매긴 것 (006 의 homework_pending).
+   *
+   * 006 을 아직 안 돌린 DB 에서는 이 함수가 없어 404 가 온다. 그때 빈 배열을
+   * 돌려준다 — 신호 하나 때문에 출결 화면이 통째로 죽으면 안 된다.
+   */
+  async homeworkPending() {
+    await this._fresh();
+    try {
+      const r = await fetch(`${this.url}/rest/v1/rpc/homework_pending`, {
+        method: "POST", headers: this._headers(), body: "{}"
+      });
+      if (!r.ok) return [];
+      const rows = await r.json();
+      return (rows || []).map(x => ({ set: x.hw_set_id, title: x.title,
+                                      due: x.due_on, n: x.n }));
+    } catch (e) { return []; }
   },
 
   /** 신호용 — 최근 N일 출결 전체 한 방. */

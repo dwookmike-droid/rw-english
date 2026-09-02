@@ -31,7 +31,7 @@ const Teach = {
   ],
   QUEUE_KEY: "rw_teach_queue",
 
-  tab: "roll",       // roll | member | exam | hw | fee
+  tab: "roll",       // roll | member | counsel | exam | hw | fee
   links: {},         // member_id → 학부모 링크 한 줄
   date: null,        // 보고 있는 날짜 YYYY-MM-DD
   members: [],       // roster
@@ -55,6 +55,11 @@ const Teach = {
   member: null,      // 원생 상세로 열어 둔 member_id (Member 가 그린다)
   pendingMember: null, // ?admin 쪽에서 "원생 카드 열기"로 넘어올 때
   signals: null,     // 신호(연속결석·미납·링크과다·출석률) — 렌더 뒤 비동기로 채운다
+
+  lessons: null,     // 최근 수업일지 (렌더 뒤 비동기로 채운다)
+  lessonForm: null,  // {title, cls, tags[], body, picks[]} — 보고 있는 날짜의 것
+  counsel: null,     // 상담 목록 (상담 탭에 들어갈 때 받는다)
+  counselForm: null, // 쓰는 중인 상담 한 줄
 
   /* ---------- 진입 ---------- */
 
@@ -117,6 +122,9 @@ const Teach = {
     const app = $("#app"); app.innerHTML = "";
     app.appendChild(el("div", { class: "boot", text: "불러오는 중…" }));
 
+    // 날짜가 바뀌면 그 날의 수업일지도 다른 것이다. 폼째 비운다.
+    this.lessons = null; this.lessonForm = null;
+
     const [members, marks, schools, links] = await Promise.all([
       Backend.members(),
       Backend.attendanceOn(this.date),
@@ -147,14 +155,16 @@ const Teach = {
     else if (this.pendingMember) { const id = this.pendingMember; this.pendingMember = null; Member.open(id); }
 
     this._loadSignals();      // 신호는 화면 뒤에서 채운다 — 출결 진입을 무겁게 하지 않는다
+    this._loadLessons();      // 수업일지도 같은 이유로 뒤에서
   },
 
   /* ---------- 화면 ---------- */
 
   render() {
     const app = $("#app"); app.innerHTML = "";
-    const body = this.tab === "roll"   ? [this._summary(), this._signals(), this._bulk(), this._groups()]
+    const body = this.tab === "roll"   ? [this._summary(), this._signals(), this._bulk(), this._groups(), this._lesson()]
                : this.tab === "member" ? [Member.section()]
+               : this.tab === "counsel" ? [this._counsel()]
                : this.tab === "exam"   ? [this._exam()]
                : this.tab === "hw"     ? [this._hwTab()]
                : [this._fee()];
@@ -173,6 +183,7 @@ const Teach = {
     return el("div", { class: "tc-tabs" }, [
       t("roll", "출결"),
       t("member", "원생"),
+      t("counsel", "상담"),
       t("exam", "성적"),
       t("hw", "과제"),
       t("fee", "수강료")
@@ -198,6 +209,10 @@ const Teach = {
     if (id === "fee" && this.tuition === null) {
       this.render();
       this.tuition = (await Backend.tuitionAll()) || [];
+    }
+    if (id === "counsel" && this.counsel === null) {
+      this.render();
+      this.counsel = (await Backend.counselRecent(60)) || [];
     }
     this.render();
   },
@@ -367,6 +382,12 @@ const Teach = {
       class: "tc-link-btn", text: "복사",
       onclick: e => this._copy(this._linkUrl(l.token), e.target)
     }));
+    // 보냈다고 남기는 한 줄. 진단서가 4대 원인으로 꼽은 "발송 이력 0건"이 여기서 끊긴다.
+    // 복사에 자동으로 붙이지 않는 이유 — 복사는 보낸 것이 아니다. 주소만 본 적도 있다.
+    right.appendChild(el("button", {
+      class: "tc-link-btn ghost", text: "보냄 기록",
+      onclick: e => this._logSent(m, e.target)
+    }));
     right.appendChild(el("button", {
       class: "tc-link-btn ghost", text: "재발급",
       onclick: () => {
@@ -375,6 +396,28 @@ const Teach = {
       }
     }));
     return row;
+  },
+
+  /**
+   * 학부모에게 보냈다고 남긴다. 누가 보냈는지는 서버가 세션에서 읽는다(message_log).
+   *
+   * 왜 손으로 누르게 하나 — 카톡·문자는 이 앱 밖에서 일어난다. 앱이 아는 것은
+   * "선생님이 보냈다고 했다"까지다. 그걸 자동으로 지어내면 발송 이력이
+   * 다시 못 믿을 표가 된다(노션 발송 이력이 0건인 채로 남은 것과 같은 이유다).
+   */
+  async _logSent(m, btn) {
+    const before = btn.textContent;
+    btn.textContent = "기록 중…"; btn.disabled = true;
+    const r = await Backend.messageLog(m.id, "학부모링크", "수동",
+                                       `${m.name} 학부모 리포트 링크`, null);
+    btn.disabled = false;
+    if (!r || !r.ok) {
+      btn.textContent = before;
+      if (r && (r.status === 401 || r.status === 403)) return this._login("세션이 끊겼어요. 다시 들어와 주세요.");
+      return toast("기록하지 못했어요.");
+    }
+    btn.textContent = "기록됨";
+    toast(`${m.name} 학부모에게 보냄 — 기록했습니다.`);
   },
 
   async _issue(m, row) {
@@ -855,6 +898,276 @@ const Teach = {
     toast("고쳐서 저장하면 그 줄이 바뀝니다.");
   },
 
+  /* ---------- 수업일지 (출결 탭 아래) ----------
+   *
+   * 출결과 같은 자리에 둔다. 둘 다 **그날 하나**이고, 출석을 찍은 직후가
+   * 수업 내용을 적기 가장 쉬운 순간이다. 별도 탭으로 빼면 한 번 더 눌러야 해서
+   * 노션 수업일지가 5/22 에 멈춘 것과 같은 일이 되풀이된다.
+   *
+   * 참여 학생 기본값은 **오늘 온 사람**이다 — 출석·지각·보강.
+   * 결석·휴강은 빠진다. 대부분 그대로 저장하면 맞고, 틀리면 칩을 눌러 뺀다.
+   */
+
+  LESSON_TAGS: ["문법", "독해", "회화", "단어", "듣기", "쓰기", "내신"],
+
+  async _loadLessons() {
+    this.lessons = (await Backend.lessonRecent(40)) || [];
+    if (this.tab === "roll") this.render();
+  },
+
+  /** 이 날짜에 이미 쓴 일지가 있으면 그것을, 없으면 빈 폼을. */
+  _lessonBlank() {
+    const mine = (this.lessons || []).find(l => l.on_date === this.date);
+    if (mine) {
+      return { id: mine.id, title: mine.title || "", cls: mine.class_label || "",
+               tags: (mine.tags || []).slice(), body: mine.body || "",
+               detail: mine.detail || {}, picks: (mine.member_ids || []).slice() };
+    }
+    const came = this.members
+      .filter(m => { const c = this.marks[m.id];
+                     return c && (c.status === "출석" || c.status === "지각" || c.status === "보강"); })
+      .map(m => m.id);
+    return { id: null, title: "", cls: "", tags: [], body: "", detail: {}, picks: came };
+  },
+
+  _lesson() {
+    if (this.lessons === null)
+      return el("div", { class: "tc-recent" }, [
+        el("div", { class: "tc-group-head" }, [el("span", { text: "수업일지" })]),
+        el("p", { class: "pt-empty", text: "불러오는 중…" })
+      ]);
+
+    const f = this.lessonForm || (this.lessonForm = this._lessonBlank());
+
+    const inTitle = el("input", { class: "tc-input", placeholder: "무엇을 했나 (예: 영어II 2과 45~46쪽)", value: f.title });
+    inTitle.addEventListener("input", () => { f.title = inTitle.value; });
+    const inCls = el("input", { class: "tc-input", placeholder: "반 (예: S반)", value: f.cls });
+    inCls.addEventListener("input", () => { f.cls = inCls.value; });
+
+    const tags = el("div", { class: "tc-sum-chips" }, this.LESSON_TAGS.map(t =>
+      el("button", {
+        class: "tc-chip lg" + (f.tags.includes(t) ? " on" : ""), text: t,
+        onclick: () => {
+          const i = f.tags.indexOf(t);
+          if (i < 0) f.tags.push(t); else f.tags.splice(i, 1);
+          this.render();
+        }
+      })));
+
+    const inBody = el("textarea", { class: "tc-input tc-area", rows: "3",
+                                    placeholder: "수업 내용 (안 적어도 저장됩니다)" });
+    inBody.value = f.body;
+    inBody.addEventListener("input", () => { f.body = inBody.value; });
+
+    const picks = el("div", { class: "tc-sum-chips" }, this.members.map(m =>
+      el("button", {
+        class: "tc-chip" + (f.picks.includes(m.id) ? " ok on" : ""), text: m.name,
+        onclick: () => {
+          const i = f.picks.indexOf(m.id);
+          if (i < 0) f.picks.push(m.id); else f.picks.splice(i, 1);
+          this.render();
+        }
+      })));
+
+    // 노션 수업일지는 종류별 내용 칸이 아홉이다. 웹 폼은 한 칸이라 편집은 안 하지만
+    // **안 보이면 없어진 줄 안다.** 값이 있는 것만 읽기로 띄우고, 저장 때는 안 건드린다.
+    const detailKeys = Object.keys(f.detail || {}).filter(k => f.detail[k]);
+
+    const recent = (this.lessons || []).filter(l => l.on_date !== this.date).slice(0, 5);
+
+    return el("div", { class: "tc-recent" }, [
+      el("div", { class: "tc-group-head" }, [
+        el("span", { text: "수업일지" }),
+        el("span", { class: "tc-group-cnt", text: f.id ? "쓴 것을 고치는 중" : "오늘 것" })
+      ]),
+      el("div", { class: "tc-form" }, [inTitle, inCls]),
+      tags,
+      inBody,
+      ...(detailKeys.length ? [
+        el("p", { class: "tc-note", text: "노션에서 온 종류별 내용 — 여기서는 못 고칩니다 (그대로 보존됩니다)" }),
+        el("div", { class: "tc-recent" }, detailKeys.map(k =>
+          el("div", { class: "tc-recent-row" }, [
+            el("div", { class: "tc-exrow-body" }, [
+              el("b", { text: k }), el("small", { text: String(f.detail[k]).slice(0, 200) })
+            ])
+          ])))
+      ] : []),
+      el("p", { class: "tc-note", text: `참여 ${f.picks.length}명 — 눌러서 빼고 넣습니다` }),
+      picks,
+      el("button", { class: "tc-bulk spaced", onclick: () => this._lessonSave() }, [
+        el("b", { text: f.id ? "고쳐 저장" : "저장" }),
+        el("span", { text: this._dateLabel() + (f.id ? " · 이 날의 일지를 고칩니다" : "") })
+      ]),
+      ...(recent.length ? [
+        el("div", { class: "tc-group-head" }, [el("span", { text: "지난 수업" })]),
+        ...recent.map(l => el("button", {
+          class: "tc-recent-row",
+          onclick: () => { this.date = l.on_date; this._load(); }
+        }, [
+          el("div", { class: "tc-exrow-body" }, [
+            el("b", { text: l.title }),
+            el("small", { text: `${l.on_date}${l.class_label ? " · " + l.class_label : ""}` +
+                                (l.member_ids && l.member_ids.length ? ` · ${l.member_ids.length}명` : "") })
+          ])
+        ]))
+      ] : [])
+    ]);
+  },
+
+  async _lessonSave() {
+    const f = this.lessonForm;
+    if (!f) return;
+    const title = (f.title || "").trim();
+    if (!title) return toast("무엇을 했는지 한 줄만 적어 주세요.");
+
+    const row = {
+      id: f.id || undefined,          // 있으면 그 줄을 고친다
+      on_date: this.date, title,
+      class_label: (f.cls || "").trim() || null,
+      tags: f.tags, body: (f.body || "").trim() || null,
+      member_ids: f.picks
+    };
+    const r = await Backend.lessonSave(row);
+    if (!r || !r.ok) {
+      if (r && (r.status === 401 || r.status === 403)) return this._login("세션이 끊겼어요. 다시 들어와 주세요.");
+      return toast("저장하지 못했어요.");
+    }
+    toast("수업일지를 저장했습니다.");
+    this.lessonForm = null;
+    await this._loadLessons();
+    this.render();
+  },
+
+  /* ---------- 상담 ----------
+   *
+   * 원생 목록과 따로 두는 이유 — **상담은 등록 전에 온다.**
+   * 이 표의 절반은 아직 명단에 없는 사람이고, 그 사람들이 등록으로 얼마나
+   * 이어졌는지가 진단서(Phase 5)가 물은 "상담 → 등록 비율"이다.
+   * 원생 목록 안에 넣으면 등록한 사람만 세게 되어 그 비율이 늘 100% 가 된다.
+   *
+   * 이름이 명단과 정확히 같으면 원생 카드에도 이 상담이 뜬다(member_id 연결).
+   */
+
+  COUNSEL_KINDS: ["전화상담", "방문상담"],
+  GRADES: ["초1", "초2", "초3", "초4", "초5", "초6", "중1", "중2", "중3", "고1", "고2", "고3"],
+
+  _counselBlank() {
+    return { id: null, on_date: this.date, name: "", kind: "전화상담",
+             school_label: "", grade: "", body: "", follow_up: "", next_on: "", enrolled: false };
+  },
+
+  _counsel() {
+    if (this.counsel === null) return el("div", { class: "boot", text: "불러오는 중…" });
+    const f = this.counselForm || (this.counselForm = this._counselBlank());
+
+    // 최근 90일 전환율. 상담이 몇 건인지보다 그중 몇이 등록했는지가 알고 싶은 값이다.
+    const from = new Date(); from.setDate(from.getDate() - 90);
+    const win = this.counsel.filter(c => c.on_date >= Daily._ymd(from));
+    const got = win.filter(c => c.enrolled).length;
+
+    const bind = (node, key) => { node.addEventListener("input", () => { f[key] = node.value; }); return node; };
+
+    const inDate = el("input", { class: "tc-input", type: "date", value: f.on_date });
+    inDate.addEventListener("change", () => { f.on_date = inDate.value || this.date; });
+    const inName = bind(el("input", { class: "tc-input", placeholder: "이름", value: f.name }), "name");
+    const inKind = el("select", { class: "tc-input" }, this.COUNSEL_KINDS.map(k =>
+      el("option", { value: k, text: k, ...(f.kind === k ? { selected: "selected" } : {}) })));
+    inKind.addEventListener("change", () => { f.kind = inKind.value; });
+    const inSchool = bind(el("input", { class: "tc-input", placeholder: "학교", value: f.school_label }), "school_label");
+    const inGrade = el("select", { class: "tc-input" }, [
+      el("option", { value: "", text: "학년" }),
+      ...this.GRADES.map(g => el("option", { value: g, text: g, ...(f.grade === g ? { selected: "selected" } : {}) }))
+    ]);
+    inGrade.addEventListener("change", () => { f.grade = inGrade.value; });
+
+    const inBody = el("textarea", { class: "tc-input tc-area", rows: "3", placeholder: "상담 내용" });
+    inBody.value = f.body; bind(inBody, "body");
+    const inNext = bind(el("input", { class: "tc-input", placeholder: "후속조치 (예: 레벨테스트 안내)", value: f.follow_up }), "follow_up");
+    const inWhen = el("input", { class: "tc-input", type: "date", value: f.next_on || "" });
+    inWhen.addEventListener("change", () => { f.next_on = inWhen.value; });
+
+    const enrolled = el("button", {
+      class: "tc-chip lg" + (f.enrolled ? " ok on" : ""), text: f.enrolled ? "등록함" : "등록 안 함",
+      onclick: () => { f.enrolled = !f.enrolled; this.render(); }
+    });
+
+    return el("div", { class: "tc-links" }, [
+      el("div", { class: "tc-sum" }, [
+        el("div", { class: "tc-sum-main" }, [
+          el("b", { text: `최근 90일 상담 ${win.length}건` }),
+          el("span", { text: win.length ? `등록 ${got}건 · ${Math.round(100 * got / win.length)}%` : "아직 없습니다" })
+        ])
+      ]),
+      el("div", { class: "tc-group-head" }, [
+        el("span", { text: f.id ? "고치는 중" : "새 상담" }),
+        f.id ? el("button", { class: "tc-link-btn ghost", text: "새로 쓰기",
+                              onclick: () => { this.counselForm = null; this.render(); } }) : null
+      ]),
+      el("div", { class: "tc-form" }, [inDate, inName, inKind]),
+      el("div", { class: "tc-form" }, [inSchool, inGrade]),
+      inBody,
+      el("div", { class: "tc-form" }, [inNext, inWhen]),
+      el("div", { class: "tc-sum-chips" }, [enrolled]),
+      el("button", { class: "tc-bulk spaced", onclick: () => this._counselSave() }, [
+        el("b", { text: f.id ? "고쳐 저장" : "저장" }),
+        el("span", { text: f.id ? "고른 상담을 고칩니다" : "새 줄로 들어갑니다" })
+      ]),
+      el("div", { class: "tc-group-head" }, [el("span", { text: "지난 상담" })]),
+      ...(this.counsel.length
+        ? this.counsel.slice(0, 30).map(c => el("button", {
+            class: "tc-recent-row",
+            onclick: () => {
+              this.counselForm = {
+                id: c.id, on_date: c.on_date, name: c.name, kind: c.kind || "전화상담",
+                school_label: c.school_label || "", grade: c.grade || "", body: c.body || "",
+                follow_up: c.follow_up || "", next_on: c.next_on || "", enrolled: !!c.enrolled
+              };
+              this.render(); window.scrollTo(0, 0);
+            }
+          }, [
+            el("div", { class: "tc-exrow-body" }, [
+              el("b", { text: c.name }),
+              el("small", { text: [c.on_date, c.kind, c.school_label, c.grade].filter(Boolean).join(" · ") +
+                                  (c.next_on ? ` · 다음 ${Teach._md(c.next_on)}` : "") })
+            ]),
+            c.enrolled ? el("span", { class: "pt-pill ok", text: "등록" }) : null
+          ].filter(Boolean)))
+        : [el("p", { class: "pt-empty", text: "아직 상담 기록이 없습니다." })])
+    ]);
+  },
+
+  async _counselSave() {
+    const f = this.counselForm;
+    if (!f) return;
+    const name = (f.name || "").trim();
+    if (!name) return toast("이름을 넣어 주세요.");
+
+    // 이름이 명단과 정확히 같으면 원생에 잇는다. 동명이인은 사람이 판단할 일이라
+    // 여기서는 **정확히 하나일 때만** 잇는다.
+    const hit = this.members.filter(m => String(m.name || "").trim() === name);
+    const row = {
+      id: f.id || undefined,          // 있으면 그 줄을 고친다
+      on_date: f.on_date || this.date, name,
+      member_id: hit.length === 1 ? hit[0].id : null,
+      kind: f.kind || null,
+      school_label: (f.school_label || "").trim() || null,
+      grade: f.grade || null,
+      body: (f.body || "").trim() || null,
+      follow_up: (f.follow_up || "").trim() || null,
+      next_on: f.next_on || null,
+      enrolled: !!f.enrolled
+    };
+    const r = await Backend.counselSave(row);
+    if (!r || !r.ok) {
+      if (r && (r.status === 401 || r.status === 403)) return this._login("세션이 끊겼어요. 다시 들어와 주세요.");
+      return toast("저장하지 못했어요.");
+    }
+    toast(hit.length === 1 ? `저장했습니다 · ${name} 원생 카드에도 뜹니다` : "저장했습니다.");
+    this.counselForm = null;
+    this.counsel = (await Backend.counselRecent(60)) || [];
+    this.render();
+  },
+
   /* ---------- 신호 ----------
    *
    * 화면을 그린 **뒤에** 채운다 — 출석 찍으러 들어온 3초를 신호가 잡아먹으면 안 된다.
@@ -865,6 +1178,13 @@ const Teach = {
     const s = this.signals;
     if (!s) return el("div", { class: "hidden" });
     const chips = [];
+    // 숙제 검사가 맨 앞이다. 기한이 지났는데 아직 안 매긴 것은
+    // 오늘 수업에서 가장 먼저 할 일이다.
+    (s.hw || []).forEach(h => {
+      chips.push(el("button", { class: "tc-sig late",
+        text: `숙제 검사 ${h.n}명 · ${h.title}`,
+        onclick: () => this._openTab("hw") }));
+    });
     Object.entries(s.absent || {}).forEach(([mid, n]) => {
       const m = this.members.find(x => x.id === +mid);
       if (m) chips.push(el("button", { class: "tc-sig bad", text: `연속결석 ${m.name} ${n}회`,
@@ -890,13 +1210,16 @@ const Teach = {
         const t = new Date(Daily.today() + "T00:00:00"); t.setDate(t.getDate() - 34);
         return Daily._ymd(t);
       })();
-      const [att, tuition] = await Promise.all([
+      const [att, tuition, hw] = await Promise.all([
         Backend.attendanceRange(from),
-        this.tuition ? Promise.resolve(this.tuition) : Backend.tuitionAll()
+        this.tuition ? Promise.resolve(this.tuition) : Backend.tuitionAll(),
+        // 006 을 아직 안 돌린 DB 에서는 이 함수가 없다. 신호 하나 때문에
+        // 출결 화면이 죽으면 안 되므로 조용히 빈 배열로 떨어진다.
+        Backend.homeworkPending()
       ]);
       if (!this.tuition && tuition) this.tuition = tuition;
 
-      const sig = { rate: {}, absent: {}, overdue: {}, links: {} };
+      const sig = { rate: {}, absent: {}, overdue: {}, links: {}, hw: hw || [] };
       const byM = {};
       (att || []).forEach(r => (byM[r.member_id] = byM[r.member_id] || []).push(r));   // 최신순
       for (const [mid, rows] of Object.entries(byM)) {

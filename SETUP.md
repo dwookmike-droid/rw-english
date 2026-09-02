@@ -46,7 +46,7 @@
 | 항목 | 값 |
 |---|---|
 | 프로젝트 | `R&R archive` (`abaakjkidxsnfigqfcbx`) |
-| 마이그레이션 | `schema.sql` → `roster.sql` → `001_academy.sql` → `002_school_lookup.sql` 순서로 1회씩 |
+| 마이그레이션 | `schema.sql` → `roster.sql` → `001_academy.sql` → `002_school_lookup.sql` → `003_academy_ops.sql` → `../toss-attendance/supabase/migrations/004_kiosk.sql` → `005_ops_integration.sql` 순서로 1회씩. **순서가 곧 승자다** — `parent_report()` 를 004 와 005 가 둘 다 정의하고 005 가 최신이다. 004 를 다시 돌렸으면 005 도 다시 돌린다 |
 | URL | `https://abaakjkidxsnfigqfcbx.supabase.co` |
 | 키 | publishable(anon) — 브라우저에 실려도 되는 키. 보호는 RLS 가 한다 |
 | 스키마 | `supabase/schema.sql` 을 SQL Editor 에서 1회 실행 |
