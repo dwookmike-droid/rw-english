@@ -45,6 +45,8 @@ const Teach = {
   examForm: null,    // {date, category, title, total}
   examScores: {},    // member_id → 입력 중인 점수
   examBands: {},     // member_id → 모의고사 등급
+  examSub: {},       // member_id → {듣기:n, 독해:n, …} 영역별 (PC 에서만 연다)
+  examSubOn: false,  // 영역별 칸을 펼쳤나
   tuition: null,     // 수강료 전체 회차 (수강료 탭에 들어갈 때 받는다)
   feeMonth: null,    // 보고 있는 달 YYYY-MM
 
@@ -184,8 +186,8 @@ const Teach = {
     if (this.tab === "roll")   return [Desk.alerts(), Desk.roll(), Desk.wrap([this._lesson()])];
     if (this.tab === "member") return [Desk.roster()];
     if (this.tab === "counsel") return [Desk.wrap([this._counsel()])];
-    if (this.tab === "exam")   return [Desk.wrap([this._exam()])];
-    if (this.tab === "hw")     return [Desk.wrap([this._hwTab()])];
+    if (this.tab === "exam")   return [Desk.exam()];
+    if (this.tab === "hw")     return [Desk.hw()];
     return [Desk.wrap([this._fee()])];
   },
 
@@ -511,6 +513,9 @@ const Teach = {
    */
 
   EXAM_CATS: ["단어", "내신", "모의고사", "문법", "듣기", "기타"],
+  // 영역 이름은 노션 시험 DB(듣기점수·독해점수·어휘점수·어법점수)와 같아야 한다.
+  // 다르면 아카이빙이 그 칸을 못 찾아 조용히 안 밀린다.
+  SUB_KEYS: ["듣기", "독해", "어휘", "어법"],
   BANDS: ["1등급", "2등급", "3등급", "4등급", "5등급", "6등급", "7등급", "8등급", "9등급", "등급외"],
 
   _exam() {
@@ -603,10 +608,17 @@ const Teach = {
       if (v === "") return;
       const s = Number(v);
       if (!isFinite(s)) return;
+      // 영역별은 넣은 칸만 담는다. 빈 칸을 0 으로 넣으면 "0점 맞았다"가 된다.
+      const sub = {};
+      for (const k of this.SUB_KEYS) {
+        const sv = String(((this.examSub[m.id] || {})[k]) ?? "").trim();
+        if (sv !== "" && isFinite(Number(sv))) sub[k] = Number(sv);
+      }
       rows.push({
         member_id: m.id, taken_on: f.date, category: f.category, title,
         score: s, total,
-        grade_band: f.category === "모의고사" ? (this.examBands[m.id] || null) : null
+        grade_band: f.category === "모의고사" ? (this.examBands[m.id] || null) : null,
+        sub
       });
     });
     if (!rows.length) return toast("점수를 넣은 학생이 없습니다.");
@@ -617,7 +629,7 @@ const Teach = {
       return toast("저장에 실패했어요. 다시 시도하세요.");
     }
     toast(`${rows.length}명 저장했습니다. 학부모 화면에 바로 반영됩니다.`);
-    this.examScores = {}; this.examBands = {};
+    this.examScores = {}; this.examBands = {}; this.examSub = {};
     this.exams = (await Backend.examRecent()) || [];
     this.render();
   },

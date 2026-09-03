@@ -521,7 +521,9 @@ const SupabaseBackend = {
     const body = (rows || []).map(r => ({
       member_id: r.member_id, taken_on: r.taken_on, category: r.category,
       title: r.title, score: r.score, total: r.total,
-      grade_band: r.grade_band || null
+      grade_band: r.grade_band || null,
+      // 영역별 점수. 빈 객체면 컬럼 기본값과 같아 덮어도 잃는 것이 없다.
+      ...(r.sub && Object.keys(r.sub).length ? { sub: r.sub } : {})
     }));
     return this._upsert("exam_scores", body, "member_id,taken_on,title");
   },
