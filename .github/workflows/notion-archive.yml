@@ -7,8 +7,13 @@
 #   SUPABASE_SERVICE_ROLE_KEY   Supabase → Settings → API. 여기와 Edge Function 밖으로 못 나간다.
 #
 # 공개 저장소는 60일간 커밋이 없으면 schedule 이 꺼진다(사전 경고 메일이 온다).
-# 그때는 Actions 탭 → notion-archive → Enable workflow 한 번이면 된다.
+# 2026-11-02 에 실제로 꺼졌고, 매일 조회가 끊기자 Supabase 무료 프로젝트도 일시정지됐다.
+# 그래서 마지막 커밋이 45일을 넘으면 이 작업이 빈 커밋을 하나 넣는다(keepalive 단계).
+# 그래도 꺼졌다면 Actions 탭 → notion-archive → Enable workflow.
 name: notion-archive
+
+permissions:
+  contents: write                # keepalive 빈 커밋을 밀기 위해
 
 on:
   schedule:
@@ -21,6 +26,18 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: keepalive — 60일 무활동으로 예약이 꺼지지 않게
+        if: github.event_name == 'schedule'
+        run: |
+          last=$(git log -1 --format=%ct)
+          days=$(( ($(date +%s) - last) / 86400 ))
+          echo "마지막 커밋 ${days}일 전"
+          if [ "$days" -ge 45 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "keepalive: 예약 작업이 꺼지지 않게 (자동)"
+            git push
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
