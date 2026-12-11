@@ -1,5 +1,5 @@
 /* 서비스워커 — 앱 셸 오프라인 캐시 */
-const VER = "rw-v58";
+const VER = "rw-v60";
 
 // 버전은 **한 곳**에서 나온다. 예전엔 SHELL 안에 ?v= 를 손으로 적어 두었다가
 // index.html 만 올리고 여기를 잊어 ?v=54 에 멈춰 있었다 — 그러면 미리 받아 둔
@@ -8,7 +8,7 @@ const V = "?v=" + VER.replace("rw-v", "");
 const JS = [
   "config", "backend", "backend-sheets", "backend-supabase", "exam", "core",
   "vocab", "reading", "quiz", "course", "preview", "vocab-memory", "parts",
-  "daily", "part-run", "home", "archive", "parent", "guide", "admin",
+  "daily", "part-run", "home", "archive", "parent", "guide", "ask", "admin",
   "member", "desk", "teach", "app",
 ];
 const SHELL = [

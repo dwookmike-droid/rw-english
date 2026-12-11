@@ -156,11 +156,11 @@ const PartRun = {
     if (kind === "cloze") {
       const others = this._wordDistractors(w, pool);
       return { kind, en: w.en, ko: w.ko, src: w.src, from: w.from, hint: Parts.gloss(w.ko),
-               stem: this._blank(w.sent, w.en), answer: w.en,
+               stem: this._blank(w.sent, w.en, w.match), answer: w.en,
                choices: shuffle([w.en, ...others]) };
     }
     // sa — 동의어·반의어를 보고 단어 찾기
-    const sa = Data.sa(w.en) || { syn: [], ant: [] };
+    const sa = (w.synant || Data.sa(w.en)) || { syn: [], ant: [] };
     const hint = sa.syn.length ? `= ${sa.syn.slice(0, 3).join(", ")}`
                                : `↔ ${sa.ant.slice(0, 3).join(", ")}`;
     const others = this._wordDistractors(w, pool);
@@ -181,7 +181,11 @@ const PartRun = {
     return [...new Set(out)].slice(0, 4);
   },
 
-  _blank(sent, head) {
+  _blank(sent, head, match) {
+    if (match && sent.toLowerCase().includes(match.toLowerCase())) {
+      const at = sent.toLowerCase().indexOf(match.toLowerCase());
+      return sent.slice(0, at) + "______" + sent.slice(at + match.length);
+    }
     const first = String(head).replace(/\(.*?\)/g, "").trim().split(/[\s~…\/]+/)[0];
     const re = new RegExp("\\b" + first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\w*", "i");
     return re.test(sent) ? sent.replace(re, "______") : sent;
@@ -392,7 +396,7 @@ const RandomRun = {
       const ok = [];
       if (Parts._askable(w.en)) ok.push("en");
       if (w.sent && Parts._askable(w.en)) ok.push("cloze");
-      const sa = Data.sa(w.en);
+      const sa = (w.synant || Data.sa(w.en));
       if (sa && (sa.syn.length || sa.ant.length) && Parts._askable(w.en)) ok.push("sa");
       ok.push("ko");
       return ok[Math.floor(Math.random() * ok.length)];

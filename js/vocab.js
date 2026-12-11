@@ -3,9 +3,9 @@
  * =========================================================== */
 
 /* ---------- 공용: 단어 상세 시트 (단어장·독해 공용) ---------- */
-function openWordSheet(en) {
-  const item = Data.byEn[String(en).toLowerCase()] || { en, ko: "" };
-  const sa = Data.sa(en);
+function openWordSheet(en, word) {
+  const item = word || Data.byEn[String(en).toLowerCase()] || { en, ko: "" };
+  const sa = item.synant || Data.sa(en);
   const seen = Store.state.progress.vocabSeen[en.toLowerCase()] || 0;
   const starred = !!Store.state.progress.starred[en.toLowerCase()];
   const pt = Data.point(en);   // 이번 시험 포인트(함정·정의)
@@ -124,12 +124,12 @@ const VocabDict = {
         const seen = Store.state.progress.vocabSeen[k] || 0;
         return el("button", {
           class: "vchip" + (star ? " star" : ""),
-          onclick: () => openWordSheet(w.en)
+          onclick: () => openWordSheet(w.en, w)
         }, [
           el("span", { class: "vchip-en", text: w.en }),
           el("span", { class: "vchip-ko", text: w.ko || "" }),
           seen ? el("span", { class: "vchip-seen", text: "•".repeat(seen) }) : null,
-          Data.sa(w.en) ? el("span", { class: "vchip-sa", text: "동반의" }) : null
+          (w.synant || Data.sa(w.en)) ? el("span", { class: "vchip-sa", text: "동반의" }) : null
         ]);
       }))
     ]);
@@ -206,7 +206,7 @@ const VocabTest = {
 
   _makeQ(type, w, pool) {
     if (type === "sa") {
-      const sa = Data.sa(w.en);
+      const sa = (w.synant || Data.sa(w.en));
       const useAnt = sa.ant && sa.ant.length && (!sa.syn.length || Math.random() < 0.4);
       const correct = (useAnt ? sa.ant : sa.syn)[0];
       const distract = sample(pool.filter(x => x.en.toLowerCase() !== w.en.toLowerCase()), 3).map(x => x.en.split("/")[0].trim());
@@ -239,7 +239,7 @@ const VocabTest = {
         explain: `${w.ko} = ${w.en}`, key: "e:" + w.en.toLowerCase(),
         rec: { type: "e", key: "e:" + w.en.toLowerCase(), en: w.en, ko: w.ko, q: "뜻→영" } };
     }
-    const sa = Data.sa(w.en);
+    const sa = (w.synant || Data.sa(w.en));
     return { top: "영어를 입력하세요", main: w.ko, text: true, answerText: w.en,
       grade: (v) => enMatch(v, w.en, sa ? sa.syn : []), explain: `${w.ko} = ${w.en}`,
       key: "e:" + w.en.toLowerCase(), rec: { type: "e", key: "e:" + w.en.toLowerCase(), en: w.en, ko: w.ko, q: "뜻→영" } };
@@ -248,13 +248,13 @@ const VocabTest = {
   start() {
     const c = this.cfg;
     let pool = this._pool();
-    if (c.type === "sa") pool = pool.filter(w => { const s = Data.sa(w.en); return s && ((s.syn && s.syn.length) || (s.ant && s.ant.length)); });
+    if (c.type === "sa") pool = pool.filter(w => { const s = (w.synant || Data.sa(w.en)); return s && ((s.syn && s.syn.length) || (s.ant && s.ant.length)); });
     if (pool.length < 4) { alert("이 범위/유형에 충분한 단어가 없어요. 다른 범위를 골라보세요."); return; }
     const picks = sample(pool, Math.min(c.count, pool.length));
     this.session = {
       qs: picks.map(w => {
         const t = c.type === "mix" ? ["k", "e", "sa"][Math.floor(Math.random() * 3)] : c.type;
-        const tt = (t === "sa" && !(Data.sa(w.en))) ? "k" : t;
+        const tt = (t === "sa" && !((w.synant || Data.sa(w.en)))) ? "k" : t;
         return this._makeQ(tt, w, pool);
       }),
       i: 0, correct: 0, wrong: [], answered: [], t0: Date.now(),

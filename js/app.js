@@ -195,6 +195,7 @@ const Router = {
     speed:    ["데일리 스피드 퀴즈", r => Speed.render(r)],
     cloze:    ["본문 빈칸 채우기", r => Cloze.render(r)],
     wrong:    ["오답노트", r => WrongNote.render(r)],
+    ask:      ["질문하기", r => Ask.render(r)],
     settings: ["설정", r => Settings.render(r)]
   },
   // 1학기 올림포스 문항을 쓰는 화면들. 학습 가이드·추천 카드에서도 이리로 들어온다.
@@ -474,7 +475,7 @@ const WrongNote = {
     VocabTest.session = {
       qs: items.map(it => {
         const w = Data.byEn[it.en.toLowerCase()] || { en: it.en, ko: it.ko };
-        const t = it.type === "sa" && Data.sa(w.en) ? "sa" : (it.type === "e" ? "e" : "k");
+        const t = it.type === "sa" && (w.synant || Data.sa(w.en)) ? "sa" : (it.type === "e" ? "e" : "k");
         return VocabTest._makeQ(t, w, pool);
       }),
       i: 0, correct: 0, wrong: [], answered: [], t0: Date.now(), sectionLabel: "오답 재시험 · 단어"
@@ -558,7 +559,7 @@ async function boot() {
   // 로그인 화면에는 필요 없고, 미리 읽으면 남의 학교 자료를 받았다가 버리게 된다.
   // 미리보기는 로그인을 건너뛰므로 여기서 기본 자료를 읽는다.
   if (preview) {
-    try { await Data.load(); } catch (e) { console.error("[boot] Data.load", e); }
+    try { await Data.load(Preview._param("pack") || CONFIG.TERM_ID); } catch (e) { console.error("[boot] Data.load", e); }
   }
   try { await Bank.load(); } catch (e) {}      // 잠겨 있으면 그 자리에서 되돌아온다
   try { await Guide.load(); } catch (e) {}

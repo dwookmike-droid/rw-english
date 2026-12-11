@@ -52,7 +52,7 @@ const DailyVocab = {
     App.setHeader("단어");
     App.setProgress(100 * this.at / (this.queue.length + this.quizLen()));
 
-    const sa = Data.sa(w.en);
+    const sa = (w.synant || Data.sa(w.en));
     const back = el("div", { class: "dv-back hidden" }, [
       el("div", { class: "dv-ko", text: w.ko }),
       sa && sa.syn.length ? el("div", { class: "dv-sa" }, [
@@ -165,7 +165,7 @@ const DailyVocab = {
 
   _mcq(w, pool) {
     const ask = w.ask || "meaning";
-    const sa = Data.sa(w.en);
+    const sa = (w.synant || Data.sa(w.en));
 
     // 답이 표제어 모양 그대로여야 하는 문항은, 그런 표제어일 때만 만든다.
     if ((ask === "cloze" || ask === "synant") && !this._askableAsWord(w.en)) {

@@ -27,6 +27,7 @@ const Home = {
     }
 
     r.appendChild(this._statusCard());
+    if (typeof Ask !== "undefined") r.appendChild(Ask.card());
     r.appendChild(this._resumeCard());
     r.appendChild(this._weakCard());
     r.appendChild(this._partList());

@@ -1296,6 +1296,2575 @@
      ]
     }
    ]
+  },
+  {
+   "id": "eng2-l2",
+   "subject": "textbook",
+   "label": "영어II 2과",
+   "passages": [
+    {
+     "tag": "교과서 45쪽 (12개)",
+     "words": [
+      {
+       "en": "subscription",
+       "ko": "구독",
+       "src": "school",
+       "schoolNo": 1,
+       "note": "subscribe v. 구독하다 / subscriber n. 구독자 / [필기] subscribe to N ~을 구독하다",
+       "synant": {
+        "syn": [
+         "membership",
+         "service plan"
+        ],
+        "ant": [
+         "one-time purchase"
+        ]
+       },
+       "sent": "For a healthy breakfast, Jiyun receives a delivery from a subscription service that provides fresh vegetables and fruits.",
+       "sentKo": "건강한 아침 식사를 위해, 지윤이는 신선한 채소와 과일을 공급하는 구독 서비스로부터 배송을 받는다.",
+       "sentId": "S03",
+       "sentPage": 45,
+       "match": "subscription"
+      },
+      {
+       "en": "ownership",
+       "ko": "소유, 소유권",
+       "src": "school",
+       "schoolNo": 2,
+       "note": "= possession",
+       "synant": {
+        "syn": [
+         "possession",
+         "proprietorship",
+         "title"
+        ],
+        "ant": [
+         "access",
+         "rental",
+         "lease"
+        ]
+       },
+       "sent": "This makes the subscription economy attractive to them because it offers access to services or content without the requirement of ownership.",
+       "sentKo": "이것이 구독 경제를 그들에게 매력적인 것으로 만드는데 왜냐하면 그것은 소유의 필요 없이 서비스나 콘텐츠에 대한 접근을 제공하기 때문이다.",
+       "sentId": "S20",
+       "sentPage": 47,
+       "match": "ownership"
+      },
+      {
+       "en": "access",
+       "ko": "이용, 접근",
+       "src": "school",
+       "schoolNo": 3,
+       "note": "= entry, availability ↔ restriction",
+       "synant": {
+        "syn": [
+         "entry",
+         "availability",
+         "admission",
+         "usage",
+         "right of use"
+        ],
+        "ant": [
+         "restriction",
+         "exclusion",
+         "ownership"
+        ]
+       },
+       "sent": "Instead of creating a hit product that will be sold once, companies now prioritize providing continuing value, such as new content, more personalization, or access to updates.",
+       "sentKo": "일회성으로 팔릴 히트 상품을 창출하는 대신에, 기업들은 지금 새 콘텐츠, 보다 개인 맞춤형, 또는 업데이트 접근성 같은 지속적 가치를 제공하는 것을 우선시한다.",
+       "sentId": "S11",
+       "sentPage": 46,
+       "match": "access"
+      },
+      {
+       "en": "streaming",
+       "ko": "스트리밍, 실시간 전송",
+       "src": "school",
+       "schoolNo": 4,
+       "note": "stream n. 개울 / v. 흐르다 (데이터가 한꺼번에 다운로드되지 않고 계속 조금씩 흘러오면서 재생되는 방식)",
+       "synant": {
+        "syn": [
+         "live transmission",
+         "online delivery"
+        ],
+        "ant": [
+         "downloading"
+        ]
+       },
+       "sent": "Jiyun, a high school student, starts her day by logging in to a music streaming service on her smartphone.",
+       "sentKo": "고등학생인 지윤이는 그녀의 스마트폰에서 음악 스트리밍 서비스에 로그인하며 하루를 시작한다.",
+       "sentId": "S01",
+       "sentPage": 45,
+       "match": "streaming"
+      },
+      {
+       "en": "discover",
+       "ko": "발견하다",
+       "src": "school",
+       "schoolNo": 5,
+       "note": "",
+       "synant": {
+        "syn": [
+         "find",
+         "come across",
+         "uncover"
+        ],
+        "ant": [
+         "overlook",
+         "miss"
+        ]
+       },
+       "sent": "She enjoys listening to her favorite music, discovering new songs, and exploring new artists every day.",
+       "sentKo": "그녀는 매일 자신이 선호하는 음악을 듣고, 새로운 노래들을 발견하고, 새로운 아티스트들을 탐색하는 것을 즐긴다.",
+       "sentId": "S02",
+       "sentPage": 45,
+       "match": "discovering"
+      },
+      {
+       "en": "delivery",
+       "ko": "배달",
+       "src": "school",
+       "schoolNo": 6,
+       "note": "",
+       "synant": {
+        "syn": [
+         "shipment",
+         "distribution",
+         "dispatch"
+        ],
+        "ant": [
+         "pickup"
+        ]
+       },
+       "sent": "For a healthy breakfast, Jiyun receives a delivery from a subscription service that provides fresh vegetables and fruits.",
+       "sentKo": "건강한 아침 식사를 위해, 지윤이는 신선한 채소와 과일을 공급하는 구독 서비스로부터 배송을 받는다.",
+       "sentId": "S03",
+       "sentPage": 45,
+       "match": "delivery"
+      },
+      {
+       "en": "utilize",
+       "ko": "활용하다",
+       "src": "school",
+       "schoolNo": 7,
+       "note": "= make use of, employ / utilization n. 활용, 이용 / utility n. 유용성, 효용",
+       "synant": {
+        "syn": [
+         "make use of",
+         "employ",
+         "apply",
+         "harness",
+         "exploit"
+        ],
+        "ant": [
+         "waste",
+         "neglect"
+        ]
+       },
+       "sent": "After school, Jiyun utilizes a video lecture service to expand her knowledge in whatever she finds interesting.",
+       "sentKo": "방과 후에, 지윤이는 그녀가 흥미를 느끼는 것마다 그녀의 지식을 확장하기 위해 비디오 강의 서비스를 활용한다.",
+       "sentId": "S04",
+       "sentPage": 45,
+       "match": "utilizes"
+      },
+      {
+       "en": "expand",
+       "ko": "확장하다",
+       "src": "school",
+       "schoolNo": 8,
+       "note": "= enlarge, broaden ↔ contract, shrink",
+       "synant": {
+        "syn": [
+         "enlarge",
+         "broaden",
+         "extend",
+         "widen",
+         "grow"
+        ],
+        "ant": [
+         "contract",
+         "shrink",
+         "narrow",
+         "reduce"
+        ]
+       },
+       "sent": "After school, Jiyun utilizes a video lecture service to expand her knowledge in whatever she finds interesting.",
+       "sentKo": "방과 후에, 지윤이는 그녀가 흥미를 느끼는 것마다 그녀의 지식을 확장하기 위해 비디오 강의 서비스를 활용한다.",
+       "sentId": "S04",
+       "sentPage": 45,
+       "match": "expand"
+      },
+      {
+       "en": "academic",
+       "ko": "학문적인",
+       "src": "school",
+       "schoolNo": 9,
+       "note": "",
+       "synant": {
+        "syn": [
+         "scholarly",
+         "educational"
+        ],
+        "ant": [
+         "practical",
+         "vocational"
+        ]
+       },
+       "sent": "For example, she watches various academic lectures to review her schoolwork and stay updated about the latest knowledge in her chosen field of study.",
+       "sentKo": "예를 들어, 그녀는 학교 공부를 복습하고 그녀가 선택한 연구 분야의 최신 지식에 대해 계속 업데이트하기 위해 다양한 학술 강의를 시청한다.",
+       "sentId": "S05",
+       "sentPage": 45,
+       "match": "academic"
+      },
+      {
+       "en": "lecture",
+       "ko": "강의, 강연",
+       "src": "school",
+       "schoolNo": 10,
+       "note": "",
+       "synant": {
+        "syn": [
+         "talk",
+         "class",
+         "presentation"
+        ],
+        "ant": []
+       },
+       "sent": "For example, she watches various academic lectures to review her schoolwork and stay updated about the latest knowledge in her chosen field of study.",
+       "sentKo": "예를 들어, 그녀는 학교 공부를 복습하고 그녀가 선택한 연구 분야의 최신 지식에 대해 계속 업데이트하기 위해 다양한 학술 강의를 시청한다.",
+       "sentId": "S05",
+       "sentPage": 45,
+       "match": "lectures"
+      },
+      {
+       "en": "latest",
+       "ko": "최근의",
+       "src": "school",
+       "schoolNo": 11,
+       "note": "= most recent, newest ↔ outdated(시대에 뒤떨어진), old",
+       "synant": {
+        "syn": [
+         "most recent",
+         "newest",
+         "up-to-date",
+         "current",
+         "cutting-edge"
+        ],
+        "ant": [
+         "outdated",
+         "old",
+         "obsolete",
+         "former"
+        ]
+       },
+       "sent": "For example, she watches various academic lectures to review her schoolwork and stay updated about the latest knowledge in her chosen field of study.",
+       "sentKo": "예를 들어, 그녀는 학교 공부를 복습하고 그녀가 선택한 연구 분야의 최신 지식에 대해 계속 업데이트하기 위해 다양한 학술 강의를 시청한다.",
+       "sentId": "S05",
+       "sentPage": 45,
+       "match": "latest"
+      },
+      {
+       "en": "quality",
+       "ko": "질, 품질, 자질, 특성; 양질의, 좋은",
+       "src": "school",
+       "schoolNo": 12,
+       "note": "qualify v. 자격을 얻다/주다 / qualified a. 자격을 갖춘 / qualification n. 자격, 자격 요건 / cf) quantity n. 양",
+       "synant": {
+        "syn": [
+         "standard",
+         "grade",
+         "caliber"
+        ],
+        "ant": []
+       },
+       "sent": "During weekends, Jiyun and her family spend quality time together watching movies or dramas using a streaming service.",
+       "sentKo": "주말에 지윤이와 그녀의 가족은 스트리밍 서비스를 사용하면서 함께 영화나 드라마를 시청하는 좋은 시간을 보낸다.",
+       "sentId": "S06",
+       "sentPage": 45,
+       "match": "quality"
+      }
+     ]
+    },
+    {
+     "tag": "교과서 46쪽 (20개)",
+     "words": [
+      {
+       "en": "economic",
+       "ko": "경제의",
+       "src": "school",
+       "schoolNo": 13,
+       "note": "[필기] to be sure 확실히, 분명히",
+       "synant": {
+        "syn": [
+         "financial",
+         "commercial"
+        ],
+        "ant": []
+       },
+       "sent": "To be sure, the subscription economy is a popular economic model nowadays, and Jiyun is actively taking part in it.",
+       "sentKo": "분명히, 구독 경제는 요즈음 인기 있는 경제 모델이고, 지윤이는 그것에 적극적으로 참여하고 있다.",
+       "sentId": "S07",
+       "sentPage": 46,
+       "match": "economic"
+      },
+      {
+       "en": "take part in",
+       "ko": "참여하다",
+       "src": "school",
+       "schoolNo": 14,
+       "note": "= participate in, engage in",
+       "synant": {
+        "syn": [
+         "participate in",
+         "engage in",
+         "join in",
+         "be involved in"
+        ],
+        "ant": [
+         "withdraw from",
+         "abstain from"
+        ]
+       },
+       "sent": "To be sure, the subscription economy is a popular economic model nowadays, and Jiyun is actively taking part in it.",
+       "sentKo": "분명히, 구독 경제는 요즈음 인기 있는 경제 모델이고, 지윤이는 그것에 적극적으로 참여하고 있다.",
+       "sentId": "S07",
+       "sentPage": 46,
+       "match": "taking part in"
+      },
+      {
+       "en": "initially",
+       "ko": "처음에는",
+       "src": "school",
+       "schoolNo": 15,
+       "note": "",
+       "synant": {
+        "syn": [
+         "at first",
+         "originally",
+         "in the beginning"
+        ],
+        "ant": [
+         "finally",
+         "eventually",
+         "ultimately"
+        ]
+       },
+       "sent": "Initially it was limited to products such as milk and newspapers.",
+       "sentKo": "처음에 그것은 우유와 신문 같은 제품들에 한정되었다.",
+       "sentId": "S09",
+       "sentPage": 46,
+       "match": "Initially"
+      },
+      {
+       "en": "hit product",
+       "ko": "대박 상품, 크게 성공한 제품",
+       "src": "school",
+       "schoolNo": 16,
+       "note": "",
+       "synant": {
+        "syn": [
+         "bestseller",
+         "blockbuster",
+         "smash hit"
+        ],
+        "ant": [
+         "flop"
+        ]
+       },
+       "sent": "Instead of creating a hit product that will be sold once, companies now prioritize providing continuing value, such as new content, more personalization, or access to updates.",
+       "sentKo": "일회성으로 팔릴 히트 상품을 창출하는 대신에, 기업들은 지금 새 콘텐츠, 보다 개인 맞춤형, 또는 업데이트 접근성 같은 지속적 가치를 제공하는 것을 우선시한다.",
+       "sentId": "S11",
+       "sentPage": 46,
+       "match": "hit product"
+      },
+      {
+       "en": "prioritize A (over B)",
+       "ko": "(B보다) A를 우선시하다",
+       "src": "school",
+       "schoolNo": 17,
+       "note": "priority n. 우선순위",
+       "synant": {
+        "syn": [
+         "put A before B",
+         "favor A over B",
+         "place emphasis on"
+        ],
+        "ant": [
+         "neglect",
+         "deprioritize"
+        ]
+       },
+       "sent": "Instead of creating a hit product that will be sold once, companies now prioritize providing continuing value, such as new content, more personalization, or access to updates.",
+       "sentKo": "일회성으로 팔릴 히트 상품을 창출하는 대신에, 기업들은 지금 새 콘텐츠, 보다 개인 맞춤형, 또는 업데이트 접근성 같은 지속적 가치를 제공하는 것을 우선시한다.",
+       "sentId": "S11",
+       "sentPage": 46,
+       "match": "prioritize"
+      },
+      {
+       "en": "content",
+       "ko": "콘텐츠; 내용(물) / 만족하는",
+       "src": "school",
+       "schoolNo": 18,
+       "note": "",
+       "synant": {
+        "syn": [
+         "material",
+         "subject matter",
+         "satisfied",
+         "pleased"
+        ],
+        "ant": [
+         "discontented",
+         "dissatisfied"
+        ]
+       },
+       "sent": "Instead of creating a hit product that will be sold once, companies now prioritize providing continuing value, such as new content, more personalization, or access to updates.",
+       "sentKo": "일회성으로 팔릴 히트 상품을 창출하는 대신에, 기업들은 지금 새 콘텐츠, 보다 개인 맞춤형, 또는 업데이트 접근성 같은 지속적 가치를 제공하는 것을 우선시한다.",
+       "sentId": "S11",
+       "sentPage": 46,
+       "match": "content"
+      },
+      {
+       "en": "personalization",
+       "ko": "개인화",
+       "src": "school",
+       "schoolNo": 19,
+       "note": "= customization ↔ standardization",
+       "synant": {
+        "syn": [
+         "customization",
+         "individualization",
+         "tailoring"
+        ],
+        "ant": [
+         "standardization",
+         "uniformity",
+         "mass production"
+        ]
+       },
+       "sent": "Instead of creating a hit product that will be sold once, companies now prioritize providing continuing value, such as new content, more personalization, or access to updates.",
+       "sentKo": "일회성으로 팔릴 히트 상품을 창출하는 대신에, 기업들은 지금 새 콘텐츠, 보다 개인 맞춤형, 또는 업데이트 접근성 같은 지속적 가치를 제공하는 것을 우선시한다.",
+       "sentId": "S11",
+       "sentPage": 46,
+       "match": "personalization"
+      },
+      {
+       "en": "benefit",
+       "ko": "이익, 혜택",
+       "src": "school",
+       "schoolNo": 20,
+       "note": "",
+       "synant": {
+        "syn": [
+         "advantage",
+         "gain",
+         "perk"
+        ],
+        "ant": [
+         "drawback",
+         "loss",
+         "disadvantage"
+        ]
+       },
+       "sent": "Customers pay for these benefits via a regular subscription.",
+       "sentKo": "고객들은 정기적 구독을 통해 이러한 혜택들에 대해 비용을 지불한다.",
+       "sentId": "S12",
+       "sentPage": 46,
+       "match": "benefits"
+      },
+      {
+       "en": "via",
+       "ko": "~을 통해서",
+       "src": "school",
+       "schoolNo": 21,
+       "note": "",
+       "synant": {
+        "syn": [
+         "through",
+         "by way of",
+         "by means of"
+        ],
+        "ant": []
+       },
+       "sent": "Customers pay for these benefits via a regular subscription.",
+       "sentKo": "고객들은 정기적 구독을 통해 이러한 혜택들에 대해 비용을 지불한다.",
+       "sentId": "S12",
+       "sentPage": 46,
+       "match": "via"
+      },
+      {
+       "en": "stable",
+       "ko": "안정적인",
+       "src": "school",
+       "schoolNo": 22,
+       "note": "= steady, secure / stability n. 안정성, 안정 / stabilize v. 안정시키다, 안정되다",
+       "synant": {
+        "syn": [
+         "steady",
+         "secure",
+         "consistent",
+         "reliable",
+         "constant"
+        ],
+        "ant": [
+         "unstable",
+         "volatile",
+         "erratic"
+        ]
+       },
+       "sent": "Companies can have a stable revenue and build customer loyalty by using the subscription model.",
+       "sentKo": "기업들은 구독 모델을 사용해서 안정적인 수입을 얻고 고객 충성도를 구축할 수 있다.",
+       "sentId": "S14",
+       "sentPage": 46,
+       "match": "stable"
+      },
+      {
+       "en": "revenue",
+       "ko": "수익",
+       "src": "school",
+       "schoolNo": 23,
+       "note": "= income, earnings / [필기] cf) avenue (도시의) 거리·길·~가 / venue 장소, 현장",
+       "synant": {
+        "syn": [
+         "income",
+         "earnings",
+         "proceeds",
+         "turnover",
+         "sales"
+        ],
+        "ant": [
+         "expense",
+         "expenditure",
+         "cost"
+        ]
+       },
+       "sent": "Companies can have a stable revenue and build customer loyalty by using the subscription model.",
+       "sentKo": "기업들은 구독 모델을 사용해서 안정적인 수입을 얻고 고객 충성도를 구축할 수 있다.",
+       "sentId": "S14",
+       "sentPage": 46,
+       "match": "revenue"
+      },
+      {
+       "en": "loyalty",
+       "ko": "충성심",
+       "src": "school",
+       "schoolNo": 24,
+       "note": "= faithfulness, commitment ↔ disloyalty",
+       "synant": {
+        "syn": [
+         "faithfulness",
+         "commitment",
+         "allegiance",
+         "devotion",
+         "dedication"
+        ],
+        "ant": [
+         "disloyalty",
+         "betrayal",
+         "indifference"
+        ]
+       },
+       "sent": "Companies can have a stable revenue and build customer loyalty by using the subscription model.",
+       "sentKo": "기업들은 구독 모델을 사용해서 안정적인 수입을 얻고 고객 충성도를 구축할 수 있다.",
+       "sentId": "S14",
+       "sentPage": 46,
+       "match": "loyalty"
+      },
+      {
+       "en": "perspective",
+       "ko": "관점",
+       "src": "school",
+       "schoolNo": 25,
+       "note": "= viewpoint, point of view",
+       "synant": {
+        "syn": [
+         "viewpoint",
+         "point of view",
+         "standpoint",
+         "angle",
+         "stance"
+        ],
+        "ant": []
+       },
+       "sent": "From the consumers’ perspective, they can enjoy a wider range of choices and personalized experiences.",
+       "sentKo": "소비자의 관점에서, 그들은 더욱 다양한 범위의 선택과 개인 맞춤형 경험을 즐길 수 있다.",
+       "sentId": "S15",
+       "sentPage": 46,
+       "match": "perspective"
+      },
+      {
+       "en": "a range of",
+       "ko": "~의 범위의, 다양한",
+       "src": "school",
+       "schoolNo": 26,
+       "note": "",
+       "synant": {
+        "syn": [
+         "a variety of",
+         "an array of",
+         "a selection of"
+        ],
+        "ant": []
+       },
+       "sent": "From the consumers’ perspective, they can enjoy a wider range of choices and personalized experiences.",
+       "sentKo": "소비자의 관점에서, 그들은 더욱 다양한 범위의 선택과 개인 맞춤형 경험을 즐길 수 있다.",
+       "sentId": "S15",
+       "sentPage": 46,
+       "match": "range of"
+      },
+      {
+       "en": "personalized",
+       "ko": "개인화된, 개인 맞춤형의",
+       "src": "school",
+       "schoolNo": 27,
+       "note": "[필기] = tailored, bespoke / tailor 재단사; 맞춤 제작하다, ~에 맞게 조정하다",
+       "synant": {
+        "syn": [
+         "tailored",
+         "bespoke",
+         "customized",
+         "made-to-order",
+         "individualized"
+        ],
+        "ant": [
+         "generic",
+         "standardized",
+         "off-the-shelf"
+        ]
+       },
+       "sent": "From the consumers’ perspective, they can enjoy a wider range of choices and personalized experiences.",
+       "sentKo": "소비자의 관점에서, 그들은 더욱 다양한 범위의 선택과 개인 맞춤형 경험을 즐길 수 있다.",
+       "sentId": "S15",
+       "sentPage": 46,
+       "match": "personalized"
+      },
+      {
+       "en": "flexible",
+       "ko": "융통성 있는",
+       "src": "school",
+       "schoolNo": 28,
+       "note": "= adaptable, adjustable ↔ rigid, inflexible",
+       "synant": {
+        "syn": [
+         "adaptable",
+         "adjustable",
+         "versatile",
+         "accommodating"
+        ],
+        "ant": [
+         "rigid",
+         "inflexible",
+         "strict",
+         "unyielding",
+         "fixed"
+        ]
+       },
+       "sent": "They can also save money by having flexible subscription contracts.",
+       "sentKo": "그들은 또한 융통성 있는 구독 계약을 함으로써 돈을 절약할 수 있다.",
+       "sentId": "S16",
+       "sentPage": 46,
+       "match": "flexible"
+      },
+      {
+       "en": "contract",
+       "ko": "계약; 계약하다, 수축하다, 병에 걸리다",
+       "src": "school",
+       "schoolNo": 29,
+       "note": "",
+       "synant": {
+        "syn": [
+         "agreement",
+         "deal",
+         "shrink",
+         "catch"
+        ],
+        "ant": [
+         "expand"
+        ]
+       },
+       "sent": "They can also save money by having flexible subscription contracts.",
+       "sentKo": "그들은 또한 융통성 있는 구독 계약을 함으로써 돈을 절약할 수 있다.",
+       "sentId": "S16",
+       "sentPage": 46,
+       "match": "contracts"
+      },
+      {
+       "en": "driver",
+       "ko": "추진 요인, 동인",
+       "src": "school",
+       "schoolNo": 30,
+       "note": "= driving force, catalyst, impetus",
+       "synant": {
+        "syn": [
+         "driving force",
+         "catalyst",
+         "impetus",
+         "engine",
+         "stimulus",
+         "prime mover"
+        ],
+        "ant": [
+         "obstacle",
+         "brake"
+        ]
+       },
+       "sent": "The rise of the subscription economy is closely connected to two major drivers: changes in consumption trends and the rapid growth of online platforms.",
+       "sentKo": "구독 경제의 부상은 두 개의 주요한 동인들과 깊은 연관이 있다: 소비 추세의 변화들과 온라인 플랫폼의 급성장.",
+       "sentId": "S17",
+       "sentPage": 46,
+       "match": "drivers"
+      },
+      {
+       "en": "consumption",
+       "ko": "소비",
+       "src": "school",
+       "schoolNo": 31,
+       "note": "",
+       "synant": {
+        "syn": [
+         "use",
+         "expenditure",
+         "intake"
+        ],
+        "ant": [
+         "production",
+         "conservation"
+        ]
+       },
+       "sent": "The rise of the subscription economy is closely connected to two major drivers: changes in consumption trends and the rapid growth of online platforms.",
+       "sentKo": "구독 경제의 부상은 두 개의 주요한 동인들과 깊은 연관이 있다: 소비 추세의 변화들과 온라인 플랫폼의 급성장.",
+       "sentId": "S17",
+       "sentPage": 46,
+       "match": "consumption"
+      },
+      {
+       "en": "rapid",
+       "ko": "빠른",
+       "src": "school",
+       "schoolNo": 32,
+       "note": "[필기] trend 경향, 동향, 추세",
+       "synant": {
+        "syn": [
+         "swift",
+         "quick",
+         "speedy"
+        ],
+        "ant": [
+         "gradual",
+         "sluggish"
+        ]
+       },
+       "sent": "The rise of the subscription economy is closely connected to two major drivers: changes in consumption trends and the rapid growth of online platforms.",
+       "sentKo": "구독 경제의 부상은 두 개의 주요한 동인들과 깊은 연관이 있다: 소비 추세의 변화들과 온라인 플랫폼의 급성장.",
+       "sentId": "S17",
+       "sentPage": 46,
+       "match": "rapid"
+      }
+     ]
+    },
+    {
+     "tag": "교과서 47쪽 (28개)",
+     "words": [
+      {
+       "en": "relevant",
+       "ko": "관련 있는, 적절한",
+       "src": "school",
+       "schoolNo": 33,
+       "note": "= related, pertinent ↔ irrelevant",
+       "synant": {
+        "syn": [
+         "related",
+         "pertinent",
+         "applicable",
+         "apt",
+         "to the point"
+        ],
+        "ant": [
+         "irrelevant",
+         "unrelated",
+         "immaterial"
+        ]
+       },
+       "sent": "The subscription economy is highly relevant to how people consume goods and services nowadays.",
+       "sentKo": "구독 경제는 요즘 사람들이 어떻게 재화와 서비스를 소비하는지와 상당히 관련되어 있다.",
+       "sentId": "S18",
+       "sentPage": 47,
+       "match": "relevant"
+      },
+      {
+       "en": "attractive",
+       "ko": "매력적인",
+       "src": "school",
+       "schoolNo": 34,
+       "note": "= appealing",
+       "synant": {
+        "syn": [
+         "appealing",
+         "tempting",
+         "enticing",
+         "alluring"
+        ],
+        "ant": [
+         "unappealing",
+         "repellent"
+        ]
+       },
+       "sent": "This makes the subscription economy attractive to them because it offers access to services or content without the requirement of ownership.",
+       "sentKo": "이것이 구독 경제를 그들에게 매력적인 것으로 만드는데 왜냐하면 그것은 소유의 필요 없이 서비스나 콘텐츠에 대한 접근을 제공하기 때문이다.",
+       "sentId": "S20",
+       "sentPage": 47,
+       "match": "attractive"
+      },
+      {
+       "en": "requirement",
+       "ko": "요구, 필요",
+       "src": "school",
+       "schoolNo": 35,
+       "note": "",
+       "synant": {
+        "syn": [
+         "need",
+         "prerequisite",
+         "demand"
+        ],
+        "ant": [
+         "option"
+        ]
+       },
+       "sent": "This makes the subscription economy attractive to them because it offers access to services or content without the requirement of ownership.",
+       "sentKo": "이것이 구독 경제를 그들에게 매력적인 것으로 만드는데 왜냐하면 그것은 소유의 필요 없이 서비스나 콘텐츠에 대한 접근을 제공하기 때문이다.",
+       "sentId": "S20",
+       "sentPage": 47,
+       "match": "requirement"
+      },
+      {
+       "en": "limitless",
+       "ko": "무제한의",
+       "src": "school",
+       "schoolNo": 36,
+       "note": "",
+       "synant": {
+        "syn": [
+         "unlimited",
+         "boundless",
+         "infinite"
+        ],
+        "ant": [
+         "limited",
+         "finite",
+         "restricted"
+        ]
+       },
+       "sent": "For example, by subscribing to a music streaming service, consumers can enjoy limitless music without the need for having disc albums.",
+       "sentKo": "예를 들어, 음악 스트리밍 서비스를 구독함으로써, 소비자들은 디스크 앨범을 가질 필요가 없이 무한한 음악을 즐길 수 있다.",
+       "sentId": "S21",
+       "sentPage": 47,
+       "match": "limitless"
+      },
+      {
+       "en": "drawer",
+       "ko": "서랍",
+       "src": "school",
+       "schoolNo": 37,
+       "note": "",
+       "synant": {
+        "syn": [],
+        "ant": []
+       },
+       "sent": "Another example is subscribing to clothing services, where consumers can explore a variety of clothing styles without filling up their drawers.",
+       "sentKo": "또 다른 예는 의류 서비스를 구독하는 것으로, 소비자들은 그들의 서랍을 채우지 않고 다양한 의류 스타일을 탐색할 수 있다.",
+       "sentId": "S22",
+       "sentPage": 47,
+       "match": "drawers"
+      },
+      {
+       "en": "diversity",
+       "ko": "다양성",
+       "src": "school",
+       "schoolNo": 38,
+       "note": "",
+       "synant": {
+        "syn": [
+         "variety",
+         "range",
+         "multiplicity"
+        ],
+        "ant": [
+         "uniformity",
+         "homogeneity"
+        ]
+       },
+       "sent": "Moreover, consumers value diversity and customization.",
+       "sentKo": "게다가, 소비자들은 다양성과 맞춤화에 가치를 둔다.",
+       "sentId": "S23",
+       "sentPage": 47,
+       "match": "diversity"
+      },
+      {
+       "en": "customization",
+       "ko": "고객 맞춤화",
+       "src": "school",
+       "schoolNo": 39,
+       "note": "= personalization / customize v. 맞춤 제작하다 / customized a. 맞춤형의·개인화된 / customize a service → 서비스를 개인의 필요에 맞게 조정하다 / customized products → 맞춤형 제품 / service customization → 서비스의 맞춤화",
+       "synant": {
+        "syn": [
+         "personalization",
+         "tailoring",
+         "adaptation"
+        ],
+        "ant": [
+         "standardization",
+         "mass production"
+        ]
+       },
+       "sent": "Moreover, consumers value diversity and customization.",
+       "sentKo": "게다가, 소비자들은 다양성과 맞춤화에 가치를 둔다.",
+       "sentId": "S23",
+       "sentPage": 47,
+       "match": "customization"
+      },
+      {
+       "en": "preference",
+       "ko": "선호",
+       "src": "school",
+       "schoolNo": 40,
+       "note": "",
+       "synant": {
+        "syn": [
+         "liking",
+         "taste",
+         "inclination"
+        ],
+        "ant": [
+         "aversion",
+         "dislike"
+        ]
+       },
+       "sent": "The subscription economy offers a diverse range of subscription options, enabling individuals to personalize their experiences based on their own preferences and interests.",
+       "sentKo": "구독 경제는 다양한 범위의 구독 선택을 제공하여, 개인들이 그들의 선호와 관심에 기초하여 그들의 경험들을 개별화할 수 있도록 해 준다.",
+       "sentId": "S24",
+       "sentPage": 47,
+       "match": "preferences"
+      },
+      {
+       "en": "a (diverse/wide) range of ~",
+       "ko": "다양한 ~",
+       "src": "school",
+       "schoolNo": 41,
+       "note": "range 범위, 다양성",
+       "synant": {
+        "syn": [
+         "a broad spectrum of",
+         "a wide array of"
+        ],
+        "ant": [
+         "a narrow range of"
+        ]
+       },
+       "sent": "The subscription economy offers a diverse range of subscription options, enabling individuals to personalize their experiences based on their own preferences and interests.",
+       "sentKo": "구독 경제는 다양한 범위의 구독 선택을 제공하여, 개인들이 그들의 선호와 관심에 기초하여 그들의 경험들을 개별화할 수 있도록 해 준다.",
+       "sentId": "S24",
+       "sentPage": 47,
+       "match": "diverse range of"
+      },
+      {
+       "en": "aspect",
+       "ko": "측면",
+       "src": "school",
+       "schoolNo": 42,
+       "note": "",
+       "synant": {
+        "syn": [
+         "facet",
+         "side",
+         "dimension"
+        ],
+        "ant": []
+       },
+       "sent": "This aspect of the subscription economy is more popular among younger generations, as they enjoy expressing their uniqueness and discovering valuable content and services that fit with their individual tastes.",
+       "sentKo": "구독 경제의 이러한 측면은 젊은 세대가 그들의 고유함을 표현하고, 젊은 세대의 개별적 취향에 부합하는 가치 있는 콘텐츠와 서비스들을 발견하는 것을 즐김에 따라, 젊은 세대 사이에 더욱 인기가 있다.",
+       "sentId": "S25",
+       "sentPage": 47,
+       "match": "aspect"
+      },
+      {
+       "en": "generation",
+       "ko": "세대",
+       "src": "school",
+       "schoolNo": 43,
+       "note": "",
+       "synant": {
+        "syn": [
+         "age group",
+         "cohort"
+        ],
+        "ant": []
+       },
+       "sent": "This aspect of the subscription economy is more popular among younger generations, as they enjoy expressing their uniqueness and discovering valuable content and services that fit with their individual tastes.",
+       "sentKo": "구독 경제의 이러한 측면은 젊은 세대가 그들의 고유함을 표현하고, 젊은 세대의 개별적 취향에 부합하는 가치 있는 콘텐츠와 서비스들을 발견하는 것을 즐김에 따라, 젊은 세대 사이에 더욱 인기가 있다.",
+       "sentId": "S25",
+       "sentPage": 47,
+       "match": "generations"
+      },
+      {
+       "en": "express",
+       "ko": "표현하다",
+       "src": "school",
+       "schoolNo": 44,
+       "note": "",
+       "synant": {
+        "syn": [
+         "convey",
+         "voice",
+         "articulate"
+        ],
+        "ant": [
+         "conceal",
+         "suppress"
+        ]
+       },
+       "sent": "This aspect of the subscription economy is more popular among younger generations, as they enjoy expressing their uniqueness and discovering valuable content and services that fit with their individual tastes.",
+       "sentKo": "구독 경제의 이러한 측면은 젊은 세대가 그들의 고유함을 표현하고, 젊은 세대의 개별적 취향에 부합하는 가치 있는 콘텐츠와 서비스들을 발견하는 것을 즐김에 따라, 젊은 세대 사이에 더욱 인기가 있다.",
+       "sentId": "S25",
+       "sentPage": 47,
+       "match": "expressing"
+      },
+      {
+       "en": "uniqueness",
+       "ko": "고유성",
+       "src": "school",
+       "schoolNo": 45,
+       "note": "= distinctiveness",
+       "synant": {
+        "syn": [
+         "distinctiveness",
+         "individuality",
+         "originality"
+        ],
+        "ant": [
+         "sameness",
+         "conformity"
+        ]
+       },
+       "sent": "This aspect of the subscription economy is more popular among younger generations, as they enjoy expressing their uniqueness and discovering valuable content and services that fit with their individual tastes.",
+       "sentKo": "구독 경제의 이러한 측면은 젊은 세대가 그들의 고유함을 표현하고, 젊은 세대의 개별적 취향에 부합하는 가치 있는 콘텐츠와 서비스들을 발견하는 것을 즐김에 따라, 젊은 세대 사이에 더욱 인기가 있다.",
+       "sentId": "S25",
+       "sentPage": 47,
+       "match": "uniqueness"
+      },
+      {
+       "en": "fit with ~",
+       "ko": "~에 맞다, ~와 조화를 이루다",
+       "src": "school",
+       "schoolNo": 46,
+       "note": "",
+       "synant": {
+        "syn": [
+         "match",
+         "suit",
+         "go with",
+         "harmonize with"
+        ],
+        "ant": [
+         "clash with"
+        ]
+       },
+       "sent": "This aspect of the subscription economy is more popular among younger generations, as they enjoy expressing their uniqueness and discovering valuable content and services that fit with their individual tastes.",
+       "sentKo": "구독 경제의 이러한 측면은 젊은 세대가 그들의 고유함을 표현하고, 젊은 세대의 개별적 취향에 부합하는 가치 있는 콘텐츠와 서비스들을 발견하는 것을 즐김에 따라, 젊은 세대 사이에 더욱 인기가 있다.",
+       "sentId": "S25",
+       "sentPage": 47,
+       "match": "fit with"
+      },
+      {
+       "en": "valuable",
+       "ko": "귀중한",
+       "src": "school",
+       "schoolNo": 47,
+       "note": "",
+       "synant": {
+        "syn": [
+         "precious",
+         "worthwhile",
+         "of great worth"
+        ],
+        "ant": [
+         "worthless",
+         "trivial"
+        ]
+       },
+       "sent": "This aspect of the subscription economy is more popular among younger generations, as they enjoy expressing their uniqueness and discovering valuable content and services that fit with their individual tastes.",
+       "sentKo": "구독 경제의 이러한 측면은 젊은 세대가 그들의 고유함을 표현하고, 젊은 세대의 개별적 취향에 부합하는 가치 있는 콘텐츠와 서비스들을 발견하는 것을 즐김에 따라, 젊은 세대 사이에 더욱 인기가 있다.",
+       "sentId": "S25",
+       "sentPage": 47,
+       "match": "valuable"
+      },
+      {
+       "en": "cosmetic",
+       "ko": "화장품",
+       "src": "school",
+       "schoolNo": 48,
+       "note": "",
+       "synant": {
+        "syn": [
+         "makeup",
+         "beauty product"
+        ],
+        "ant": []
+       },
+       "sent": "A popular example that has gained attention is the cosmetics subscription service.",
+       "sentKo": "주목받고 있는 인기 사례는 화장품 구독 서비스이다.",
+       "sentId": "S26",
+       "sentPage": 47,
+       "match": "cosmetics"
+      },
+      {
+       "en": "stand out",
+       "ko": "두드러지다 (돋보이다· 눈에 띄다)",
+       "src": "school",
+       "schoolNo": 49,
+       "note": "= be noticeable, be distinctive ↔ blend in",
+       "synant": {
+        "syn": [
+         "be noticeable",
+         "be distinctive",
+         "catch the eye",
+         "be conspicuous"
+        ],
+        "ant": [
+         "blend in",
+         "fade into the background",
+         "be inconspicuous"
+        ]
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "stands out"
+      },
+      {
+       "en": "thoroughly",
+       "ko": "철저히, 대단히",
+       "src": "school",
+       "schoolNo": 50,
+       "note": "",
+       "synant": {
+        "syn": [
+         "completely",
+         "fully",
+         "exhaustively"
+        ],
+        "ant": [
+         "superficially",
+         "partially"
+        ]
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "thoroughly"
+      },
+      {
+       "en": "analyze",
+       "ko": "분석하다",
+       "src": "school",
+       "schoolNo": 51,
+       "note": "",
+       "synant": {
+        "syn": [
+         "examine",
+         "dissect",
+         "break down"
+        ],
+        "ant": []
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "analyzing"
+      },
+      {
+       "en": "current",
+       "ko": "현재의",
+       "src": "school",
+       "schoolNo": 52,
+       "note": "",
+       "synant": {
+        "syn": [
+         "present",
+         "existing",
+         "up-to-date"
+        ],
+        "ant": [
+         "past",
+         "former",
+         "outdated"
+        ]
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "current"
+      },
+      {
+       "en": "specialized",
+       "ko": "전문화된",
+       "src": "school",
+       "schoolNo": 53,
+       "note": "",
+       "synant": {
+        "syn": [
+         "dedicated",
+         "niche",
+         "expert"
+        ],
+        "ant": [
+         "general",
+         "all-purpose"
+        ]
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "specialized"
+      },
+      {
+       "en": "recommendation",
+       "ko": "추천, 권고",
+       "src": "school",
+       "schoolNo": 54,
+       "note": "",
+       "synant": {
+        "syn": [
+         "suggestion",
+         "endorsement",
+         "referral"
+        ],
+        "ant": [
+         "discouragement"
+        ]
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "recommendations"
+      },
+      {
+       "en": "manufacture",
+       "ko": "제조; 제조하다",
+       "src": "school",
+       "schoolNo": 55,
+       "note": "",
+       "synant": {
+        "syn": [
+         "produce",
+         "make",
+         "fabricate"
+        ],
+        "ant": []
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "manufacturing"
+      },
+      {
+       "en": "address",
+       "ko": "다루다, 처리하다",
+       "src": "school",
+       "schoolNo": 56,
+       "note": "= deal with, tackle, handle",
+       "synant": {
+        "syn": [
+         "deal with",
+         "tackle",
+         "handle",
+         "cope with",
+         "attend to",
+         "take on"
+        ],
+        "ant": [
+         "ignore",
+         "neglect",
+         "avoid"
+        ]
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "address"
+      },
+      {
+       "en": "concern",
+       "ko": "걱정, 우려",
+       "src": "school",
+       "schoolNo": 57,
+       "note": "",
+       "synant": {
+        "syn": [
+         "worry",
+         "anxiety",
+         "apprehension"
+        ],
+        "ant": [
+         "relief",
+         "assurance"
+        ]
+       },
+       "sent": "It stands out by thoroughly analyzing customers’ current skin conditions and providing specialized recommendations, including manufacturing cosmetics created to address each individual’s unique skin concerns.",
+       "sentKo": "그것은 소비자의 현재 피부 상태를 철저하게 분석하고 개개인의 고유한 피부 고민을 해결하기 위해 만들어진 화장품 제조를 포함한 전문적인 추천을 제공하는 것이 돋보인다.",
+       "sentId": "S27",
+       "sentPage": 47,
+       "match": "concerns"
+      },
+      {
+       "en": "to come to the point",
+       "ko": "요점을 말하자면",
+       "src": "school",
+       "schoolNo": 58,
+       "note": "ex) To come to the point, we need a new plan.",
+       "synant": {
+        "syn": [
+         "to put it simply",
+         "in short",
+         "in a word"
+        ],
+        "ant": []
+       },
+       "sent": "To come to the point, consumers receive a personalized experience that prioritizes their individual skin conditions, rather than a uniform purchasing process.",
+       "sentKo": "요점을 말하자면, 소비자들은 획일화된 구매 과정 대신에, 그들 개인의 피부 조건을 우선시하는 개별화된 경험을 얻는다.",
+       "sentId": "S28",
+       "sentPage": 47,
+       "match": "To come to the point"
+      },
+      {
+       "en": "uniform",
+       "ko": "획일적인",
+       "src": "school",
+       "schoolNo": 59,
+       "note": "= standardized, identical ↔ diverse, customized",
+       "synant": {
+        "syn": [
+         "standardized",
+         "identical",
+         "homogeneous",
+         "consistent"
+        ],
+        "ant": [
+         "diverse",
+         "customized",
+         "varied",
+         "individualized"
+        ]
+       },
+       "sent": "To come to the point, consumers receive a personalized experience that prioritizes their individual skin conditions, rather than a uniform purchasing process.",
+       "sentKo": "요점을 말하자면, 소비자들은 획일화된 구매 과정 대신에, 그들 개인의 피부 조건을 우선시하는 개별화된 경험을 얻는다.",
+       "sentId": "S28",
+       "sentPage": 47,
+       "match": "uniform"
+      },
+      {
+       "en": "purchase",
+       "ko": "구매하다",
+       "src": "school",
+       "schoolNo": 60,
+       "note": "",
+       "synant": {
+        "syn": [
+         "buy",
+         "acquire",
+         "procure"
+        ],
+        "ant": [
+         "sell",
+         "return"
+        ]
+       },
+       "sent": "To come to the point, consumers receive a personalized experience that prioritizes their individual skin conditions, rather than a uniform purchasing process.",
+       "sentKo": "요점을 말하자면, 소비자들은 획일화된 구매 과정 대신에, 그들 개인의 피부 조건을 우선시하는 개별화된 경험을 얻는다.",
+       "sentId": "S28",
+       "sentPage": 47,
+       "match": "purchasing"
+      }
+     ]
+    },
+    {
+     "tag": "교과서 48쪽 (13개)",
+     "words": [
+      {
+       "en": "furthermore",
+       "ko": "게다가, 더군다나",
+       "src": "school",
+       "schoolNo": 61,
+       "note": "= moreover, besides",
+       "synant": {
+        "syn": [
+         "moreover",
+         "besides",
+         "in addition",
+         "what is more"
+        ],
+        "ant": [
+         "however",
+         "nevertheless"
+        ]
+       },
+       "sent": "Furthermore, consumers appreciate flexibility and convenience.",
+       "sentKo": "게다가, 소비자들은 유연성과 편의성을 높이 평가한다.",
+       "sentId": "S29",
+       "sentPage": 48,
+       "match": "Furthermore"
+      },
+      {
+       "en": "appreciate",
+       "ko": "가치를 인정하다, 감사하다",
+       "src": "school",
+       "schoolNo": 62,
+       "note": "= value, recognize ↔ disregard, ignore / appreciation n. 감사, 감상, 진가를 알아봄",
+       "synant": {
+        "syn": [
+         "value",
+         "recognize",
+         "prize",
+         "esteem",
+         "be grateful for"
+        ],
+        "ant": [
+         "disregard",
+         "ignore",
+         "undervalue",
+         "dismiss"
+        ]
+       },
+       "sent": "Furthermore, consumers appreciate flexibility and convenience.",
+       "sentKo": "게다가, 소비자들은 유연성과 편의성을 높이 평가한다.",
+       "sentId": "S29",
+       "sentPage": 48,
+       "match": "appreciate"
+      },
+      {
+       "en": "flexibility",
+       "ko": "유연성",
+       "src": "school",
+       "schoolNo": 63,
+       "note": "",
+       "synant": {
+        "syn": [
+         "adaptability",
+         "versatility"
+        ],
+        "ant": [
+         "rigidity",
+         "inflexibility"
+        ]
+       },
+       "sent": "Furthermore, consumers appreciate flexibility and convenience.",
+       "sentKo": "게다가, 소비자들은 유연성과 편의성을 높이 평가한다.",
+       "sentId": "S29",
+       "sentPage": 48,
+       "match": "flexibility"
+      },
+      {
+       "en": "convenience",
+       "ko": "편의성",
+       "src": "school",
+       "schoolNo": 64,
+       "note": "",
+       "synant": {
+        "syn": [
+         "ease",
+         "handiness",
+         "accessibility"
+        ],
+        "ant": [
+         "inconvenience",
+         "hassle"
+        ]
+       },
+       "sent": "Moreover, subscription services are made easily accessible by online platforms, enhancing consumers’ convenience.",
+       "sentKo": "게다가, 구독 서비스는 온라인 플랫폼을 통해 쉽게 접근할 수 있게 되어 소비자들의 편의를 증진시킨다.",
+       "sentId": "S33",
+       "sentPage": 48,
+       "match": "convenience"
+      },
+      {
+       "en": "fixed cost",
+       "ko": "고정값",
+       "src": "school",
+       "schoolNo": 65,
+       "note": "",
+       "synant": {
+        "syn": [
+         "set price",
+         "flat rate"
+        ],
+        "ant": [
+         "variable cost"
+        ]
+       },
+       "sent": "In some subscription models, consumers can experience a variety of products or services for a fixed cost.",
+       "sentKo": "일부 구독 모델에서는, 소비자들이 고정된 비용으로 다양한 제품과 서비스를 경험할 수 있다.",
+       "sentId": "S30",
+       "sentPage": 48,
+       "match": "fixed cost"
+      },
+      {
+       "en": "adjust",
+       "ko": "조정하다",
+       "src": "school",
+       "schoolNo": 66,
+       "note": "= modify, change",
+       "synant": {
+        "syn": [
+         "modify",
+         "change",
+         "adapt",
+         "tune",
+         "fine-tune"
+        ],
+        "ant": [
+         "fix",
+         "maintain"
+        ]
+       },
+       "sent": "In other models, they can flexibly adjust subscription fees by choosing only the necessary services or products when needed.",
+       "sentKo": "다른 모델에서는, 필요할 때 필요한 서비스나 제품만 선택하여 구독 요금을 유연하게 조정할 수 있다.",
+       "sentId": "S31",
+       "sentPage": 48,
+       "match": "adjust"
+      },
+      {
+       "en": "fee",
+       "ko": "요금, 수수료",
+       "src": "school",
+       "schoolNo": 67,
+       "note": "",
+       "synant": {
+        "syn": [
+         "charge",
+         "rate",
+         "payment"
+        ],
+        "ant": []
+       },
+       "sent": "In other models, they can flexibly adjust subscription fees by choosing only the necessary services or products when needed.",
+       "sentKo": "다른 모델에서는, 필요할 때 필요한 서비스나 제품만 선택하여 구독 요금을 유연하게 조정할 수 있다.",
+       "sentId": "S31",
+       "sentPage": 48,
+       "match": "fees"
+      },
+      {
+       "en": "set price",
+       "ko": "고정값",
+       "src": "school",
+       "schoolNo": 68,
+       "note": "",
+       "synant": {
+        "syn": [
+         "fixed cost",
+         "flat fee"
+        ],
+        "ant": [
+         "variable pricing"
+        ]
+       },
+       "sent": "This means they can either enjoy a range of offerings for a set price or save money by selecting only what they really need.",
+       "sentKo": "이것은 정해진 가격으로 다양한 제공을 즐길 수도 있고, 그들이 실제 필요한 것만 선택함으로써 돈을 절약할 수도 있음을 의미한다.",
+       "sentId": "S32",
+       "sentPage": 48,
+       "match": "set price"
+      },
+      {
+       "en": "accessible",
+       "ko": "접근 가능한",
+       "src": "school",
+       "schoolNo": 69,
+       "note": "= available, easy to reach/use ↔ inaccessible",
+       "synant": {
+        "syn": [
+         "available",
+         "easy to reach",
+         "reachable",
+         "obtainable",
+         "at hand"
+        ],
+        "ant": [
+         "inaccessible",
+         "unavailable",
+         "off-limits"
+        ]
+       },
+       "sent": "Moreover, subscription services are made easily accessible by online platforms, enhancing consumers’ convenience.",
+       "sentKo": "게다가, 구독 서비스는 온라인 플랫폼을 통해 쉽게 접근할 수 있게 되어 소비자들의 편의를 증진시킨다.",
+       "sentId": "S33",
+       "sentPage": 48,
+       "match": "accessible"
+      },
+      {
+       "en": "platform",
+       "ko": "플랫폼 (특정 서비스나 활동이 이루어지는 기반)",
+       "src": "school",
+       "schoolNo": 70,
+       "note": "digital platform / online platform / streaming platform",
+       "synant": {
+        "syn": [
+         "service",
+         "network",
+         "foundation"
+        ],
+        "ant": []
+       },
+       "sent": "Moreover, subscription services are made easily accessible by online platforms, enhancing consumers’ convenience.",
+       "sentKo": "게다가, 구독 서비스는 온라인 플랫폼을 통해 쉽게 접근할 수 있게 되어 소비자들의 편의를 증진시킨다.",
+       "sentId": "S33",
+       "sentPage": 48,
+       "match": "platforms"
+      },
+      {
+       "en": "enhance",
+       "ko": "향상시키다",
+       "src": "school",
+       "schoolNo": 71,
+       "note": "= improve, strengthen ↔ weaken",
+       "synant": {
+        "syn": [
+         "improve",
+         "strengthen",
+         "boost",
+         "heighten",
+         "upgrade"
+        ],
+        "ant": [
+         "weaken",
+         "diminish",
+         "undermine",
+         "impair"
+        ]
+       },
+       "sent": "Moreover, subscription services are made easily accessible by online platforms, enhancing consumers’ convenience.",
+       "sentKo": "게다가, 구독 서비스는 온라인 플랫폼을 통해 쉽게 접근할 수 있게 되어 소비자들의 편의를 증진시킨다.",
+       "sentId": "S33",
+       "sentPage": 48,
+       "match": "enhancing"
+      },
+      {
+       "en": "device",
+       "ko": "장치, 기기",
+       "src": "school",
+       "schoolNo": 72,
+       "note": "",
+       "synant": {
+        "syn": [
+         "gadget",
+         "appliance",
+         "equipment"
+        ],
+        "ant": []
+       },
+       "sent": "If they wish to change their device model, they can do so.",
+       "sentKo": "만약 그들이 그들의 기기 모델을 변경하기를 원하면, 그렇게 할 수 있다.",
+       "sentId": "S35",
+       "sentPage": 48,
+       "match": "device"
+      },
+      {
+       "en": "latest",
+       "ko": "(가장) 최신의",
+       "src": "school",
+       "schoolNo": 73,
+       "note": "",
+       "synant": {
+        "syn": [
+         "newest",
+         "most up-to-date"
+        ],
+        "ant": [
+         "oldest",
+         "outdated"
+        ]
+       },
+       "sent": "Whoever desires an upgrade can get it and experience the latest models.",
+       "sentKo": "업그레이드를 원하는 사람들은 누구든지 받을 수 있고 최신 모델을 경험할 수 있다.",
+       "sentId": "S36",
+       "sentPage": 48,
+       "match": "latest"
+      }
+     ]
+    },
+    {
+     "tag": "교과서 49쪽 (13개)",
+     "words": [
+      {
+       "en": "drive",
+       "ko": "~를 촉진시키다, 불러오다",
+       "src": "school",
+       "schoolNo": 74,
+       "note": "",
+       "synant": {
+        "syn": [
+         "fuel",
+         "propel",
+         "spur",
+         "power"
+        ],
+        "ant": [
+         "hinder",
+         "curb"
+        ]
+       },
+       "sent": "Online platforms drive the subscription economy",
+       "sentKo": "온라인 플랫폼들이 구독 경제를 구동한다",
+       "sentId": "소제목",
+       "sentPage": 49,
+       "match": "drive",
+       "clozeEligible": false
+      },
+      {
+       "en": "various",
+       "ko": "다양한",
+       "src": "school",
+       "schoolNo": 75,
+       "note": "= diverse, a variety of ↔ uniform, limited",
+       "synant": {
+        "syn": [
+         "diverse",
+         "a variety of",
+         "assorted",
+         "manifold",
+         "wide-ranging"
+        ],
+        "ant": [
+         "uniform",
+         "limited",
+         "identical",
+         "homogeneous"
+        ]
+       },
+       "sent": "With the development of various digital devices centered on smartphones, consumers have been able to do numerous things with great ease.",
+       "sentKo": "스마트폰을 중심으로 한 다양한 디지털 기기의 발전과 함께 소비자들은 많은 것들을 아주 쉽게 할 수 있게 되었다.",
+       "sentId": "S37",
+       "sentPage": 49,
+       "match": "various"
+      },
+      {
+       "en": "center on",
+       "ko": "~에 초점을 맞추다",
+       "src": "school",
+       "schoolNo": 76,
+       "note": "",
+       "synant": {
+        "syn": [
+         "focus on",
+         "revolve around",
+         "concentrate on"
+        ],
+        "ant": [
+         "stray from"
+        ]
+       },
+       "sent": "With the development of various digital devices centered on smartphones, consumers have been able to do numerous things with great ease.",
+       "sentKo": "스마트폰을 중심으로 한 다양한 디지털 기기의 발전과 함께 소비자들은 많은 것들을 아주 쉽게 할 수 있게 되었다.",
+       "sentId": "S37",
+       "sentPage": 49,
+       "match": "centered on"
+      },
+      {
+       "en": "numerous",
+       "ko": "많은",
+       "src": "school",
+       "schoolNo": 77,
+       "note": "",
+       "synant": {
+        "syn": [
+         "many",
+         "countless",
+         "myriad"
+        ],
+        "ant": [
+         "few",
+         "scarce"
+        ]
+       },
+       "sent": "With the development of various digital devices centered on smartphones, consumers have been able to do numerous things with great ease.",
+       "sentKo": "스마트폰을 중심으로 한 다양한 디지털 기기의 발전과 함께 소비자들은 많은 것들을 아주 쉽게 할 수 있게 되었다.",
+       "sentId": "S37",
+       "sentPage": 49,
+       "match": "numerous"
+      },
+      {
+       "en": "with ease",
+       "ko": "쉽게",
+       "src": "school",
+       "schoolNo": 78,
+       "note": "",
+       "synant": {
+        "syn": [
+         "easily",
+         "effortlessly",
+         "readily"
+        ],
+        "ant": [
+         "with difficulty"
+        ]
+       },
+       "sent": "With the development of various digital devices centered on smartphones, consumers have been able to do numerous things with great ease.",
+       "sentKo": "스마트폰을 중심으로 한 다양한 디지털 기기의 발전과 함께 소비자들은 많은 것들을 아주 쉽게 할 수 있게 되었다.",
+       "sentId": "S37",
+       "sentPage": 49,
+       "match": "with great ease"
+      },
+      {
+       "en": "have no choice but to V",
+       "ko": "~할 수밖에 없다",
+       "src": "school",
+       "schoolNo": 79,
+       "note": "= have no option but to V = have no alternative but to V = cannot help but V",
+       "synant": {
+        "syn": [
+         "have no option but to V",
+         "have no alternative but to V",
+         "cannot help but V",
+         "be forced to V",
+         "be compelled to V"
+        ],
+        "ant": [
+         "be free to V"
+        ]
+       },
+       "sent": "In the past, people had no choice but to go to the theater or purchase the videos they wanted to watch.",
+       "sentKo": "과거에는, 사람들이 영화관에 가거나, 그들이 시청하기 원하는 비디오들을 구매할 수 밖에 없었다.",
+       "sentId": "S38",
+       "sentPage": 49,
+       "match": "had no choice but to go to"
+      },
+      {
+       "en": "a (vast) selection of",
+       "ko": "매우 다양한, 아주 많은",
+       "src": "school",
+       "schoolNo": 80,
+       "note": "",
+       "synant": {
+        "syn": [
+         "a wide range of",
+         "an extensive array of"
+        ],
+        "ant": [
+         "a limited choice of"
+        ]
+       },
+       "sent": "Today, whoever wants to watch a movie can access online media subscription platforms and enjoy a vast selection of movies on their smartphones or other digital devices.",
+       "sentKo": "오늘날에는, 영화 시청을 원하는 사람들은 누구나 온라인 미디어 구독 플랫폼에 접속해서 그들의 스마트폰에서 또는 다른 디지털 기기에서 엄청난 양의 영화를 즐길 수 있다.",
+       "sentId": "S39",
+       "sentPage": 49,
+       "match": "selection of"
+      },
+      {
+       "en": "algorithm",
+       "ko": "알고리즘",
+       "src": "school",
+       "schoolNo": 81,
+       "note": "",
+       "synant": {
+        "syn": [
+         "computational procedure"
+        ],
+        "ant": []
+       },
+       "sent": "By applying AI and big data algorithm technology, companies identify consumers’ needs, tastes, and consumption patterns.",
+       "sentKo": "인공지능과 빅데이터 알고리즘 기술을 적용하여, 기업들은 고객들의 요구, 기호, 소비 패턴들을 확인한다.",
+       "sentId": "S41",
+       "sentPage": 49,
+       "match": "algorithm"
+      },
+      {
+       "en": "identify",
+       "ko": "v. 확인하다, 식별하다, 알아내다",
+       "src": "school",
+       "schoolNo": 82,
+       "note": "identification n. 식별·확인·신원 확인 / identity n. 정체성, 신원 / identical a. 동일한 / identify the problem → 문제를 파악하다 / identification of the cause → 원인의 파악 / identity theft → 신원 도용 / cultural identity → 문화적 정체성",
+       "synant": {
+        "syn": [
+         "pinpoint",
+         "detect",
+         "recognize"
+        ],
+        "ant": [
+         "confuse",
+         "overlook"
+        ]
+       },
+       "sent": "By applying AI and big data algorithm technology, companies identify consumers’ needs, tastes, and consumption patterns.",
+       "sentKo": "인공지능과 빅데이터 알고리즘 기술을 적용하여, 기업들은 고객들의 요구, 기호, 소비 패턴들을 확인한다.",
+       "sentId": "S41",
+       "sentPage": 49,
+       "match": "identify"
+      },
+      {
+       "en": "in turn",
+       "ko": "결국, 차례로",
+       "src": "school",
+       "schoolNo": 83,
+       "note": "",
+       "synant": {
+        "syn": [
+         "consequently",
+         "as a result",
+         "successively"
+        ],
+        "ant": []
+       },
+       "sent": "People appreciate having diverse choices and customization, which in turn enhances their satisfaction.",
+       "sentKo": "사람들은 다양한 선택과 맞춤화를 환영하며 이는 결과적으로 그들의 만족을 증진시킨다.",
+       "sentId": "S42",
+       "sentPage": 49,
+       "match": "in turn"
+      },
+      {
+       "en": "satisfaction",
+       "ko": "만족(감), 흡족",
+       "src": "school",
+       "schoolNo": 84,
+       "note": "= contentment",
+       "synant": {
+        "syn": [
+         "contentment",
+         "fulfillment",
+         "gratification"
+        ],
+        "ant": [
+         "dissatisfaction",
+         "frustration"
+        ]
+       },
+       "sent": "Services, such as suggesting personalized clothing styles based on customers’ purchase history or recommending videos that match their movie and video viewing history, bring them great satisfaction.",
+       "sentKo": "소비자의 구매 기록에 기반한 개인 맞춤화된 의류 스타일 제안이나, 그들의 영화 및 비디오 시청 기록과 부합하는 비디오 추천과 같은 서비스는 그들에게 커다란 만족을 가져다준다.",
+       "sentId": "S43",
+       "sentPage": 49,
+       "match": "satisfaction"
+      },
+      {
+       "en": "recommend",
+       "ko": "추천하다",
+       "src": "school",
+       "schoolNo": 85,
+       "note": "",
+       "synant": {
+        "syn": [
+         "suggest",
+         "advise",
+         "endorse"
+        ],
+        "ant": [
+         "discourage",
+         "advise against"
+        ]
+       },
+       "sent": "Services, such as suggesting personalized clothing styles based on customers’ purchase history or recommending videos that match their movie and video viewing history, bring them great satisfaction.",
+       "sentKo": "소비자의 구매 기록에 기반한 개인 맞춤화된 의류 스타일 제안이나, 그들의 영화 및 비디오 시청 기록과 부합하는 비디오 추천과 같은 서비스는 그들에게 커다란 만족을 가져다준다.",
+       "sentId": "S43",
+       "sentPage": 49,
+       "match": "recommending"
+      },
+      {
+       "en": "match",
+       "ko": "어울리다, 적수가 되다",
+       "src": "school",
+       "schoolNo": 86,
+       "note": "",
+       "synant": {
+        "syn": [
+         "suit",
+         "fit",
+         "correspond to"
+        ],
+        "ant": [
+         "clash",
+         "differ"
+        ]
+       },
+       "sent": "Services, such as suggesting personalized clothing styles based on customers’ purchase history or recommending videos that match their movie and video viewing history, bring them great satisfaction.",
+       "sentKo": "소비자의 구매 기록에 기반한 개인 맞춤화된 의류 스타일 제안이나, 그들의 영화 및 비디오 시청 기록과 부합하는 비디오 추천과 같은 서비스는 그들에게 커다란 만족을 가져다준다.",
+       "sentId": "S43",
+       "sentPage": 49,
+       "match": "match"
+      }
+     ]
+    },
+    {
+     "tag": "교과서 50쪽 (16개)",
+     "words": [
+      {
+       "en": "limitation",
+       "ko": "제한, 제약",
+       "src": "school",
+       "schoolNo": 87,
+       "note": "= restriction, constraint",
+       "synant": {
+        "syn": [
+         "restriction",
+         "constraint",
+         "drawback",
+         "shortcoming",
+         "downside"
+        ],
+        "ant": [
+         "strength",
+         "advantage"
+        ]
+       },
+       "sent": "Despite the potential limitations of subscription services, they have become deeply embedded in our lives and more and more businesses are jumping onto the subscription economy model.",
+       "sentKo": "구독 서비스들의 잠재적 제한점들에도 불구하고, 그것은 우리의 삶에 깊숙이 자리 잡고 있으며 더욱더 많은 사업이 구독 경제 모델에 올라타고 있다.",
+       "sentId": "S56",
+       "sentPage": 51,
+       "match": "limitations"
+      },
+      {
+       "en": "potential",
+       "ko": "잠재력",
+       "src": "school",
+       "schoolNo": 88,
+       "note": "",
+       "synant": {
+        "syn": [
+         "possibility",
+         "capacity",
+         "promise"
+        ],
+        "ant": []
+       },
+       "sent": "One concern is the potential for overconsumption.",
+       "sentKo": "한 가지 우려 사항은 과소비 가능성이다.",
+       "sentId": "S45",
+       "sentPage": 50,
+       "match": "potential"
+      },
+      {
+       "en": "overconsumption",
+       "ko": "소비 과잉",
+       "src": "school",
+       "schoolNo": 89,
+       "note": "",
+       "synant": {
+        "syn": [
+         "excessive consumption",
+         "overspending"
+        ],
+        "ant": [
+         "moderation",
+         "restraint"
+        ]
+       },
+       "sent": "Related to the concern of overconsumption is the financial burden that subscriptions can create.",
+       "sentKo": "과소비의 우려와 관련된 것으로 구독이 창출할 수 있는 금융 부담이 있다.",
+       "sentId": "S49",
+       "sentPage": 50,
+       "match": "overconsumption"
+      },
+      {
+       "en": "sign up for",
+       "ko": "~에 가입하다, 구독하다",
+       "src": "school",
+       "schoolNo": 90,
+       "note": "= register for, enroll in",
+       "synant": {
+        "syn": [
+         "register for",
+         "enroll in",
+         "subscribe to",
+         "join"
+        ],
+        "ant": [
+         "cancel",
+         "unsubscribe",
+         "opt out"
+        ]
+       },
+       "sent": "The convenience and accessibility of the subscription model make it easy for consumers to sign up for multiple services and use a lot of content or products.",
+       "sentKo": "구독 모델의 편리성과 접근성은 소비자들이 복수의 서비스를 계약하고 많은 콘텐츠나 제품을 사용하는 것을 쉽게 만든다.",
+       "sentId": "S46",
+       "sentPage": 50,
+       "match": "sign up for"
+      },
+      {
+       "en": "result in",
+       "ko": "~을 초래하다, 결과적으로 ~가 되다",
+       "src": "school",
+       "schoolNo": 91,
+       "note": "= lead to, bring about",
+       "synant": {
+        "syn": [
+         "lead to",
+         "bring about",
+         "give rise to",
+         "cause"
+        ],
+        "ant": [
+         "result from ~",
+         "stem from ~"
+        ]
+       },
+       "sent": "This can result in excessive consumption and using more subscription services than actually needed.",
+       "sentKo": "이것은 과도한 소비와 실제로 필요한 것보다 많은 구독 서비스 사용을 야기할 수 있다.",
+       "sentId": "S47",
+       "sentPage": 50,
+       "match": "result in"
+      },
+      {
+       "en": "multiple",
+       "ko": "많은, 다수의",
+       "src": "school",
+       "schoolNo": 92,
+       "note": "= numerous",
+       "synant": {
+        "syn": [
+         "numerous",
+         "several",
+         "various",
+         "manifold"
+        ],
+        "ant": [
+         "single",
+         "sole"
+        ]
+       },
+       "sent": "While the cost of individual subscriptions may seem affordable, subscribing to multiple services can add up quickly.",
+       "sentKo": "개별 구독 비용은 감당할 수 있어 보일 수 있지만, 복수의 서비스를 구독하는 것은 비용이 빠르게 증가할 수 있다.",
+       "sentId": "S50",
+       "sentPage": 50,
+       "match": "multiple"
+      },
+      {
+       "en": "excessive",
+       "ko": "지나친, 과도한",
+       "src": "school",
+       "schoolNo": 93,
+       "note": "= extreme ↔ moderate",
+       "synant": {
+        "syn": [
+         "extreme",
+         "exorbitant",
+         "undue",
+         "immoderate"
+        ],
+        "ant": [
+         "moderate",
+         "modest",
+         "restrained"
+        ]
+       },
+       "sent": "This can result in excessive consumption and using more subscription services than actually needed.",
+       "sentKo": "이것은 과도한 소비와 실제로 필요한 것보다 많은 구독 서비스 사용을 야기할 수 있다.",
+       "sentId": "S47",
+       "sentPage": 50,
+       "match": "excessive"
+      },
+      {
+       "en": "crucial",
+       "ko": "중요한",
+       "src": "school",
+       "schoolNo": 94,
+       "note": "= important, essential, vital ↔ insignificant, trivial",
+       "synant": {
+        "syn": [
+         "important",
+         "essential",
+         "vital",
+         "critical",
+         "pivotal",
+         "key"
+        ],
+        "ant": [
+         "insignificant",
+         "trivial",
+         "minor",
+         "negligible"
+        ]
+       },
+       "sent": "It is crucial to subscribe only to services that are truly necessary and avoid subscribing to similar services.",
+       "sentKo": "진정으로 필요한 서비스들만 구독하고 유사한 서비스들을 구독하는 것을 피하는 것이 매우 중요하다.",
+       "sentId": "S48",
+       "sentPage": 50,
+       "match": "crucial"
+      },
+      {
+       "en": "financial",
+       "ko": "금융의, 재정의",
+       "src": "school",
+       "schoolNo": 95,
+       "note": "",
+       "synant": {
+        "syn": [
+         "monetary",
+         "fiscal"
+        ],
+        "ant": []
+       },
+       "sent": "It is important to carefully consider the costs of these subscriptions to avoid financial strain.",
+       "sentKo": "재정적 부담을 피하기 위해 이들 구독의 비용을 신중하게 고려하는 것이 중요하다.",
+       "sentId": "S51",
+       "sentPage": 50,
+       "match": "financial"
+      },
+      {
+       "en": "burden",
+       "ko": "부담, 짐",
+       "src": "school",
+       "schoolNo": 96,
+       "note": "",
+       "synant": {
+        "syn": [
+         "load",
+         "weight",
+         "strain"
+        ],
+        "ant": [
+         "relief",
+         "help"
+        ]
+       },
+       "sent": "Related to the concern of overconsumption is the financial burden that subscriptions can create.",
+       "sentKo": "과소비의 우려와 관련된 것으로 구독이 창출할 수 있는 금융 부담이 있다.",
+       "sentId": "S49",
+       "sentPage": 50,
+       "match": "burden"
+      },
+      {
+       "en": "affordable",
+       "ko": "감당할 수 있는",
+       "src": "school",
+       "schoolNo": 97,
+       "note": "",
+       "synant": {
+        "syn": [
+         "reasonable",
+         "inexpensive",
+         "budget-friendly"
+        ],
+        "ant": [
+         "costly",
+         "prohibitive"
+        ]
+       },
+       "sent": "While the cost of individual subscriptions may seem affordable, subscribing to multiple services can add up quickly.",
+       "sentKo": "개별 구독 비용은 감당할 수 있어 보일 수 있지만, 복수의 서비스를 구독하는 것은 비용이 빠르게 증가할 수 있다.",
+       "sentId": "S50",
+       "sentPage": 50,
+       "match": "affordable"
+      },
+      {
+       "en": "add up",
+       "ko": "더하다",
+       "src": "school",
+       "schoolNo": 98,
+       "note": "",
+       "synant": {
+        "syn": [
+         "accumulate",
+         "mount up",
+         "total"
+        ],
+        "ant": []
+       },
+       "sent": "While the cost of individual subscriptions may seem affordable, subscribing to multiple services can add up quickly.",
+       "sentKo": "개별 구독 비용은 감당할 수 있어 보일 수 있지만, 복수의 서비스를 구독하는 것은 비용이 빠르게 증가할 수 있다.",
+       "sentId": "S50",
+       "sentPage": 50,
+       "match": "add up"
+      },
+      {
+       "en": "consider",
+       "ko": "고려하다",
+       "src": "school",
+       "schoolNo": 99,
+       "note": "",
+       "synant": {
+        "syn": [
+         "take into account",
+         "weigh",
+         "contemplate"
+        ],
+        "ant": [
+         "ignore",
+         "dismiss"
+        ]
+       },
+       "sent": "Although the subscription economy offers many advantages, there are also some disadvantages to consider.",
+       "sentKo": "비록 구독 경제가 많은 장점을 제공하지만, 또한 고려해야 할 일부 단점들도 있다.",
+       "sentId": "S44",
+       "sentPage": 50,
+       "match": "consider"
+      },
+      {
+       "en": "strain",
+       "ko": "부담, 압박",
+       "src": "school",
+       "schoolNo": 100,
+       "note": "",
+       "synant": {
+        "syn": [
+         "pressure",
+         "stress",
+         "tension"
+        ],
+        "ant": [
+         "ease",
+         "relief"
+        ]
+       },
+       "sent": "It is important to carefully consider the costs of these subscriptions to avoid financial strain.",
+       "sentKo": "재정적 부담을 피하기 위해 이들 구독의 비용을 신중하게 고려하는 것이 중요하다.",
+       "sentId": "S51",
+       "sentPage": 50,
+       "match": "strain"
+      },
+      {
+       "en": "cancel",
+       "ko": "취소하다",
+       "src": "school",
+       "schoolNo": 101,
+       "note": "= call off",
+       "synant": {
+        "syn": [
+         "call off",
+         "terminate",
+         "revoke",
+         "discontinue"
+        ],
+        "ant": [
+         "continue",
+         "renew",
+         "subscribe"
+        ]
+       },
+       "sent": "Regularly reviewing and canceling unnecessary subscriptions can be beneficial.",
+       "sentKo": "정기적으로 검토하고 불필요한 구독들을 취소하는 것이 유익할 수 있다.",
+       "sentId": "S52",
+       "sentPage": 50,
+       "match": "canceling"
+      },
+      {
+       "en": "beneficial",
+       "ko": "유익한, 이로운",
+       "src": "school",
+       "schoolNo": 102,
+       "note": "= advantageous, useful ↔ harmful, detrimental",
+       "synant": {
+        "syn": [
+         "advantageous",
+         "useful",
+         "favorable",
+         "constructive"
+        ],
+        "ant": [
+         "harmful",
+         "detrimental",
+         "damaging",
+         "adverse"
+        ]
+       },
+       "sent": "Regularly reviewing and canceling unnecessary subscriptions can be beneficial.",
+       "sentKo": "정기적으로 검토하고 불필요한 구독들을 취소하는 것이 유익할 수 있다.",
+       "sentId": "S52",
+       "sentPage": 50,
+       "match": "beneficial"
+      }
+     ]
+    },
+    {
+     "tag": "교과서 51쪽 (8개)",
+     "words": [
+      {
+       "en": "additionally",
+       "ko": "게다가",
+       "src": "school",
+       "schoolNo": 103,
+       "note": "",
+       "synant": {
+        "syn": [
+         "moreover",
+         "furthermore",
+         "besides"
+        ],
+        "ant": [
+         "however",
+         "on the contrary"
+        ]
+       },
+       "sent": "Additionally, the subscription economy can contribute to environmental pollution.",
+       "sentKo": "부가적으로, 구독 경제는 환경 오염에 기여할 수 있다.",
+       "sentId": "S53",
+       "sentPage": 51,
+       "match": "Additionally"
+      },
+      {
+       "en": "contribute to",
+       "ko": "~에 기여하다, ~의 원인이 되다",
+       "src": "school",
+       "schoolNo": 104,
+       "note": "",
+       "synant": {
+        "syn": [
+         "lead to",
+         "add to",
+         "play a part in"
+        ],
+        "ant": [
+         "prevent",
+         "hinder"
+        ]
+       },
+       "sent": "Additionally, the subscription economy can contribute to environmental pollution.",
+       "sentKo": "부가적으로, 구독 경제는 환경 오염에 기여할 수 있다.",
+       "sentId": "S53",
+       "sentPage": 51,
+       "match": "contribute to"
+      },
+      {
+       "en": "pollution",
+       "ko": "오염",
+       "src": "school",
+       "schoolNo": 105,
+       "note": "",
+       "synant": {
+        "syn": [
+         "contamination"
+        ],
+        "ant": [
+         "purification"
+        ]
+       },
+       "sent": "Additionally, the subscription economy can contribute to environmental pollution.",
+       "sentKo": "부가적으로, 구독 경제는 환경 오염에 기여할 수 있다.",
+       "sentId": "S53",
+       "sentPage": 51,
+       "match": "pollution"
+      },
+      {
+       "en": "packaging material",
+       "ko": "포장재",
+       "src": "school",
+       "schoolNo": 106,
+       "note": "",
+       "synant": {
+        "syn": [
+         "packing",
+         "wrapping"
+        ],
+        "ant": []
+       },
+       "sent": "The regular delivery of products in packaging materials can increase the use of disposable packaging, which harms the environment.",
+       "sentKo": "포장재에 담긴 제품들을 정기적으로 배달하는 것은 일회용 포장의 사용을 증가시킬 수 있어 이것이 환경을 해친다.",
+       "sentId": "S54",
+       "sentPage": 51,
+       "match": "packaging materials"
+      },
+      {
+       "en": "disposable",
+       "ko": "일회용의",
+       "src": "school",
+       "schoolNo": 107,
+       "note": "= single-use ↔ reusable",
+       "synant": {
+        "syn": [
+         "single-use",
+         "throwaway",
+         "one-off"
+        ],
+        "ant": [
+         "reusable",
+         "durable",
+         "recyclable"
+        ]
+       },
+       "sent": "The regular delivery of products in packaging materials can increase the use of disposable packaging, which harms the environment.",
+       "sentKo": "포장재에 담긴 제품들을 정기적으로 배달하는 것은 일회용 포장의 사용을 증가시킬 수 있어 이것이 환경을 해친다.",
+       "sentId": "S54",
+       "sentPage": 51,
+       "match": "disposable"
+      },
+      {
+       "en": "opt for",
+       "ko": "~을 선택하다",
+       "src": "school",
+       "schoolNo": 108,
+       "note": "",
+       "synant": {
+        "syn": [
+         "choose",
+         "go for",
+         "select"
+        ],
+        "ant": [
+         "reject",
+         "opt out of"
+        ]
+       },
+       "sent": "Using environmentally friendly packaging materials and opting for reusable packaging can help reduce this problem.",
+       "sentKo": "친환경 포장 재료를 사용하고 재사용 가능한 포장을 선택하는 것은 이 문제를 줄이는 데 도움이 될 수 있다.",
+       "sentId": "S55",
+       "sentPage": 51,
+       "match": "opting for"
+      },
+      {
+       "en": "be embedded in",
+       "ko": "~에 깊이 박혀 있다",
+       "src": "school",
+       "schoolNo": 109,
+       "note": "= deeply rooted, established ↔ detached",
+       "synant": {
+        "syn": [
+         "deeply rooted",
+         "established",
+         "be ingrained in",
+         "be woven into"
+        ],
+        "ant": [
+         "detached",
+         "be separate from"
+        ]
+       },
+       "sent": "Despite the potential limitations of subscription services, they have become deeply embedded in our lives and more and more businesses are jumping onto the subscription economy model.",
+       "sentKo": "구독 서비스들의 잠재적 제한점들에도 불구하고, 그것은 우리의 삶에 깊숙이 자리 잡고 있으며 더욱더 많은 사업이 구독 경제 모델에 올라타고 있다.",
+       "sentId": "S56",
+       "sentPage": 51,
+       "match": "embedded in"
+      },
+      {
+       "en": "continuously",
+       "ko": "연달아, 끊임없이",
+       "src": "school",
+       "schoolNo": 110,
+       "note": "= constantly, continually ↔ temporarily, intermittently",
+       "synant": {
+        "syn": [
+         "constantly",
+         "continually",
+         "ceaselessly",
+         "without a break"
+        ],
+        "ant": [
+         "temporarily",
+         "intermittently",
+         "occasionally",
+         "sporadically"
+        ]
+       },
+       "sent": "It is expected that new subscription services will be continuously provided to consumers in new areas in the future.",
+       "sentKo": "미래에 새로운 영역들에서 소비자들에게 새로운 구독 서비스들이 지속적으로 제공될 것으로 예상된다.",
+       "sentId": "S57",
+       "sentPage": 51,
+       "match": "continuously"
+      }
+     ]
+    }
+   ]
   }
  ],
  "total": 245

@@ -270,7 +270,7 @@ const Course = {
   _flash(step, host) {
     const w = step.word;
     Store.state.progress.vocabSeen[w.en.toLowerCase()] = Math.max(1, Store.state.progress.vocabSeen[w.en.toLowerCase()] || 0);
-    const sa = Data.sa(w.en);
+    const sa = (w.synant || Data.sa(w.en));
     const k = w.en.toLowerCase();
     const back = el("div", { class: "flash-back hidden" }, [
       el("div", { class: "flash-ko", text: w.ko }),

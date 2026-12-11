@@ -141,10 +141,10 @@ const Parts = {
 
   /** 그 종류로 물을 수 있는 어휘만. 자료가 없으면 파트를 못 만든다. */
   _poolFor(words, kind) {
-    if (kind === "cloze") return words.filter(w => w.sent && this._askable(w.en));
+    if (kind === "cloze") return words.filter(w => w.sent && w.clozeEligible !== false && this._askable(w.en));
     if (kind === "sa") {
       return words.filter(w => {
-        const sa = Data.sa(w.en);
+        const sa = (w.synant || Data.sa(w.en));
         return sa && (sa.syn.length || sa.ant.length) && this._askable(w.en);
       });
     }
