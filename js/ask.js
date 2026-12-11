@@ -15,6 +15,8 @@ const Ask = {
   photos: [],          // 보낼 사진 Blob
   items: [],
   replyTo: null,       // 이어서 묻는 질문 id
+  picked: null,        // 자료 고르기 결과 {label}
+  catalog: null,
 
   get sb() { return (typeof SupabaseBackend !== "undefined" && Backend.name === "supabase") ? SupabaseBackend : null; },
 
@@ -98,7 +100,7 @@ const Ask = {
     }
     r.appendChild(el("div", { class: "ask-guide" }, [
       el("b", { text: "우리 자료에서 막힌 곳을 물어보세요" }),
-      el("p", { text: "자료 이름 · 쪽 · 번호를 적거나 문제지 사진을 붙이면 됩니다. 답은 보통 10~20분 안에 와요." }),
+      el("p", { text: "📚 자료 버튼으로 자료와 번호를 고르거나, 문제지 사진을 붙이면 됩니다. 답은 보통 10~20분 안에 와요." }),
       el("button", { class: "ask-howto", text: "사용법 보기", onclick: () => this.onboard(true) })
     ]));
     this.listEl = el("div", { class: "ask-list" });
@@ -183,21 +185,25 @@ const Ask = {
     const msg = el("div", { class: "ask-msg" });
     const sendBtn = el("button", { class: "primary-btn ask-send", text: "보내기" });
     sendBtn.onclick = async () => {
-      const body = this.ta.value.trim();
-      if (!body && !this.photos.length) { msg.textContent = "질문을 적거나 사진을 붙여 주세요."; return; }
+      const text = this.ta.value.trim();
+      if (!text && !this.photos.length && !this.picked) { msg.textContent = "자료를 고르거나, 질문을 적거나, 사진을 붙여 주세요."; return; }
+      const body = (this.picked ? "[자료] " + this.picked.label + "\n" : "") + (text || (this.picked ? "이 문제 설명해 주세요." : ""));
       sendBtn.disabled = true; msg.textContent = "보내는 중…";
       try {
         await this.send(body, this.photos, this.replyTo);
         this.ta.value = ""; this._grow(); this.photos = []; this.drawThumbs();
         this.replyTo = null; this.replyEl.textContent = "";
+        this.setPicked(null);
         msg.textContent = "보냈습니다. 답이 오면 여기와 첫 화면에 표시됩니다.";
         await this.refresh(true);
       } catch (e) { msg.textContent = String(e.message || e); }
       sendBtn.disabled = false;
     };
+    this.pickEl = el("div", { class: "ask-picked" });
     return el("div", { class: "ask-compose" }, [
-      this.replyEl, this.ta, this.thumbs,
+      this.replyEl, this.pickEl, this.ta, this.thumbs,
       el("div", { class: "ask-row" }, [
+        el("button", { class: "ask-cam", text: "📚 자료", onclick: () => this.openPicker() }),
         el("button", { class: "ask-cam", text: "📷 사진", onclick: () => file.click() }), file, sendBtn
       ]),
       msg
@@ -215,6 +221,112 @@ const Ask = {
     });
   },
 
+  /* ---------- 자료 고르기 ---------- */
+
+  CLASS_KEY: "rw_ask_class",
+
+  setPicked(p) {
+    this.picked = p;
+    if (!this.pickEl) return;
+    this.pickEl.innerHTML = "";
+    if (!p) return;
+    this.pickEl.appendChild(el("span", { class: "ask-chip" }, [
+      el("span", { text: "📚 " + p.label }),
+      el("button", { class: "ask-x", text: "✕", "aria-label": "자료 지우기", onclick: () => this.setPicked(null) })
+    ]));
+  },
+
+  async loadCatalog() {
+    if (this.catalog) return this.catalog;
+    try {
+      const v = (document.querySelector('script[src*="ask.js"]') || {}).src || "";
+      const r = await fetch("data/qa_catalog.json?" + (v.split("?")[1] || ""));
+      this.catalog = await r.json();
+    } catch (e) { this.catalog = null; }
+    return this.catalog;
+  },
+
+  async openPicker() {
+    const cat = await this.loadCatalog();
+    if (!cat) { alert("자료 목록을 불러오지 못했습니다. 질문에 자료 이름을 직접 적어 주세요."); return; }
+    let klass = ""; try { klass = localStorage.getItem(this.CLASS_KEY) || ""; } catch (e) {}
+    const bg = el("div", { class: "ask-ob-bg" });
+    const box = el("div", { class: "ask-ob ask-pk" });
+    bg.appendChild(box);
+    bg.addEventListener("click", e => { if (e.target === bg) bg.remove(); });
+    document.body.appendChild(bg);
+
+    const head = (title, back) => el("div", { class: "ask-pk-head" }, [
+      back ? el("button", { class: "ask-pk-back", text: "←", "aria-label": "뒤로", onclick: back }) : el("span"),
+      el("b", { text: title }),
+      el("button", { class: "ask-pk-back", text: "✕", "aria-label": "닫기", onclick: () => bg.remove() })
+    ]);
+    const finish = label => { this.setPicked({ label }); bg.remove(); this.ta.focus(); };
+
+    // 1) 묶음
+    const step1 = () => {
+      box.innerHTML = "";
+      box.appendChild(head("어떤 자료예요?"));
+      box.appendChild(el("div", { class: "ask-pk-class" }, [el("span", { text: "내 반" })].concat(cat.classes.map(c =>
+        el("button", { class: "pick" + (c === klass ? " on" : ""), text: c + "반",
+          onclick: () => { klass = c; try { localStorage.setItem(this.CLASS_KEY, c); } catch (e) {} step1(); } })))));
+      const list = el("div", { class: "ask-pk-list" });
+      cat.groups.forEach(g => {
+        list.appendChild(el("div", { class: "ask-pk-group", text: g.title }));
+        g.bundles.forEach(b => {
+          const when = b.when ? (klass ? b.when[klass] : Object.values(b.when)[0]) : "";
+          list.appendChild(el("button", { class: "ask-pk-item", onclick: () => step2(b) }, [
+            el("span", { text: b.title }), when ? el("small", { text: when }) : null, el("i", { text: "›" })]));
+        });
+      });
+      box.appendChild(list);
+    };
+
+    // 2) 세트
+    const step2 = b => {
+      box.innerHTML = "";
+      box.appendChild(head(b.title, step1));
+      const list = el("div", { class: "ask-pk-list" });
+      b.sets.filter(s => !(s.only && klass && s.only !== klass)).forEach(s =>
+        list.appendChild(el("button", { class: "ask-pk-item", onclick: () => step3(b, s) }, [
+          el("span", { text: s.name + (s.only ? ` (${s.only}반)` : "") }),
+          s.n ? el("small", { text: s.n + "문항" }) : null, el("i", { text: "›" })])));
+      box.appendChild(list);
+    };
+
+    // 3) 번호
+    const step3 = (b, s) => {
+      box.innerHTML = "";
+      const base = (b.unit === "지문" ? "" : b.title + " › ") + s.name;
+      box.appendChild(head(s.name, () => step2(b)));
+      if (s.note) box.appendChild(el("p", { class: "ask-pk-note", text: s.note + " (시험범위 밖이라 풀지 않아도 돼요)" }));
+      if (s.n && s.n <= 60) {
+        const grid = el("div", { class: "ask-pk-grid" });
+        for (let i = 1; i <= s.n; i++) {
+          const off = (s.skip || []).includes(i);
+          grid.appendChild(el("button", { class: off ? "off" : "", text: String(i),
+            title: off ? "범위 밖" : "", onclick: () => finish(`${base} › ${i}번`) }));
+        }
+        box.appendChild(grid);
+        box.appendChild(el("button", { class: "ask-pk-whole", text: "번호 없이 이 자료 전체로", onclick: () => finish(base) }));
+      } else {
+        const unitWord = b.unit === "지문" ? "문장 번호나 단락 (선택)" : (s.n ? `번호 (1~${s.n})` : "번호 · 쪽 (선택)");
+        const inp = el("input", { class: "login-input ask-pk-input", placeholder: unitWord,
+          inputmode: s.n ? "numeric" : "text", maxlength: "30" });
+        const go = () => {
+          const v = inp.value.trim();
+          if (!v) return finish(base);
+          finish(`${base} › ${/^\d+$/.test(v) ? v + (b.unit === "지문" ? "번 문장" : "번") : v}`);
+        };
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+        box.appendChild(inp);
+        box.appendChild(el("button", { class: "primary-btn ask-pk-ok", text: "고르기", onclick: go }));
+        setTimeout(() => inp.focus(), 50);
+      }
+    };
+    step1();
+  },
+
   /* ---------- 사용법 (처음 한 번 자동, 이후 '사용법 보기') ---------- */
 
   SEEN_KEY: "rw_ask_onboard_v1",
@@ -227,7 +339,8 @@ const Ask = {
       "시험범위 밖(대화문 · Further Reading · 5과)은 짧게만 답해요."
     ]],
     ["어떤 자료인지 꼭 알려 주세요", [
-      "자료 이름 + 쪽 + 번호를 적으면 가장 빨라요. 내 숙제는 「숙제② 9쪽 5번」처럼만 적어도 내 이름으로 받은 숙제지에서 찾아요.",
+      "📚 자료 버튼을 누르면 내 반이 받은 숙제 · 모의고사 · 본문 목록이 나와요. 자료 → 번호 순서로 누르기만 하면 돼요.",
+      "목록에 없으면 자료 이름 + 쪽 + 번호를 직접 적어 주세요. 내 숙제는 「숙제② 9쪽 5번」처럼만 적어도 내 이름으로 받은 숙제지에서 찾아요.",
       "예) 전범위 모의 4회 12번 / 숙제② 9쪽 5번 / 교과서 모의 03회 7번 / 올림포스 15강 10번 지문 3번째 문장 / 3과 본문 ④단락",
       "쪽 번호는 문제지 아래 가운데에 있는 번호예요. 「<4>」처럼 세트마다 새로 시작하는 번호면 세트 이름(예: 전범위 모의 5회)도 같이 적어 주세요."
     ]],
