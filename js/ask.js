@@ -165,8 +165,12 @@ const Ask = {
 
   composer() {
     this.replyEl = el("div", { class: "ask-reply" });
-    this.ta = el("textarea", { class: "ask-input", rows: "3", maxlength: "2000",
+    this.ta = el("textarea", { class: "ask-input", rows: "2", maxlength: "2000",
       placeholder: "자료 이름 · 쪽 · 번호 + 궁금한 점" });
+    // 적는 만큼 늘어난다(최대 화면 3분의 1, 그 뒤로는 안에서 스크롤)
+    const grow = () => { this.ta.style.height = "auto"; this.ta.style.height = this.ta.scrollHeight + 2 + "px"; };
+    this.ta.addEventListener("input", grow);
+    this._grow = grow;
     this.thumbs = el("div", { class: "ask-thumbs" });
     const file = el("input", { type: "file", accept: "image/*", multiple: "multiple", style: "display:none" });
     file.addEventListener("change", async () => {
@@ -184,7 +188,7 @@ const Ask = {
       sendBtn.disabled = true; msg.textContent = "보내는 중…";
       try {
         await this.send(body, this.photos, this.replyTo);
-        this.ta.value = ""; this.photos = []; this.drawThumbs();
+        this.ta.value = ""; this._grow(); this.photos = []; this.drawThumbs();
         this.replyTo = null; this.replyEl.textContent = "";
         msg.textContent = "보냈습니다. 답이 오면 여기와 첫 화면에 표시됩니다.";
         await this.refresh(true);
