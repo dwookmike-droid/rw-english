@@ -98,13 +98,14 @@ const Ask = {
     }
     r.appendChild(el("div", { class: "ask-guide" }, [
       el("b", { text: "우리 자료에서 막힌 곳을 물어보세요" }),
-      el("p", { text: "어떤 자료인지 알려 주면 바로 찾습니다. 예) 「실전 모의 3회 12번」, 「올림포스 15강 10번 지문 3번째 문장」, 「교과서 4과 숙제 7쪽 5번」. 문제지 사진을 찍을 때는 아래 가운데 쪽 번호가 보이게 찍어 주세요." }),
-      el("p", { class: "muted", text: "답은 AI가 우리 수업 자료를 찾아 먼저 쓰고, 선생님이 나중에 확인합니다. 보통 10~20분 안에 옵니다." })
+      el("p", { text: "자료 이름 · 쪽 · 번호를 적거나 문제지 사진을 붙이면 됩니다. 답은 보통 10~20분 안에 와요." }),
+      el("button", { class: "ask-howto", text: "사용법 보기", onclick: () => this.onboard(true) })
     ]));
     this.listEl = el("div", { class: "ask-list" });
     r.appendChild(this.listEl);
     r.appendChild(this.composer());
     this.refresh(true);
+    this.onboard(false);
     clearInterval(this.timer);
     this.timer = setInterval(() => {
       if (!document.body.contains(this.listEl)) { clearInterval(this.timer); return; }
@@ -210,6 +211,60 @@ const Ask = {
     });
   },
 
+  /* ---------- 사용법 (처음 한 번 자동, 이후 '사용법 보기') ---------- */
+
+  SEEN_KEY: "rw_ask_onboard_v1",
+  seen() { try { return !!localStorage.getItem(this.SEEN_KEY); } catch (e) { return true; } },
+
+  STEPS: [
+    ["무엇을 물어보나요", [
+      "우리 학원에서 받은 숙제 · 모의고사 · 단어장 · 교과서 본문 · 올림포스 지문에서 막힌 것은 뭐든 돼요.",
+      "「왜 이게 답이에요?」, 「이 문장 해석이 안 돼요」, 「this가 뭘 가리켜요?」, 「③번은 왜 틀려요?」처럼 물어보세요.",
+      "시험범위 밖(대화문 · Further Reading · 5과)은 짧게만 답해요."
+    ]],
+    ["어떤 자료인지 꼭 알려 주세요", [
+      "자료 이름 + 쪽 + 번호를 적으면 가장 빨라요.",
+      "예) 전범위 모의 4회 12번 / 숙제② 9쪽 5번 / 교과서 모의 03회 7번 / 올림포스 15강 10번 지문 3번째 문장 / 3과 본문 ④단락",
+      "쪽 번호는 문제지 아래 가운데에 있는 번호예요. 「<4>」처럼 세트마다 새로 시작하는 번호면 세트 이름(예: 전범위 모의 5회)도 같이 적어 주세요."
+    ]],
+    ["사진으로 물을 때", [
+      "📷 사진 버튼으로 최대 4장까지 붙일 수 있어요.",
+      "문제 전체와 아래 가운데 쪽 번호가 같이 나오게, 밝은 곳에서 똑바로 찍어 주세요.",
+      "몇 번이 궁금한지, 내가 고른 답이 몇 번인지 글로 한 줄 적으면 더 정확해요."
+    ]],
+    ["답은 이렇게 와요", [
+      "AI가 우리 수업 자료와 정답 · 해설을 찾아 먼저 답하고, 선생님이 나중에 다시 확인해요. 보통 10~20분 걸려요.",
+      "답이 오면 첫 화면 「질문하기」에 「새 답」 표시가 떠요.",
+      "더 궁금하면 답 아래 「이어서 묻기」를 누르세요. 답이 이상하면 그렇게 적어 주세요. 선생님이 직접 봐요."
+    ]]
+  ],
+
+  onboard(force, fromHome) {
+    if (!force && this.seen()) return;
+    if (document.querySelector(".ask-ob-bg")) return;
+    let i = 0;
+    const wrap = el("div", { class: "ask-ob-bg" });
+    const close = () => { try { localStorage.setItem(this.SEEN_KEY, "1"); } catch (e) {} wrap.remove(); };
+    const draw = () => {
+      const [h, lines] = this.STEPS[i], last = i === this.STEPS.length - 1;
+      wrap.innerHTML = "";
+      wrap.appendChild(el("div", { class: "ask-ob" }, [
+        el("div", { class: "ask-ob-step", text: `질문하기 사용법 ${i + 1} / ${this.STEPS.length}` }),
+        el("h3", { text: h }),
+        el("ul", {}, lines.map(t => el("li", { text: t }))),
+        el("div", { class: "ask-ob-dots" }, this.STEPS.map((_, k) => el("span", { class: k === i ? "on" : "" }))),
+        el("div", { class: "ask-row" }, [
+          i > 0 ? el("button", { class: "ask-cam", text: "이전", onclick: () => { i--; draw(); } })
+                : el("button", { class: "ask-cam", text: "건너뛰기", onclick: close }),
+          el("button", { class: "primary-btn ask-send", text: last ? (fromHome ? "질문하러 가기" : "시작하기") : "다음",
+            onclick: () => { if (!last) { i++; draw(); return; } close(); if (fromHome) Router.go("ask"); } })
+        ])
+      ]));
+    };
+    draw();
+    document.body.appendChild(wrap);
+  },
+
   /* ---------- 홈 카드 ---------- */
 
   card() {
@@ -220,10 +275,15 @@ const Ask = {
       if (c.fresh) { badge.textContent = "새 답 " + c.fresh; badge.style.display = ""; }
       if (c.waiting) sub.textContent = `답 기다리는 질문 ${c.waiting}개`;
     });
-    return el("button", { class: "hm-archive hm-ask", onclick: () => Router.go("ask") }, [
+    if (!this.seen()) { badge.textContent = "새 기능"; badge.style.display = ""; sub.textContent = "모르는 문제를 사진이나 번호로 물어보세요"; }
+    const btn = el("button", { class: "hm-archive hm-ask" + (this.seen() ? "" : " new"), onclick: () => Router.go("ask") }, [
       el("span", { class: "hm-archive-ic", text: "💬" }),
       el("span", { class: "hm-archive-body" }, [el("b", {}, ["질문하기 ", badge]), sub]),
       el("span", { class: "hm-archive-go", text: "→" })
     ]);
+    // 처음 보는 학생: 홈이 뜨고 잠시 뒤 사용법을 한 번 띄운다(홈 화면에 이 카드가 아직 있을 때만)
+    if (!this.seen() && this.sb && this.sb.enabled)
+      setTimeout(() => { if (document.body.contains(btn)) this.onboard(false, true); }, 700);
+    return btn;
   }
 };
