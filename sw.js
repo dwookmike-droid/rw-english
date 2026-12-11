@@ -1,5 +1,5 @@
 /* 서비스워커 — 앱 셸 오프라인 캐시 */
-const VER = "rw-v64";
+const VER = "rw-v65";
 
 // 버전은 **한 곳**에서 나온다. 예전엔 SHELL 안에 ?v= 를 손으로 적어 두었다가
 // index.html 만 올리고 여기를 잊어 ?v=54 에 멈춰 있었다 — 그러면 미리 받아 둔
@@ -34,7 +34,7 @@ self.addEventListener("fetch", e => {
   // data/json·audio: 네트워크 우선, 실패 시 캐시
   if (/\/data\/.*\.json$/.test(url.pathname) || /\/audio\//.test(url.pathname)) {
     e.respondWith(
-      fetch(e.request).then(r => { const cp = r.clone(); caches.open(VER).then(c => c.put(e.request, cp)); return r; })
+      fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(VER).then(c => c.put(e.request, cp)); } return r; })
         .catch(() => caches.match(e.request))
     );
     return;
